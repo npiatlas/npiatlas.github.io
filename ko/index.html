@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>글로벌 비약물적 중재 아틀라스 | NPI ATLAS</title>
+<link rel="alternate" hreflang="en" href="https://npiatlas.org/">
+<link rel="alternate" hreflang="ko" href="https://npiatlas.org/ko/">
+<link rel="canonical" href="https://npiatlas.org/ko/">
+
+<style>
+:root {
+  --background: #ffffff;
+  --text: #111111;
+  --muted: #666666;
+  --accent: #111111;
+  --line: #e5e5e5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+.container {
+  width: min(90%, 1350px);
+  margin: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--text);
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+}
+
+nav a:hover { text-decoration: underline; }
+
+.language {
+  font-size: 12px;
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+  white-space: nowrap;
+}
+
+.hero {
+  padding: 100px 0 80px;
+  border-bottom: 1px solid var(--text);
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(44px, 8vw, 112px);
+  letter-spacing: -0.06em;
+  line-height: 1.15;
+  margin: 35px 0;
+  max-width: 1100px;
+  word-break: keep-all;
+}
+
+h2 {
+  font-size: clamp(30px, 4vw, 52px);
+  letter-spacing: -0.04em;
+  margin: 0 0 25px;
+  word-break: keep-all;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 800px;
+  color: #555555;
+}
+
+.subtitle { font-size: 25px; }
+
+.search {
+  display: flex;
+  max-width: 750px;
+  margin-top: 40px;
+  border: 1px solid var(--text);
+}
+
+.search input {
+  min-width: 0;
+  flex: 1;
+  padding: 20px;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+}
+
+.search button {
+  background: var(--text);
+  color: white;
+  border: none;
+  padding: 18px 28px;
+  cursor: pointer;
+}
+
+section {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 40px;
+  padding: 75px 0;
+  border-bottom: 1px solid var(--text);
+}
+
+.domain {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  font-size: 22px;
+}
+
+a.domain:hover { text-decoration: underline; }
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.network {
+  margin-top: 30px;
+  border: 1px solid var(--line);
+  padding: 30px;
+}
+
+.network svg {
+  width: 100%;
+  max-height: 420px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 40px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media(max-width: 800px) {
+  section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .hero { padding: 60px 0; }
+  nav { gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <a class="brand" href="/ko/">NPI ATLAS.</a>
+
+  <nav>
+    <a href="#explore">연구 탐색</a>
+    <a href="#atlas">지식 아틀라스</a>
+    <a href="#methods">연구 방법</a>
+    <a href="#about">소개</a>
+
+    <span class="language">
+      <a href="/" lang="en">EN</a>
+      &nbsp; | &nbsp;
+      <strong aria-current="page">한국어</strong>
+    </span>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="label">
+    독립 연구 프로젝트 / EST. 2026
+  </div>
+
+  <h1>글로벌 비약물적 중재 아틀라스.</h1>
+
+  <p class="subtitle">
+    학문 간 경계를 넘어 지식의 지도를 그리다.
+  </p>
+
+  <form class="search"
+        action="https://pubmed.ncbi.nlm.nih.gov/"
+        method="get" target="_blank">
+
+    <input type="search" name="term"
+           placeholder="영문 검색어를 입력하세요..."
+           aria-label="PubMed 학술 문헌 검색" required>
+
+    <button type="submit">검색 ↗</button>
+  </form>
+
+  <p class="note">
+    PubMed를 통한 학술 문헌 검색.
+    자체 데이터베이스는 현재 개발 중입니다.
+  </p>
+</div>
+
+<section id="explore">
+  <div class="label">01 / 연구 탐색</div>
+
+  <div>
+    <h2>연구 분야.</h2>
+
+    <p>
+      비약물적 중재에 관한 학제 간 연구 영역을 탐색합니다.
+    </p>
+
+    <a class="domain"
+       href="https://pubmed.ncbi.nlm.nih.gov/?term=art+therapy+OR+music+therapy"
+       target="_blank" rel="noopener">
+       예술 및 창조적 치료 <span>↗</span>
+    </a>
+
+    <a class="domain"
+       href="https://pubmed.ncbi.nlm.nih.gov/?term=psychological+interventions"
+       target="_blank" rel="noopener">
+       심리적 중재 <span>↗</span>
+    </a>
+
+    <a class="domain"
+       href="https://pubmed.ncbi.nlm.nih.gov/?term=physical+rehabilitation"
+       target="_blank" rel="noopener">
+       신체 재활 <span>↗</span>
+    </a>
+
+    <a class="domain"
+       href="https://pubmed.ncbi.nlm.nih.gov/?term=mind-body+interventions"
+       target="_blank" rel="noopener">
+       심신 중재 <span>↗</span>
+    </a>
+
+    <a class="domain"
+       href="https://pubmed.ncbi.nlm.nih.gov/?term=lifestyle+interventions"
+       target="_blank" rel="noopener">
+       행동 및 생활습관 중재 <span>↗</span>
+    </a>
+
+    <p class="note">
+      예비 분류 체계이며, 연구 분류 체계는 현재 개발 중입니다.
+    </p>
+  </div>
+</section>
+
+<section id="atlas">
+  <div class="label">02 / 지식 아틀라스</div>
+
+  <div>
+    <h2>지식의 구조.</h2>
+
+    <p>
+      학술 문헌, 개념, 중재 방법, 연구자 및 연구기관을
+      연결하는 연구 아틀라스를 구축하고자 합니다.
+    </p>
+
+    <div class="network">
+      <svg id="graph" viewBox="0 0 600 360"
+           role="img" aria-label="연구 네트워크 개념 모형">
+      </svg>
+
+      <p class="note">
+        FIG. 01 — 시각화를 위한 개념 모형입니다.
+        실제 연구 데이터를 분석한 결과가 아닙니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="methods">
+  <div class="label">03 / 연구 방법</div>
+
+  <div>
+    <h2>연구 방법론.</h2>
+
+    <div class="domain">문헌 매핑</div>
+    <div class="domain">중재 분류 체계</div>
+    <div class="domain">계량서지학적 분석</div>
+    <div class="domain">키워드 네트워크 분석</div>
+    <div class="domain">지식 시각화</div>
+
+    <p class="note">
+      향후 적용할 연구 방법론의 기본 체계입니다.
+    </p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="label">04 / 소개</div>
+
+  <div>
+    <h2>분절된 지식을 연결하다.</h2>
+
+    <p>
+      글로벌 비약물적 중재 아틀라스(Global NPI Atlas)는
+      비약물적 중재에 관한 학술 문헌을 탐색하고,
+      체계적으로 분류하며, 지식의 구조를 시각화하기 위한
+      독립 연구 프로젝트입니다.
+    </p>
+
+    <p>
+      체계적인 분류, 네트워크 분석 및 지식 시각화를 통해
+      누구나 접근할 수 있는 연구 플랫폼을 구축하는 것을
+      목표로 합니다.
+    </p>
+
+    <p class="note">
+      2026년 시작.
+      현재 개발 중인 프로젝트입니다.
+      의학적 조언을 제공하지 않습니다.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>Global NPI Atlas © 2026</span>
+  <span>독립 연구 프로젝트</span>
+  <span>npiatlas.org</span>
+</footer>
+
+</div>
+
+<script>
+const graph = document.getElementById("graph");
+const ns = "http://www.w3.org/2000/svg";
+
+function draw(tag, attrs) {
+  const node = document.createElementNS(ns, tag);
+  Object.entries(attrs).forEach(([k,v]) =>
+    node.setAttribute(k,v)
+  );
+  graph.appendChild(node);
+}
+
+const clusters = [
+  [120,90,"#842f39"],
+  [460,80,"#536c7a"],
+  [130,270,"#858e65"],
+  [460,270,"#ad9871"],
+  [300,180,"#333333"]
+];
+
+clusters.forEach(([cx,cy,color]) => {
+  draw("line", {
+    x1:300,y1:180,x2:cx,y2:cy,
+    stroke:"#aaa69f"
+  });
+
+  for(let i=0;i<35;i++){
+    const angle=i*2.399;
+    const r=Math.sqrt(i+1)*12;
+    const x=cx+Math.cos(angle)*r;
+    const y=cy+Math.sin(angle)*r;
+
+    draw("line",{
+      x1:cx,y1:cy,x2:x,y2:y,
+      stroke:color,opacity:0.25
+    });
+
+    draw("circle",{
+      cx:x,cy:y,r:i%6===0?3:1.8,
+      fill:color
+    });
+  }
+
+  draw("circle",{
+    cx:cx,cy:cy,r:5,fill:color
+  });
+});
+</script>
+
+</body>
+</html>

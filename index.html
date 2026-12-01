@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global NPI Atlas</title>
+
+<style>
+:root {
+  --background: #f8f7f3;
+  --text: #181818;
+  --muted: #77736e;
+  --accent: #842f39;
+  --line: #d5d2ca;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.container {
+  width: min(90%, 1350px);
+  margin: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--text);
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-size: 14px;
+}
+
+nav a:hover { color: var(--accent); }
+
+.hero {
+  padding: 100px 0 80px;
+  border-bottom: 1px solid var(--text);
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(44px, 8vw, 112px);
+  letter-spacing: -0.06em;
+  line-height: 1;
+  margin: 35px 0;
+  max-width: 1100px;
+}
+
+h2 {
+  font-size: clamp(30px, 4vw, 52px);
+  letter-spacing: -0.04em;
+  margin: 0 0 25px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 800px;
+  color: #605d57;
+}
+
+.subtitle {
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.search {
+  display: flex;
+  max-width: 750px;
+  margin-top: 40px;
+  border: 1px solid var(--text);
+}
+
+.search input {
+  min-width: 0;
+  flex: 1;
+  padding: 20px;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+}
+
+.search button {
+  background: var(--text);
+  color: white;
+  border: none;
+  padding: 18px 28px;
+  cursor: pointer;
+}
+
+section {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 40px;
+  padding: 75px 0;
+  border-bottom: 1px solid var(--text);
+}
+
+.domain {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  font-size: 22px;
+}
+
+.domain:hover {
+  color: var(--accent);
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.network {
+  margin-top: 30px;
+  border: 1px solid var(--line);
+  padding: 30px;
+}
+
+.network svg {
+  width: 100%;
+  max-height: 420px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 40px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media(max-width: 800px) {
+  section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .hero { padding: 60px 0; }
+  nav { gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <a class="brand" href="#">NPI ATLAS.</a>
+  <nav>
+    <a href="#explore">Explore</a>
+    <a href="#atlas">Atlas</a>
+    <a href="#methods">Methods</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="label">
+    Independent Research Initiative / Est. 2026
+  </div>
+
+  <h1>Global Non-Pharmacological Intervention Atlas.</h1>
+
+  <p class="subtitle">
+    Mapping knowledge across disciplines.
+  </p>
+
+  <form class="search"
+        action="https://pubmed.ncbi.nlm.nih.gov/"
+        method="get" target="_blank">
+    <input type="search" name="term"
+           placeholder="Search the scientific literature..."
+           aria-label="Search PubMed" required>
+    <button type="submit">Search ↗</button>
+  </form>
+
+  <p class="note">
+    Literature search via PubMed.
+    Internal database under development.
+  </p>
+</div>
+
+<section id="explore">
+  <div class="label">01 / Explore</div>
+
+  <div>
+    <h2>Research domains.</h2>
+
+    <p>
+      Exploring the interdisciplinary landscape
+      of non-pharmacological interventions.
+    </p>
+
+    <a class="domain"
+       href="https://pubmed.ncbi.nlm.nih.gov/?term=art+therapy+OR+music+therapy"
+       target="_blank" rel="noopener">
+      Arts & Creative Therapies <span>↗</span>
+    </a>
+
+    <a class="domain"
+       href="https://pubmed.ncbi.nlm.nih.gov/?term=psychological+interventions"
+       target="_blank" rel="noopener">
+      Psychological Interventions <span>↗</span>
+    </a>
+
+    <a class="domain"
+       href="https://pubmed.ncbi.nlm.nih.gov/?term=physical+rehabilitation"
+       target="_blank" rel="noopener">
+      Physical Rehabilitation <span>↗</span>
+    </a>
+
+    <a class="domain"
+       href="https://pubmed.ncbi.nlm.nih.gov/?term=mind-body+interventions"
+       target="_blank" rel="noopener">
+      Mind–Body Interventions <span>↗</span>
+    </a>
+
+    <a class="domain"
+       href="https://pubmed.ncbi.nlm.nih.gov/?term=lifestyle+interventions"
+       target="_blank" rel="noopener">
+      Behavioral & Lifestyle Interventions <span>↗</span>
+    </a>
+
+    <p class="note">
+      Preliminary classification.
+      Research taxonomy under development.
+    </p>
+  </div>
+</section>
+
+<section id="atlas">
+  <div class="label">02 / Knowledge Atlas</div>
+
+  <div>
+    <h2>The structure of knowledge.</h2>
+
+    <p>
+      A planned research atlas connecting publications,
+      concepts, interventions, authors and institutions.
+    </p>
+
+    <div class="network">
+      <svg id="graph" viewBox="0 0 600 360"
+           role="img" aria-label="Conceptual research network">
+      </svg>
+
+      <p class="note">
+        FIG. 01 — Illustrative conceptual model.
+        Not empirical research data.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="methods">
+  <div class="label">03 / Methods</div>
+
+  <div>
+    <h2>Research methodology.</h2>
+
+    <div class="domain">Literature Mapping</div>
+    <div class="domain">Intervention Taxonomy</div>
+    <div class="domain">Bibliometric Analysis</div>
+    <div class="domain">Keyword Network Analysis</div>
+    <div class="domain">Knowledge Visualization</div>
+
+    <p class="note">
+      Planned methodological framework.
+    </p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="label">04 / About</div>
+
+  <div>
+    <h2>Connecting fragmented knowledge.</h2>
+
+    <p>
+      Global NPI Atlas is an independent research
+      initiative dedicated to mapping, organizing
+      and exploring scientific literature on
+      non-pharmacological interventions.
+    </p>
+
+    <p>
+      The project aims to develop an accessible
+      research platform through systematic
+      classification, network analysis and
+      knowledge visualization.
+    </p>
+
+    <p class="note">
+      Established in 2026.
+      Currently in development.
+      Not a source of medical advice.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>Global NPI Atlas © 2026</span>
+  <span>Independent Research Initiative</span>
+  <span>npiatlas.org</span>
+</footer>
+
+</div>
+
+<script>
+const graph = document.getElementById("graph");
+const ns = "http://www.w3.org/2000/svg";
+
+function draw(tag, attrs) {
+  const node = document.createElementNS(ns, tag);
+  Object.entries(attrs).forEach(([k,v]) =>
+    node.setAttribute(k,v)
+  );
+  graph.appendChild(node);
+}
+
+const clusters = [
+  [120,90,"#842f39"],
+  [460,80,"#536c7a"],
+  [130,270,"#858e65"],
+  [460,270,"#ad9871"],
+  [300,180,"#333333"]
+];
+
+clusters.forEach(([cx,cy,color]) => {
+  draw("line", {
+    x1:300,y1:180,x2:cx,y2:cy,
+    stroke:"#aaa69f"
+  });
+
+  for(let i=0;i<35;i++){
+    const angle=i*2.399;
+    const r=Math.sqrt(i+1)*12;
+    const x=cx+Math.cos(angle)*r;
+    const y=cy+Math.sin(angle)*r;
+
+    draw("line",{
+      x1:cx,y1:cy,x2:x,y2:y,
+      stroke:color,opacity:0.25
+    });
+
+    draw("circle",{
+      cx:x,cy:y,r:i%6===0?3:1.8,
+      fill:color
+    });
+  }
+
+  draw("circle",{
+    cx:cx,cy:cy,r:5,fill:color
+  });
+});
+</script>
+
+</body>
+</html>

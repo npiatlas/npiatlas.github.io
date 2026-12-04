@@ -602,6 +602,44 @@
 #root.return-fade:not(.done) .controls .return-hint:not([hidden]){animation:none!important;opacity:0!important;transition:opacity .45s ease}
 @media(prefers-reduced-motion:reduce){#root.return-fade:not(.done) .controls .return-hint:not([hidden]){transition:none!important}}
 </style>
+<style id="aav-mobile-control-alignment">
+@media (max-width:600px){
+  #root .controls > button:is(#play,#sound,#replay,#skip){
+    letter-spacing:.8px!important;
+    padding-inline:0!important;
+    font-family:"Helvetica Neue",Arial,sans-serif!important;
+    font-size:12px!important;
+    font-weight:400!important;
+  }
+  #root .controls > #sound{justify-self:start!important;text-align:left!important;margin:0!important;}
+  #root .controls > #replay{justify-self:end!important;text-align:right!important;margin:0 8px 0 0!important;}
+  #root .controls > #play{justify-self:start!important;text-align:left!important;margin:0!important;}
+  #root .controls > #skip{justify-self:end!important;text-align:right!important;margin:0!important;}
+}
+</style>
+<style id="aav-signature-motion">
+@media (max-width:600px){
+  #root .controls > #sound{margin:0 0 0 8px!important;}
+}
+#root .end #authorTrigger{cursor:pointer;transform-origin:center;animation:none;}
+#root.done .end #authorTrigger{animation:aavSignatureWiggle 6s ease-in-out infinite;}
+@keyframes aavSignatureWiggle{
+  0%, 28%, 100%{transform:translateY(0) rotate(0);}
+  4%, 16%{transform:translateY(-1px) rotate(-2deg);}
+  8%, 20%{transform:translateY(1px) rotate(2deg);}
+  12%, 24%{transform:translateY(-.5px) rotate(-1deg);}
+}
+@media (prefers-reduced-motion:reduce){#root.done .end #authorTrigger{animation:none;}}
+</style>
+<style id="project-development-status">
+.end .hub-top .hub-project{white-space:nowrap}
+.end .hub-top .project-status-sep{color:#b4b4b4;margin:0 .22em}
+.end .hub-top .project-status{display:inline-flex;align-items:center;gap:.45em;vertical-align:baseline;color:inherit;font:inherit;letter-spacing:inherit;white-space:nowrap}
+.end .hub-top .project-status-dot{display:inline-block;flex:none;width:.55em;height:.55em;border-radius:50%;background:#5F9C34;animation:aavProjectStatusPulse 1.8s ease-in-out infinite}
+.end .hub-top .project-construction{display:inline-block;flex:none;width:1.1em;height:.85em;color:#292929;opacity:1;vertical-align:middle;margin-left:.08em}
+@keyframes aavProjectStatusPulse{0%,100%{opacity:1}50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.end .hub-top .project-status-dot{animation:none}}
+</style>
 </head><body><main id="root"><canvas id="canvas" aria-label="Animated conceptual knowledge universe"></canvas><header id="header"><div><button id="introLabTrigger" class="lab-invitation" type="button" aria-haspopup="dialog" aria-controls="labAbout" aria-expanded="false" aria-label="About oops! lab"><span class="oops-accent">oops<span class="oops-bang">!</span></span> lab</button><div class="wordmark">ARC ATLAS VITAE</div><div class="micro" style="margin-top:6px">GENESIS</div></div><div class="right"><div class="micro">A LIVING UNIVERSE OF KNOWLEDGE</div><div class="micro">CONCEPTUAL SIMULATION</div></div></header><div class="audio-note" id="audioNote">Sound available · select Sound</div><section class="chapter" id="chapter"><div class="eyebrow"><span class="signal" id="signal"></span><span id="number">01 / 11</span><span id="concept">BEING</span></div><h1 id="title">VITAE</h1><p id="ko">하나의 존재.</p><div class="en" id="en">A point of being.</div></section><div class="stats" id="stats"><div class="stat"><small>EXISTENCES</small><span id="nn">1</span></div><div class="stat"><small>CONNECTIONS</small><span id="ee">0</span></div><div class="stat"><small>ATLASES</small><span id="gg">0</span></div></div><div class="white" id="white"></div><section class="end" id="end" aria-label="ARC ATLAS VITAE identity hub"><svg class="paper-curl" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><defs>
  <linearGradient id="paperUnderHub" gradientUnits="userSpaceOnUse" x1="27" y1="28" x2="53" y2="0"><stop stop-color="#9691a6"/><stop offset=".30" stop-color="#bcb6cb"/><stop offset=".70" stop-color="#e6e3ed"/><stop offset="1" stop-color="#f7f7fa"/></linearGradient>
  <linearGradient id="paperFaceHub" gradientUnits="userSpaceOnUse" x1="39" y1="15" x2="22" y2="35"><stop stop-color="#f7f6f9"/><stop offset=".23" stop-color="#d2cdde"/><stop offset=".48" stop-color="#f9f9fb"/><stop offset=".76" stop-color="#fdfdfe"/><stop offset="1" stop-color="#b1abc0"/></linearGradient>
@@ -613,7 +651,7 @@
  <path d="M2 0C27 3 47 15 53 36C54 41 55 47 56 51C49 34 39 28 26 35C30 22 21 6 2 0Z" fill="url(#paperFaceHub)"/>
  <path d="M3 .3C23 5 31 22 26.5 34.5C39 29 49 35 54 46" fill="none" stroke="#fdfdfe" stroke-width=".7" opacity=".9"/>
  </svg>
-<div class="hub-top"><button id="labTrigger" type="button" class="studio-label" aria-haspopup="dialog" aria-controls="labAbout" aria-expanded="false"><span class="oops-accent">oops<span class="oops-bang">!</span></span> lab</button><div class="hub-research-row"><span class="hub-research-name">ARC ATLAS VITAE <span> / </span> INDEPENDENT RESEARCH<span class="hub-project">PROJECT 001</span></span><button type="button" id="authorTrigger" class="author-signature" aria-expanded="false" aria-controls="authorNote" title="Founder of oops! lab" aria-label="Chaewon Song, founder of oops! lab">chaewon.song</button></div></div>
+<div class="hub-top"><button id="labTrigger" type="button" class="studio-label" aria-haspopup="dialog" aria-controls="labAbout" aria-expanded="false"><span class="oops-accent">oops<span class="oops-bang">!</span></span> lab</button><div class="hub-research-row"><span class="hub-research-name">ARC ATLAS VITAE <span> / </span> INDEPENDENT RESEARCH<span class="hub-project">PROJECT 001 <span class="project-status-sep" aria-hidden="true">/</span> <span class="project-status"><span class="project-status-dot" aria-hidden="true"></span>IN DEVELOPMENT<svg class="project-construction" viewBox="0 0 16 12" fill="none" aria-hidden="true"><rect x=".75" y="1.25" width="14.5" height="7" rx=".8" fill="#F6C344" stroke="#292929" stroke-width=".65"/><path d="M1.1 5.1 4.7 1.6H7L1.1 7.5ZM3.3 7.9l6.3-6.3h2.5L5.8 7.9ZM8.6 7.9l6.3-6.3v2.5l-3.8 3.8Z" fill="#292929"/><path d="M3.5 8.3v3m9-3v3" stroke="#292929" stroke-width="1" stroke-linecap="round"/></svg></span></span></span><button type="button" id="authorTrigger" class="author-signature" aria-expanded="false" aria-controls="authorNote" title="Founder of oops! lab" aria-label="Chaewon Song, founder of oops! lab">chaewon.song</button></div></div>
 <aside id="authorNote" class="author-note" hidden aria-label="A small introduction"><button id="authorClose" type="button" class="author-close" aria-label="Close introduction">×</button>
 <div class="author-stage"><svg class="author-figures" viewBox="0 0 160 154" role="img" aria-label="A geometric person, blue-eyed cat and two little nephews in pale yellow pajamas">
 <g class="little-person" fill="none" stroke="#545a65" stroke-width=".58" stroke-linecap="round" stroke-linejoin="round">

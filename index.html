@@ -541,12 +541,66 @@
 .controls .return-hint[hidden]{display:none!important}
 .return-hint .return-ko{display:block;font-size:12px;font-weight:400}
 .return-hint .return-en{display:block;font-size:10px;color:inherit}
-#root.return-cue:not(.done) .return-hint,#root.return-cue:not(.done) .controls #skip{color:#b0a8ec;animation:aavReturnGlow 1.5s ease-in-out 3 both}
+#root.return-cue:not(.done) .return-hint,#root.return-cue:not(.done) .controls #skip{color:#b0a8ec;animation:aavReturnGlow 2s ease-in-out 6 both}
 #root.return-cue:not(.done) .stats{transform:translateY(-42px);transition:transform .35s ease}
 #root.done .return-hint{display:none!important}
 @keyframes aavReturnGlow{0%,100%{opacity:.72;text-shadow:none}50%{opacity:1;text-shadow:0 0 9px #a59aff80}}
 @media(max-width:600px){.controls .return-hint{bottom:calc(100% + 4px)}.return-hint .return-ko{font-size:11px}.return-hint .return-en{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#root.return-cue .return-hint,#root.return-cue .controls #skip{animation:none!important}}
+</style>
+<style id="aav-desktop-return-final">
+/* Desktop legibility and robust return cue, 2026-12-05. */
+@media (min-width:601px){
+ #header .wordmark{font-size:17px} #header .micro{font-size:13px}
+ #introLabTrigger,.end .studio-label{font-size:20px}
+ .chapter .eyebrow{font-size:14px}.chapter p{font-size:clamp(17px,1.55vw,21px)}.chapter .en{font-size:15px}
+ .end .hub-top{font-size:14px}.end .hub-top .author-signature{font-size:15px}
+ .end .portal span,.end .portal[data-mode=atlas] span{font-size:clamp(19px,3.7vw,50px)}
+ .end .hub-motto{font-size:clamp(19px,1.7vw,23px)}.hub-hint{font-size:13px}
+ .end .hub-nav a,.end .hub-nav #guestbook{font-size:16px}
+ .controls > button:is(#play,#sound,#replay,#skip){font-size:16px!important}.controls .time{font-size:13px}
+ .lab-kicker{font-size:13px}#labAbout .lab-founder{font-size:14px}
+ .lab-values dt{font-size:23px}.lab-values dd{font-size:17px}
+ .lab-manifesto{font-size:17px;line-height:1.85}.lab-manifesto-en{font-size:15px;line-height:1.7}.lab-tagline{font-size:15px}
+}
+#root.return-cue:not(.done) .controls .return-hint:not([hidden]){display:block!important;visibility:visible;z-index:12;color:#b6abff!important;animation:aavReturnGlow 2s ease-in-out 6 both}
+#root.return-cue:not(.done) .controls #skip{color:#b6abff!important;animation:aavReturnGlow 2s ease-in-out 6 both}
+@media(max-width:600px){
+ #root.return-cue:not(.done) .controls .return-hint{bottom:calc(100% + 7px);right:0;text-align:right;background:#000b;padding:4px 0 4px 7px;border-radius:3px}
+ .return-hint .return-ko{font-size:13px}.return-hint .return-en{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#root.return-cue:not(.done) .controls .return-hint,#root.return-cue:not(.done) .controls #skip{animation:none!important;opacity:1}}
+</style>
+<style id="aav-mobile-final-lettering">
+@media (max-width:600px){
+  #root .controls, #root .end .hub-nav {
+    -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  }
+  #root .controls > button:is(#play,#sound,#replay,#skip),
+  #root .end .hub-nav > a, #root .end .hub-nav > button#guestbook {
+    -webkit-appearance:none!important; appearance:none!important;
+    font-family:"Helvetica Neue",Arial,sans-serif!important;
+    font-size:12px!important; font-weight:400!important; font-style:normal!important;
+    font-stretch:normal!important; font-kerning:none!important;
+    font-variant-ligatures:none!important; font-feature-settings:"kern" 0,"liga" 0!important;
+    letter-spacing:.8px!important; word-spacing:0!important;
+    -webkit-text-size-adjust:100%!important; text-size-adjust:100%!important;
+    line-height:1.35!important; white-space:nowrap!important;
+  }
+  #root .controls > button:is(#play,#sound,#replay,#skip){
+    width:auto!important; min-width:0!important; padding-inline:0!important;
+    transform:none!important; scale:1 .94!important;
+  }
+  #root .controls > #play {justify-self:start!important;text-align:left!important}
+  #root .controls > #skip {justify-self:end!important;text-align:right!important}
+  #root .controls > #sound,#root .controls > #replay {justify-self:center!important;text-align:center!important}
+}
+</style>
+<style id="aav-return-12s">
+#root.return-accent:not(.done) .controls #skip{color:#b6abff!important}
+#root.return-fade:not(.done) .controls #skip{animation:none!important;opacity:1;text-shadow:none}
+#root.return-fade:not(.done) .controls .return-hint:not([hidden]){animation:none!important;opacity:0!important;transition:opacity .45s ease}
+@media(prefers-reduced-motion:reduce){#root.return-fade:not(.done) .controls .return-hint:not([hidden]){transition:none!important}}
 </style>
 </head><body><main id="root"><canvas id="canvas" aria-label="Animated conceptual knowledge universe"></canvas><header id="header"><div><button id="introLabTrigger" class="lab-invitation" type="button" aria-haspopup="dialog" aria-controls="labAbout" aria-expanded="false" aria-label="About oops! lab"><span class="oops-accent">oops<span class="oops-bang">!</span></span> lab</button><div class="wordmark">ARC ATLAS VITAE</div><div class="micro" style="margin-top:6px">GENESIS</div></div><div class="right"><div class="micro">A LIVING UNIVERSE OF KNOWLEDGE</div><div class="micro">CONCEPTUAL SIMULATION</div></div></header><div class="audio-note" id="audioNote">Sound available · select Sound</div><section class="chapter" id="chapter"><div class="eyebrow"><span class="signal" id="signal"></span><span id="number">01 / 11</span><span id="concept">BEING</span></div><h1 id="title">VITAE</h1><p id="ko">하나의 존재.</p><div class="en" id="en">A point of being.</div></section><div class="stats" id="stats"><div class="stat"><small>EXISTENCES</small><span id="nn">1</span></div><div class="stat"><small>CONNECTIONS</small><span id="ee">0</span></div><div class="stat"><small>ATLASES</small><span id="gg">0</span></div></div><div class="white" id="white"></div><section class="end" id="end" aria-label="ARC ATLAS VITAE identity hub"><svg class="paper-curl" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><defs>
  <linearGradient id="paperUnderHub" gradientUnits="userSpaceOnUse" x1="27" y1="28" x2="53" y2="0"><stop stop-color="#9691a6"/><stop offset=".30" stop-color="#bcb6cb"/><stop offset=".70" stop-color="#e6e3ed"/><stop offset="1" stop-color="#f7f7fa"/></linearGradient>
@@ -797,11 +851,15 @@ dialog.addEventListener('close',()=>{source?.setAttribute('aria-expanded','false
 (()=>{'use strict';
  const root=document.getElementById('root'),hint=document.getElementById('returnHint'),skip=document.getElementById('skip'),replay=document.getElementById('replay');
  const key='aav.hasVisited';let returning=false;
- try{returning=localStorage.getItem(key)==='1';localStorage.setItem(key,'1')}catch(e){}
- if(!returning||root.classList.contains('done'))return;
- let timer;const hide=()=>{clearTimeout(timer);root.classList.remove('return-cue');hint.hidden=true};
- hint.hidden=false;root.classList.add('return-cue');timer=setTimeout(hide,5000);
- skip.addEventListener('click',hide,{once:true});replay.addEventListener('click',hide,{once:true});
- const observer=new MutationObserver(()=>{if(root.classList.contains('done')){hide();observer.disconnect()}});observer.observe(root,{attributes:true,attributeFilter:['class']});
+ for(const name of ['localStorage','sessionStorage']){try{const store=window[name];returning=returning||store.getItem(key)==='1';store.setItem(key,'1')}catch(e){}}
+ try{returning=returning||document.cookie.split(';').some(s=>s.trim()==='aavVisited=1');document.cookie='aavVisited=1; Max-Age=31536000; Path=/; SameSite=Lax'}catch(e){}
+ let timer,fadeTimer;
+ const hide=()=>{clearTimeout(timer);clearTimeout(fadeTimer);root.classList.remove('return-cue','return-fade','return-accent');hint.hidden=true};
+ const finish=()=>{root.classList.add('return-fade');fadeTimer=setTimeout(()=>{hint.hidden=true;root.classList.remove('return-cue','return-fade')},450)};
+ const show=()=>{if(root.classList.contains('done'))return;hide();hint.hidden=false;void hint.offsetWidth;root.classList.add('return-cue','return-accent');timer=setTimeout(finish,12000)};
+ if(returning)show();
+ window.addEventListener('pageshow',e=>{if(e.persisted)show()});
+ skip.addEventListener('click',hide);replay.addEventListener('click',hide);
+ const observer=new MutationObserver(()=>{if(root.classList.contains('done')&&root.classList.contains('return-accent'))hide()});observer.observe(root,{attributes:true,attributeFilter:['class']});
 })();
 </script></body></html>

@@ -28,5 +28,3 @@ V28: V27 공개 배포본 기반. 랩실을 IDENTITY / STRUCTURE / POSSIBILITIES
 V29: organization first, six navigation categories in discovery-to-sharing order; four-department business matrix with social-value and unassigned ideas separated; responsive iris navigation. Both LAB entry paths updated.
 
 V30: Five open scrolling LAB categories; original tree, maps, room interactions and audio controls retained.
-
-2026-12-10 v32: classification-lab.html 추가. ARC index.html 원본 유지. 앱 상상지도·인지착시 프리뷰·랩실 해당 영역 연계. 생활 재구성은 자기기록용 시제품; 치료·복지 효과 미검증. 개인용 ZIP은 공개 저장소에 올리지 마세요.

@@ -1892,8 +1892,8 @@ html #root:not(.done)>.controls>#skip{color:#496cc5!important}
 <dialog aria-label="OOPS!" class="oops-choice-page" id="oopsChoice">
 <button aria-label="Close" id="oopsChoiceClose" title="Close" type="button">×</button>
 <div class="oops-choice-options">
-<a class="lab-here-link" href="./lab.html" target="_self">LAB is here!</a>
-<button id="oopsChoiceAbout" type="button">About <svg class="lab-about-arrow" aria-hidden="true" width="27" height="15" viewBox="0 0 30 16" fill="none" stroke="#7264cf" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="28" height="14" rx="3" stroke-dasharray=".1 2.3"/><path d="M11 11L19 5M14 5h5v5"/></svg></button>
+<a class="lab-here-link" href="./lab.html" target="_self"><span class="lab-here-motion">LAB is here!</span></a>
+<button id="oopsChoiceAbout" type="button" aria-label="What is the lab? Open introduction"><span>What is</span><svg class="lab-choice-emblem" aria-hidden="true" width="43" height="22" viewBox="0 0 58 28" xmlns="http://www.w3.org/2000/svg"><rect fill="none" height="24" rx="5" stroke="#7264cf" stroke-dasharray=".1 2.6" stroke-linecap="round" stroke-width="1.2" width="54" x="2" y="2"/><path d="M-4 -4.5 C-4 -8.7 4.7 -8.8 4.7 -4.1 C4.7 -.8 0 0 0 3.0 M0 6.7 L0 6.8" fill="none" stroke="#7264cf" stroke-linecap="round" stroke-width="2.8" transform="translate(29 14) scale(.90 .96)"/></svg><span>?</span></button>
 </div>
 </dialog>
 <dialog aria-labelledby="oopsBrandTitle labTitle" id="labAbout">
@@ -2396,4 +2396,14 @@ html #root #end .identity .portals{font-size:clamp(22px,3.9vw,44px)!important;to
 html #root #end .identity .portal span,html #root #end .identity .portal[data-mode=atlas] span{letter-spacing:.045em!important;}
 #wanderCaption{white-space:pre-line!important;text-align:center;}
 @media(max-width:600px){html #root #end .identity .arc-new-mark{width:78%!important;height:47%!important;top:10%!important;}html #root #end .identity .portals{font-size:clamp(20px,6vw,28px)!important;top:65%!important;gap:.48em!important;}}
-</style><style id="wordmark-final-scale">html #root #end .identity .portals .portal{font-size:clamp(23px,3vw,40px)!important;line-height:1.15!important;}html #root #end .identity .portals .portal span{font-size:inherit!important;letter-spacing:.045em!important;}@media(max-width:600px){html #root #end .identity .portals .portal{font-size:clamp(19px,5.8vw,25px)!important;}}</style></body></html>
+</style><style id="wordmark-final-scale">html #root #end .identity .portals .portal{font-size:clamp(23px,3vw,40px)!important;line-height:1.15!important;}html #root #end .identity .portals .portal span{font-size:inherit!important;letter-spacing:.045em!important;}@media(max-width:600px){html #root #end .identity .portals .portal{font-size:clamp(19px,5.8vw,25px)!important;}}</style><style id="lab-choice-final">
+html #oopsChoice .oops-choice-options{gap:clamp(12px,2.2vh,20px)!important;}
+html #oopsChoice .oops-choice-options :is(a,button){font-size:clamp(17px,2vw,20px)!important;line-height:1.45!important;letter-spacing:.025em!important;color:#85858d!important;min-height:44px;box-sizing:border-box;}
+html #oopsChoice .oops-choice-options .lab-here-link{font-weight:600!important;}
+html #oopsChoice #oopsChoiceAbout{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-weight:400!important;}
+html #oopsChoice .lab-choice-emblem{width:2.3em;height:1.12em;display:block;flex:none;}
+html #oopsChoice .lab-here-motion{display:inline-block;transform-origin:50% 80%;}
+html #oopsChoice[open] .lab-here-motion{animation:labHereWiggle 6.5s 1s ease-in-out infinite;}
+@keyframes labHereWiggle{0%,17%,100%{transform:translateX(0) rotate(0)}3%{transform:translateX(-2px) rotate(-2deg)}6%{transform:translateX(2px) rotate(2deg)}9%{transform:translateX(-1.3px) rotate(-1.2deg)}12%{transform:translateX(1px) rotate(.8deg)}15%{transform:translateX(0) rotate(0)}}
+@media(prefers-reduced-motion:reduce){html #oopsChoice[open] .lab-here-motion{animation:none!important}}
+</style></body></html>

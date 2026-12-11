@@ -14,7 +14,9 @@ setCategories(defaultCategories);
 function categoryOf(p){const tag=(p.tags||[]).find(t=>t.startsWith('분류:'));return tag?tag.slice(3):'reflection';}
 function categoryLabel(p){return categories[categoryOf(p)]||'미분류';}
 async function fetchCategories(db){let rows=[];for(let from=0;;from+=100){const part=check(await db.from('essay_categories').select('*').order('sort_order').order('id').range(from,from+99));rows.push(...part);if(part.length<100)return rows;}}
-function visibleTags(p){return (p.tags||[]).filter(t=>!t.startsWith('분류:'));}
+const formatLabels={essay:'사유와 에세이',column:'전문 칼럼',research:'연구 노트',development:'개발 노트'};
+function formatOf(p){const k=(p.tags||[]).find(t=>t.startsWith('형식:'))?.slice(3);return Object.hasOwn(formatLabels,k)?k:'essay';}
+function visibleTags(p){return (p.tags||[]).filter(t=>!t.startsWith('분류:')&&!t.startsWith('형식:'));}
 const bucket='essay-media';
 const blobURLs=new Set();
 function clearBlobs(){for(const u of blobURLs)URL.revokeObjectURL(u);blobURLs.clear();}

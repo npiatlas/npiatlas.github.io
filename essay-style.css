@@ -44,3 +44,10 @@ html,body{background:#fff;color:var(--ink)}body{font:400 14px/1.65 var(--oops-te
 .essay-arc-wordmark{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:inherit;letter-spacing:.015em;}
 .essay-arc-blue{color:#496cc5;}
 .essay-arc-vitae{display:inline-block;color:#496cc5;background:linear-gradient(90deg,#496cc5 0%,#83bddd 47%,#b6e442 78%,#b6e442 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+
+/* ARC title links to the original intro; its separate button expands the article. */
+.essay-arc-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.essay-arc-title-row .essay-arc-intro-link{font:inherit;text-decoration:none;min-width:0;line-height:inherit;}
+.essay-arc-title-row .essay-arc-wordmark{font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:.015em;}
+.essay-arc-title-row .essay-arc-expand{width:32px;min-height:32px;flex:0 0 32px;justify-content:flex-end;}
+.essay-arc-intro-link:focus-visible{outline:1px solid #7264cf;outline-offset:4px;}

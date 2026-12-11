@@ -35,3 +35,7 @@ html,body{background:#fff;color:var(--ink)}body{font:400 14px/1.65 var(--oops-te
 
 /* Public list: show only formats with published posts. */
 .category-nav{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:flex-end;align-items:center!important;gap:5px 15px!important}.category-nav button[aria-pressed=true]:before{background:#b5df43!important}.category-nav button:before{background:#7264cf!important}.category-nav button[aria-pressed=true]:before{background:#b5df43!important}.essay-list-item,.essay-list-item+article{margin:25px 0 35px;padding:0;border:0;scroll-margin-top:20px}.essay-title-toggle{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}.essay-toggle-sign{color:#7264cf;font-size:15px;font-weight:400}.essay-title-toggle:focus-visible{outline:1px solid #7264cf;outline-offset:4px}.essay-expanded[hidden]{display:none!important}.essay-post-link{display:inline-block;font-size:12px;margin-top:16px}.essay-list-item h2{margin-bottom:5px}.essay-list-item .article-category{margin-bottom:5px}
+
+/* v11: link to original LAB space below transferred articles */
+.essay-lab-link{display:block;width:fit-content;margin-top:12px;color:#7264cf;font-size:12px;font-weight:400;line-height:1.6;}
+.essay-lab-link + .essay-post-link{margin-top:8px;}

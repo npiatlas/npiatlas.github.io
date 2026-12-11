@@ -39,3 +39,8 @@ html,body{background:#fff;color:var(--ink)}body{font:400 14px/1.65 var(--oops-te
 /* v11: link to original LAB space below transferred articles */
 .essay-lab-link{display:block;width:fit-content;margin-top:12px;color:#7264cf;font-size:12px;font-weight:400;line-height:1.6;}
 .essay-lab-link + .essay-post-link{margin-top:8px;}
+
+/* v13: preserve the existing ARC intro wordmark palette. */
+.essay-arc-wordmark{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:inherit;letter-spacing:.015em;}
+.essay-arc-blue{color:#496cc5;}
+.essay-arc-vitae{display:inline-block;color:#496cc5;background:linear-gradient(90deg,#496cc5 0%,#83bddd 47%,#b6e442 78%,#b6e442 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}

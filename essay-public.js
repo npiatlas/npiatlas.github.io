@@ -34,7 +34,7 @@ const bodyOf=p=>lang==='en'?(translated(p)?.body||p.body):p.body;
 function introRank(p){return (p.id===migrated[0].id||p.title?.trim()==='점에서 세계로'?0:p.id===migrated[1].id||/^ARC\s+ATLAS\s+VITAE(?:\s*(?:작품\s*소개|소개))?$/i.test((p.title||'').trim())?1:2);}
 function postTime(p){const t=Date.parse(p.published_at||p.display_date||'');return Number.isFinite(t)?t:0;}
 function prepare(){
-for(const p of entries){if((p.id===accessEssay.id||p.title?.trim()===accessEssay.title)&&typeof p.body==='string')p.body=p.body.replace("손을 움직이기 어려운 사람에게","신체적 제약이나 일시적인 어려움으로 버튼을 누르기 힘든 사람에게").replace("랩실에서 앞으로 탐구하고 싶은 건, 기술이 사람의 의도를 잘못 짚었을 때 그 사람이 얼마나 쉽게 “그게 아니야”라고 말할 수 있는가 하는 문제다.","기술이 사람의 의도를 잘못 짚었을 때, 그 사람은 얼마나 쉽게 “그게 아니야”라고 말할 수 있을까.");}
+for(const p of entries){if((p.id===accessEssay.id||p.title?.trim()===accessEssay.title)&&typeof p.body==='string')p.body=p.body.replace("손을 움직이기 어려운 사람에게","신체적 제약이나 일시적인 어려움으로 버튼을 누르기 힘든 사람에게").replace(/랩실에서\s*앞으로\s*탐구해?\s*보고\s*싶은\s*(?:건|것은|것이 있다면)\s*[,，:]?\s*|랩실에서\s*앞으로\s*탐구하고\s*싶은\s*(?:건|것은)\s*[,，:]?\s*/g,"").replace(/기술이 사람의 의도를 잘못 짚었을 때\s*,?\s*그 사람이 얼마나 쉽게 [“"]그게 아니야[”"]라고 말할 수 있는가 하는 문제다\./g,"기술이 사람의 의도를 잘못 짚었을 때, 그 사람은 얼마나 쉽게 “그게 아니야”라고 말할 수 있을까.");}
 if(!entries.some(p=>p.id===accessEssay.id||p.title===accessEssay.title))entries.push(accessEssay);
 for(const p of entries){if(p.id===futurePost.id||p.title?.trim()===futurePost.title)p.body=futurePost.body;}
 if(!entries.some(p=>p.id===futurePost.id||p.title?.trim()===futurePost.title))entries.push(futurePost);

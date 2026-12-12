@@ -1,0 +1,75 @@
+/* Shared reading and navigation geometry */
+html[data-lab-page]{--edge:max(16px,env(safe-area-inset-right));--left:max(20px,env(safe-area-inset-left));--barY:max(16px,env(safe-area-inset-top));--voice:calc(var(--edge) + 42px);--locale:calc(var(--edge) + 85px);--reading:"Helvetica Neue",Arial,"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--ink-lab:#515362;--accent-lab:#6354ba}
+html[data-lab-page] :focus-visible{outline:2px solid #9486df;outline-offset:3px}
+html[data-lab-page] body :is(#lab-exit,.essay-public-main>.essay-exit-row .aav-close-x,.bio-close,main>a.close,header a.close){position:fixed!important;top:var(--barY)!important;right:var(--edge)!important;left:auto!important;display:grid!important;place-items:center;width:36px!important;height:36px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border:0;background:transparent;z-index:120!important;font-size:0!important;color:var(--muted,#747583)!important;pointer-events:auto!important}
+html[data-lab-page] body :is(.bio-close,header a.close,main>a.close,#lab-exit) svg{display:none!important}
+html[data-lab-page] body :is(.bio-close,header a.close,main>a.close,#lab-exit)::before,html[data-lab-page] body :is(.bio-close,header a.close,main>a.close,#lab-exit)::after{content:"";position:absolute;top:50%;left:50%;height:1.5px;width:17px;background:currentColor;border-radius:2px;transform:translate(-50%,-50%) rotate(45deg)}
+html[data-lab-page] body :is(.bio-close,header a.close,main>a.close,#lab-exit)::after{transform:translate(-50%,-50%) rotate(-45deg)}
+html[data-lab-page] body :is(header .controls .lang,.essay-language,.seem-lang,dialog#oopsChoice[open] .entry-lang){position:fixed!important;top:var(--barY)!important;right:var(--locale)!important;left:auto!important;height:36px!important;width:74px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:0!important;z-index:111!important;color:#737481;font:400 11px/1 var(--reading)!important;pointer-events:auto!important}
+html[data-lab-page] body :is(header .controls .lang,.essay-language,.seem-lang,dialog#oopsChoice[open] .entry-lang) button{min-width:34px!important;height:36px!important;margin:0!important;padding:0!important;font-family:var(--reading)!important;font-size:12px!important;letter-spacing:0!important}
+html[data-lab-page] body :is(header .controls .sound.quiet-sound,dialog#oopsChoice[open] .entry-sound){position:fixed!important;top:var(--barY)!important;right:var(--voice)!important;left:auto!important;margin:0!important;width:36px!important;height:36px!important;padding:0!important;display:grid!important;place-items:center!important;pointer-events:auto!important}
+html[data-lab-page] body.symbol-only header .controls .sound.quiet-sound{display:none!important}
+html[data-lab-page] body>header :is(.home-logo,.imagine-brand),html[data-lab-page=seem] body>header>a{position:absolute!important;top:var(--barY)!important;left:var(--left)!important;height:36px!important;display:flex;align-items:center}
+html[data-lab-page=lab] body.symbol-only header .home-logo{display:none!important}
+html[data-lab-page=lab] body>header .controls{display:contents!important}
+html[data-lab-page=lab] body>header{min-height:70px!important;height:70px!important}
+html[data-lab-page=lab] .lab-current-table :is(th,td){padding:9px 3px!important;font-size:12px!important}
+html[data-lab-page=lab] :is(.lab-current-title,.lx-title,.dot-experiment-title){letter-spacing:-.02em!important;font-weight:600!important}
+html[data-lab-page=lab] .lx-desc{font:400 14px/1.8 var(--reading)!important;max-width:56ch;word-break:keep-all}
+html[data-lab-page=lab] button.dot-option{min-height:36px;padding-inline:10px;border-radius:9px;font-size:13px}
+html[data-lab-page=lab] .lx-title{font-size:24px!important}
+html[data-lab-page=imagine] .hero h1,html[data-lab-page=future] main h1,html[data-lab-page=essays] #essayHeading,html[data-lab-page=bio] main h1{font:600 clamp(26px,4vw,34px)/1.28 var(--reading)!important;letter-spacing:-.035em!important;color:var(--iris,var(--accent-lab))!important}
+html[data-lab-page=imagine] .hero .intro,html[data-lab-page=essays] .article-body,html[data-lab-page=bio] article p{color:var(--ink-lab);font:400 15px/1.93 var(--reading)!important;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.01em}
+html[data-lab-page=imagine] .hero .intro p{font-size:inherit!important;line-height:inherit!important;margin-block:0 15px!important}
+html[data-lab-page=imagine] .hero .en,html[data-lab-page=bio] .eyebrow,html[data-lab-page=seem] .top{letter-spacing:.11em!important;font:500 11px/1.5 var(--reading)!important;color:var(--accent-lab)!important}
+html[data-lab-page=seem] body>header{position:sticky;top:0;z-index:30;height:68px;box-sizing:border-box;background:white}
+html[data-lab-page=seem] .question{font:600 clamp(19px,3vw,23px)/1.45 var(--reading);color:var(--ink-lab)}
+html[data-lab-page=seem] .hint{font-size:14px;line-height:1.75;color:#626371}
+html[data-lab-page=seem] .reveal{font-size:14px;letter-spacing:0;font-weight:500}
+html[data-lab-page=seem] .note{color:#737480;font-size:11px}
+html[data-lab-page=essays] body main.essay-public-main>.essay-exit-row,html[data-lab-page=future] main>.theme,html[data-lab-page=bio] body::before{content:"";display:flex;position:fixed;top:0;inset-inline:0;height:calc(48px + var(--barY));background:var(--bg,#fff);z-index:60;align-items:center;justify-content:center;margin:0;padding:0}
+html[data-lab-page=essays] body main.essay-public-main{padding-top:88px!important}
+html[data-lab-page=essays] .essay-arc-search{box-shadow:none;border:1px solid #e4e2ee}
+html[data-lab-page=essays] .essay-title-toggle{letter-spacing:-.025em}
+html[data-lab-page=future] main{padding-top:90px}
+html[data-lab-page=future] .lead{font-weight:500;letter-spacing:-.016em;line-height:1.8;word-break:keep-all}
+html[data-lab-page=future] .step{row-gap:10px;line-height:1.85}
+html[data-lab-page=bio] .back{position:fixed;top:var(--barY);left:var(--left);height:36px;z-index:90;margin:0;padding:0;display:flex;align-items:center}
+html[data-lab-page=bio] main{padding-top:104px}
+html[data-lab-page=bio] header{margin-bottom:32px}
+html[data-lab-page=bio][data-theme=neon]{--bg:#440fe1;--ink-lab:white;--accent-lab:white}
+html[data-lab-page=arc] #root:not(.done) #header .micro{letter-spacing:.1em}
+html[data-lab-page=arc] #root>.controls button:focus-visible{outline-color:#c7f460}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-help-copy{font-size:12px;color:#565764}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-help-copy dt{margin-top:12px}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-help-copy p:last-child{font-size:12px}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .cognition-live .choice-art path{fill:#7264cf;stroke:none}
+html[data-lab-page=arc] body dialog#oopsChoice[open][data-theme=neon] .cognition-live .choice-art path{fill:#e6dfff}
+@media(max-width:899px) and (orientation:portrait){
+html[data-lab-page] body dialog#oopsChoice[open] #entryMobileHeader .entry-theme{left:var(--left)!important;top:var(--barY)!important;transform:none!important}
+html[data-lab-page] body dialog#oopsChoice[open] #entryMobileHeader .entry-lang{top:var(--barY)!important;right:var(--locale)!important;position:absolute!important}
+html[data-lab-page] body dialog#oopsChoice[open] #entryMobileHeader .entry-sound{top:var(--barY)!important;right:var(--voice)!important;position:absolute!important}
+html[data-lab-page] body dialog#oopsChoice .entry-theme button{padding-inline:8px!important}
+}
+@media(max-width:360px){html[data-lab-page]{--left:12px;--edge:10px}html[data-lab-page] body dialog#oopsChoice .entry-theme button{padding-inline:6px!important}}
+html[data-lab-page=lab] body.symbol-only>header .controls button.sound.quiet-sound{display:none!important}
+html[data-lab-page=lab] body.symbol-only main{padding-top:8px!important}
+html[data-lab-page=arc] #oopsChoice[open] .cognition-live .choice-art{overflow:visible}
+html[data-lab-page=arc] #oopsChoice[open] .entry-help-copy{max-width:256px}
+html[data-lab-page] body dialog#oopsChoice[open] #entryMobileHeader .entry-lang{height:36px!important}
+html[data-lab-page=lab] body.symbol-only header .controls .sound.quiet-sound{visibility:hidden!important;pointer-events:none!important}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-theme{min-height:36px}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-theme button{min-height:28px}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .oops-choice-options>:is(a,button) small{text-wrap:pretty}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-help summary{min-height:36px!important}
+@media(max-width:899px) and (orientation:landscape){html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-theme{left:var(--left)!important;transform:none!important}}
+html[data-lab-page=arc] body dialog#oopsChoice[data-theme=neon][open] .entry-lang,
+html[data-lab-page=arc] body dialog#oopsChoice[data-theme=neon][open] .entry-lang button{color:#e2dafa!important}
+html[data-lab-page=arc] body dialog#oopsChoice[data-theme=neon][open] .entry-lang [aria-pressed=true]{color:#fff!important}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-help-copy dd{line-height:1.6}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-help-copy dt{font-size:13px}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-work-preview p{font-size:13px!important}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-work-preview #entryNews{font-size:16px!important}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-work-preview{overflow-wrap:anywhere}
+html[data-lab-page=arc] body dialog#oopsChoice[open] .entry-work-preview p.entry-next{margin-top:3px!important}
+@media(max-width:899px) and (orientation:landscape){html[data-lab-page=arc] body dialog#oopsChoice[open] .choice-layout{padding-top:68px!important}}

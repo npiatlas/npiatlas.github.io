@@ -130,4 +130,14 @@ $('motion').onclick=()=>{still=!still;paint()};$('matchValue').oninput=paint;
 $('judge').onclick=()=>{if(submitted){start();return}scores.push(100*Math.abs(+$('matchValue').value-ref)/ref);submitted=true;paint()};
 new MutationObserver(labels).observe($('foot'),{childList:true});labels()
 })();
-</script></body></html>
+</script><style id="seem-editorial-ui-v1">
+html[data-lab-page=seem] body{font-family:"Helvetica Neue","Apple SD Gothic Neo",Arial,"Malgun Gothic",sans-serif;color:#666671}
+html[data-lab-page=seem] main .question,html[data-lab-page=seem] main #challenge{font-family:"Helvetica Neue","Apple SD Gothic Neo",Arial,"Malgun Gothic",sans-serif!important;font-size:clamp(18px,2.7vw,22px)!important;font-weight:300!important;letter-spacing:.035em!important;color:#62626d!important}
+html[data-lab-page=seem] main .seem-switch #guidePreview{font-size:15px!important;font-weight:400!important;letter-spacing:.04em;color:#676571}
+html[data-lab-page=seem] main :is(.seem-switch button,#catalog button,#match button,#guideCard summary,.reveal){font-family:"Helvetica Neue","Apple SD Gothic Neo",Arial,"Malgun Gothic",sans-serif!important;font-weight:400!important;letter-spacing:.035em!important}
+html[data-lab-page=seem] main :is(.seem-switch,#catalog){border-bottom:1px solid #e8e7ee;padding-bottom:8px;width:min(100%,540px)}
+html[data-lab-page=seem] main #match #judge{color:#6254b4;background:#f7f6fb;border:1px solid #c9c2e4;border-radius:3px}
+html[data-lab-page=seem] main #variable{border-top:1px solid #e8e7ee;padding-top:15px}
+html[data-lab-page=seem] main .hint{font-weight:400;letter-spacing:.01em}
+@media(max-width:650px){html[data-lab-page=seem] main .question{font-size:18px!important;word-break:keep-all}html[data-lab-page=seem] main :is(.seem-switch,#catalog){gap:6px 12px}}
+</style></body></html>

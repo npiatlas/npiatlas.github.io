@@ -670,7 +670,7 @@ function appendOrganicStrokes(group,a,py,x,y,id,moving){
  });
 }
 
-const currentLabProjects = [["ARC ATLAS VITAE", "ARC ATLAS VITAE", [2, 2, 1, 1]], ["Imagine!", "Imagine!", [1, 2, 2, 0]], ["SEEM", "SEEM", [2, 2, 2, 0]], ["사이의 글들", "Between the writings", [0, 0, 2, 1]], ["닿아보는 미래", "A Future We Can Touch", [0, 0, 2, 1]], ["RIPPLE", "RIPPLE", [2, 2, 0, 1]]];
+const currentLabProjects = [["ARC ATLAS VITAE", "ARC ATLAS VITAE", [2, 2, 1, 1]], ["Imagine!", "Imagine!", [1, 2, 2, 1]], ["SEEM", "SEEM", [2, 2, 2, 1]], ["사이의 글들", "Between the writings", [0, 0, 2, 1]], ["닿아보는 미래", "A Future We Can Touch", [0, 0, 2, 1]], ["RIPPLE", "RIPPLE", [2, 2, 0, 1]]];
 function labCurrentNote(){
  const wrap=document.createElement('section');wrap.className='lab-current-note';
  const title=document.createElement('h3');title.className='lab-current-title';title.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 Q11.4 12 11.8 21 M4 6 Q12 12 20 18 M3.5 17.5 Q12 12 20 5.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>';title.append(document.createTextNode(t('현재 활동 영역','CURRENT ACTIVITIES')));wrap.append(title);

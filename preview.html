@@ -37,7 +37,7 @@ main [hidden]{display:none!important}
 #match .movingField{animation:driftSeem 3.6s ease-in-out infinite alternate}#match.static .movingField{animation-play-state:paused}
 @keyframes driftSeem{from{transform:translateX(-38px)}to{transform:translateX(38px)}}
 @media(max-width:520px){.seem-switch{margin-bottom:3px}#catalog{gap:3px 10px}#catalog button{font-size:12px}}
-</style></head><body><header><a href="./index.html">ARC ATLAS <b>VITAE</b></a><nav><div class="seem-lang"><button id="ko" aria-pressed="true">KO</button><span>/</span><button id="en" aria-pressed="false">EN</button></div><a class="close" href="./index.html?identity=1&amp;labChoice=1" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></nav></header><main><div class="seem-switch"><button id="toc" aria-expanded="false" aria-controls="catalog"></button><button id="playMode"></button></div>
+</style></head><body><header><a href="./index.html">ARC ATLAS <b>VITAE</b></a><nav><div class="seem-lang"><button id="ko" aria-pressed="true">KO</button><span>/</span><button id="en" aria-pressed="false">EN</button></div><a class="close" href="./index.html?identity=1&amp;labChoice=1" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></nav></header><main><div class="seem-switch"><button id="toc" aria-expanded="false" aria-controls="catalog"></button><button id="playMode"></button><a id="guidePreview" href="./seem-guide.html" style="font:inherit;font-size:13px;color:#6352b5;min-height:40px;padding:5px;display:inline-flex;align-items:center">도감 맛보기</a></div>
 <div id="catalog" hidden></div>
 <section id="match" hidden>
  <div class="top"><span>SEEM · 01</span><span id="round"></span></div>
@@ -54,7 +54,7 @@ main [hidden]{display:none!important}
 </section>
 <div id="explore"><div class="top"><span>PERCEPTION<b>.</b></span><span id="count">01 / 04</span></div><div id="art" class="stage" role="button" tabindex="0" aria-pressed="false" aria-label="착시 비교하기"></div><h1 id="question" class="question"></h1><p id="hint" class="hint" aria-live="polite"></p><div id="variable"><div class="line"><label for="amount" id="parameter"></label><output for="amount" id="measurement"></output></div><input id="amount" type="range" min="0" max="100" value="100"><div class="line"><p id="try"></p><button type="button" id="restore"></button></div><a id="toImagine" hidden></a></div><button id="reveal" class="reveal" aria-pressed="false">TAP TO DISCOVER</button><div class="navigation"><button id="previous" class="arrow" aria-label="이전 실험"><svg viewBox="0 0 20 20" fill="none"><path d="m12 4-6 6 6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="pages"><button class="page" aria-label="크기"></button><button class="page" aria-label="색"></button><button class="page" aria-label="길이"></button><button class="page" aria-label="형태"></button></div><button id="next" class="arrow" aria-label="다음 실험"><svg viewBox="0 0 20 20" fill="none"><path d="m8 4 6 6-6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="foot" class="foot"></div><p id="source" class="source"></p><details id="guideCard"><summary id="guideHead"></summary><div id="guideText"></div></details><div id="note" class="note"></div></div></main>
 <script>
-const $=id=>document.getElementById(id),art=$('art'),iris='#7264cf',lime='#b6e442';let index=0,revealed=false,lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'ko';const t=(a,b)=>lang==='ko'?a:b;
+const $=id=>document.getElementById(id),art=$('art'),iris='#7264cf',lime='#b6e442';let index=Math.max(0,Math.min(3,parseInt(new URLSearchParams(location.search).get('experiment'),10)||0)),revealed=false,lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'ko';const t=(a,b)=>lang==='ko'?a:b;
 const c=(x,y,r,fill,cls='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" class="${cls}"/>`;
 const rings=(x,y,dist,r)=>Array.from({length:6},(_,i)=>c(x+dist*Math.cos(i*Math.PI/3),y+dist*Math.sin(i*Math.PI/3),r,iris,'surround')).join('');
 const experiments=[
@@ -99,7 +99,7 @@ const entries=[
 let playing=false,round=0,scores=[],ref=160,submitted=false,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const L=()=>lang==='ko'?0:1;
 function labels(){
- $('toc').textContent=t('도감 목차','Field guide');$('playMode').textContent=playing?t('실험으로 돌아가기','Back to experiments'):t('길이 맞추기 게임','Match the lines');
+ $('toc').textContent=t('도감 목차','Field guide');$('guidePreview').textContent=t('도감 맛보기','Field guide preview');$('guidePreview').href='./seem-guide.html?lang='+lang;$('playMode').textContent=playing?t('실험으로 돌아가기','Back to experiments'):t('길이 맞추기 게임','Match the lines');
  const e=entries[index],k=L();$('guideHead').textContent=t('도감 · ','Guide · ')+e[k];
  $('guideText').replaceChildren();
  for(let i=0;i<2;i++){let h=document.createElement('strong'),p=document.createElement('p');h.textContent=i?t('비교 방법','How to compare'):t('관찰할 현상','What to notice');p.textContent=e[2+2*i+k];$('guideText').append(h,p)}

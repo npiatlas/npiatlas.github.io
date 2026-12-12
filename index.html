@@ -2688,6 +2688,23 @@ html body dialog#oopsChoice[data-theme=neon][open] .choice-layout{
  letter-spacing:.035em;text-align:center;margin:0;
 }
 .entry-lab-title::before,.entry-lab-title::after{content:"";height:1px;background:var(--lab-fine);flex:1}
+/* First-visit greeting and entry-only wordmark typography. */
+html:not(.arc-gallery-study) #oopsChoice .entry-welcome-once{
+ position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);
+ font:500 9px/1.2 var(--aav-sans,Arial,sans-serif);letter-spacing:.23em;
+ color:var(--lab-accent);white-space:nowrap;pointer-events:none;opacity:0;
+ animation:entryWelcomeOnce 2.6s ease-in-out both;
+}
+@keyframes entryWelcomeOnce{0%{opacity:0}17%,65%{opacity:.8}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){html:not(.arc-gallery-study) #oopsChoice .entry-welcome-once{animation:none;opacity:.8}}
+html:not(.arc-gallery-study) body dialog#oopsChoice[open] .choice-layout .oops-choice-options .choice-label{
+ font-family:var(--aav-sans,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif)!important;
+ font-weight:500!important;letter-spacing:-.035em!important;
+}
+html:not(.arc-gallery-study) #oopsChoice .entry-nemo-art .qm-lab{
+ font-family:"Helvetica Neue",Arial,sans-serif!important;font-weight:500!important;letter-spacing:-.045em!important;
+}
+
 html:not(.arc-gallery-study) body dialog#oopsChoice[open] .choice-layout .oops-choice-options .choice-label{
  color:var(--lab-ink)!important;font-weight:500!important;letter-spacing:-.025em!important;
 }
@@ -3309,4 +3326,4 @@ for(const item of d.querySelectorAll('.oops-choice-options > :is(a,button)')){co
 const sync=()=>{d.style.setProperty('background',d.dataset.theme==='neon'?'#19132f':'#B8B5CC','important');d.style.setProperty('color',d.dataset.theme==='neon'?'#f7f7fa':'#3f3c50','important');};
 new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-theme']});sync();
 const back=document.createElement('a');back.className='gallery-study-back';back.href='./index.html?labChoice=1';const label=()=>back.textContent=d.dataset.entryLang==='en'?'Original layout':'기존 화면 보기';new MutationObserver(label).observe(d,{attributes:true,attributeFilter:['data-entry-lang']});label();d.querySelector('.choice-layout').append(back);
-})();</script></body></html>
+})();</script><script id="entry-welcome-once-script">(()=>{if(!document.documentElement.classList.contains('arc-choice-entry')||new URLSearchParams(location.search).get('gallery')==='1')return;const d=document.getElementById('oopsChoice'),title=d?.querySelector('.entry-lab-title');if(!d?.open||!title)return;const key='arc-entry-welcome-v1';try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch{}const label=document.createElement('span');label.className='entry-welcome-once';label.lang='en';label.setAttribute('aria-hidden','true');label.textContent='WELCOME';title.append(label);label.addEventListener('animationend',()=>label.remove(),{once:true});setTimeout(()=>label.remove(),2800)})();</script></body></html>

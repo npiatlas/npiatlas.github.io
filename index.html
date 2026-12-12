@@ -3164,4 +3164,13 @@ for(const item of items){const age=Date.now()-Date.parse(item.dataset.published)
 <script id="entry-mobile-header-layout-v56">(()=>{const d=document.getElementById('oopsChoice');if(!d)return;const nodes=['.entry-theme','.entry-sound','.entry-lang'].map(s=>d.querySelector(s));if(nodes.some(n=>!n))return;const anchors=nodes.map(n=>{const a=document.createComment('entry control position');n.before(a);return a;});const header=d.querySelector('#entryMobileHeader');const mq=matchMedia('(max-width:899px) and (orientation:portrait)');function sync(){if(mq.matches){nodes.forEach(n=>header.append(n));}else{nodes.forEach((n,i)=>anchors[i].after(n));}}sync();if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);})();</script>
 
 
+<style id="entry-zone-spacing-20261212">
+html body dialog#oopsChoice[open] .oops-choice-options > :is(a,button){border-radius:8px!important;transition:background-color .16s ease!important;-webkit-tap-highlight-color:transparent;}
+html body dialog#oopsChoice[open] .oops-choice-options > :is(a,button):is(:active,:focus-visible){background-color:rgba(114,100,207,.10)!important;}
+html body dialog#oopsChoice[data-theme=neon][open] .oops-choice-options > :is(a,button):is(:active,:focus-visible){background-color:rgba(230,206,255,.16)!important;}
+@media(hover:hover) and (pointer:fine){html body dialog#oopsChoice[open] .oops-choice-options > :is(a,button):hover{background-color:rgba(114,100,207,.075)!important;}html body dialog#oopsChoice[data-theme=neon][open] .oops-choice-options > :is(a,button):hover{background-color:rgba(230,206,255,.12)!important;}}
+@media(max-width:899px),(max-height:480px){html body dialog#oopsChoice[open] .oops-choice-options{gap:clamp(12px,2.2dvh,20px)!important;}html body dialog#oopsChoice[open] .oops-choice-options > :is(a,button){padding-block:6px!important;min-height:68px!important;}}
+@media(min-width:900px) and (min-height:481px){html body dialog#oopsChoice[open] .choice-layout{column-gap:clamp(24px,3.6vw,48px)!important;row-gap:34px!important;}html body dialog#oopsChoice[open] .oops-choice-options > :is(a,button){padding-block:8px!important;min-height:128px!important;}}
+@media(prefers-reduced-motion:reduce){html body dialog#oopsChoice[open] .oops-choice-options > :is(a,button){transition:none!important;}}
+</style>
 </body></html>

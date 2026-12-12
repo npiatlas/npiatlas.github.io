@@ -3190,7 +3190,7 @@ html body dialog#oopsChoice[data-theme=neon][open] .oops-choice-options > :is(a,
 </style>
 <style id="entry-gallery-study-20261213">
 /* Opt-in visual study. Existing entry, ARC intro and all destination content stay unchanged. */
-html.arc-gallery-study body dialog#oopsChoice[open]{--gallery-bg:#414954;--gallery-ink:#f7f7fa;--gallery-muted:#d4d8df;--gallery-panel:rgba(255,255,255,.5);--gallery-art:#6757c5;--gallery-lime:#b6e442;--gallery-border:rgba(255,255,255,.12);color:var(--gallery-ink)!important;overflow-y:auto!important;overflow-x:hidden!important;align-items:start!important}
+html.arc-gallery-study body dialog#oopsChoice[open]{--gallery-bg:#B8B5CC;--gallery-ink:#3f3c50;--gallery-muted:#514e63;--gallery-panel:rgba(255,255,255,.3);--gallery-art:#6757c5;--gallery-lime:#b6e442;--gallery-border:rgba(255,255,255,.12);color:var(--gallery-ink)!important;overflow-y:auto!important;overflow-x:hidden!important;align-items:start!important}
 html.arc-gallery-study body dialog#oopsChoice[data-theme=neon][open]{--gallery-bg:#19132f;--gallery-ink:#f5efff;--gallery-muted:#c5b9dc;--gallery-panel:rgba(181,153,255,.075);--gallery-art:#c4a1ff;--gallery-lime:#d3ff67;--gallery-border:rgba(189,153,255,.24)}
 html.arc-gallery-study body dialog#oopsChoice[open]::backdrop{background:var(--gallery-bg)!important}
 html.arc-gallery-study body dialog#oopsChoice[open] #entryMobileHeader{background:var(--gallery-bg)!important}
@@ -3205,7 +3205,7 @@ html.arc-gallery-study body dialog#oopsChoice[open] .gallery-new-art .gallery-li
 html.arc-gallery-study body dialog#oopsChoice[open] .oops-choice-options>:is(a,button) .choice-label{align-self:stretch!important;text-align:left!important;min-height:0!important;line-height:1.35!important;font-size:clamp(15px,1.55vw,20px)!important;font-weight:500!important;letter-spacing:-.015em!important;margin:13px 0 5px!important;color:var(--gallery-ink)!important;text-shadow:none!important}
 html.arc-gallery-study body dialog#oopsChoice[open] .oops-choice-options>:is(a,button) small{align-self:stretch!important;text-align:left!important;max-width:none!important;min-height:0!important;font-size:12px!important;line-height:1.55!important;font-weight:400!important;color:var(--gallery-muted)!important;margin:0!important;word-break:keep-all}
 html.arc-gallery-study body dialog#oopsChoice[open] .oops-choice-options>[data-fresh] .choice-label:before{position:static!important;display:inline-block!important;margin-right:6px;color:#d7ee91!important}
-html.arc-gallery-study body dialog#oopsChoice[open] .oops-choice-options>:is(a,button):is(:hover,:focus-visible,:active) .entry-gallery-frame{background:rgba(255,255,255,.65);border-color:#ffffff80}
+html.arc-gallery-study body dialog#oopsChoice[open] .oops-choice-options>:is(a,button):is(:hover,:focus-visible,:active) .entry-gallery-frame{background:rgba(255,255,255,.4);border-color:#ffffff80}
 html.arc-gallery-study body dialog#oopsChoice[data-theme=neon][open] .oops-choice-options>:is(a,button):is(:hover,:focus-visible,:active) .entry-gallery-frame{background:rgba(181,153,255,.15);border-color:#c7a6ff80}
 html.arc-gallery-study body dialog#oopsChoice[open] .oops-choice-options>:is(a,button):is(:hover,:focus-visible) .gallery-new-art{transform:translateY(-3px) scale(1.055)}
 html.arc-gallery-study body dialog#oopsChoice[open] .gallery-new-art .gallery-motion{transform-box:fill-box;transform-origin:center}
@@ -3238,6 +3238,15 @@ html.arc-gallery-study body dialog#oopsChoice[open] .entry-author,html.arc-galle
 }
 @media(max-width:899px) and (orientation:landscape){html.arc-gallery-study body dialog#oopsChoice[open] .choice-layout{padding-top:64px!important}}
 @media(prefers-reduced-motion:reduce){html.arc-gallery-study body dialog#oopsChoice[open] .gallery-new-art,html.arc-gallery-study body dialog#oopsChoice[open] .gallery-new-art *{animation:none!important;transition:none!important;transform:none!important}}
+
+html.arc-gallery-study body dialog#oopsChoice[data-theme=white][open] .entry-lang button[aria-pressed=true],html.arc-gallery-study body dialog#oopsChoice[data-theme=white][open] .entry-author a,html.arc-gallery-study body dialog#oopsChoice[data-theme=white][open] .oops-choice-options>[data-fresh] .choice-label:before{color:#51418f!important}
+html.arc-gallery-study body dialog#oopsChoice[data-theme=neon][open] .entry-gallery-frame .gallery-new-art{animation:entry-spring-v7 var(--beat,.518s) linear infinite!important;animation-delay:var(--motion-phase,0s)!important;transform-origin:50% 76%;filter:drop-shadow(0 0 2px #ba8bff85) drop-shadow(0 0 6px #a77bff48)}
+html.arc-gallery-study body dialog#oopsChoice[data-theme=neon][open] .imagine-live .gallery-new-art .gallery-motion{animation:gallery-neon-wave var(--cycle,2.072s) ease-in-out infinite!important;animation-delay:calc(var(--motion-phase,0s) - var(--delay,0ms))!important}
+html.arc-gallery-study body dialog#oopsChoice[data-theme=neon][open] .future-live .gallery-new-art .gallery-motion{animation:gallery-neon-rise var(--cycle,2.072s) ease-in-out infinite!important;animation-delay:calc(var(--motion-phase,0s) - var(--delay,0ms))!important}
+html.arc-gallery-study body dialog#oopsChoice[data-theme=neon][open] .symbol-live .gallery-new-art .gallery-motion{animation:gallery-orbit var(--cycle,2.072s) ease-in-out infinite!important;animation-delay:var(--motion-phase,0s)!important}
+@keyframes gallery-neon-wave{0%,100%{transform:translateY(0)}25%{transform:translateY(-5px)}75%{transform:translateY(5px)}}
+@keyframes gallery-neon-rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){html.arc-gallery-study body dialog#oopsChoice[data-theme=neon][open] .entry-gallery-frame .gallery-new-art,html.arc-gallery-study body dialog#oopsChoice[data-theme=neon][open] .gallery-new-art .gallery-motion{animation:none!important;transform:none!important}}
 </style><script id="entry-gallery-study-script">(()=>{
 if(new URLSearchParams(location.search).get('gallery')!=='1'||!document.documentElement.classList.contains('arc-choice-entry'))return;
 const d=document.getElementById('oopsChoice');if(!d)return;document.documentElement.classList.add('arc-gallery-study');
@@ -3249,7 +3258,7 @@ const designs={
 'essays-live':svg('<g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M43 64Q90 10 137 64" stroke-dasharray="1.4 4"/><path d="M70 59H110M77 51H103M83 43H97" opacity=".75"/></g><circle cx="43" cy="64" r="6" fill="currentColor"/><circle cx="137" cy="64" r="4" class="gallery-lime"/>')
 };
 for(const item of d.querySelectorAll('.oops-choice-options > :is(a,button)')){const art=item.querySelector('.choice-art');if(!art)continue;const frame=document.createElement('span');frame.className='entry-gallery-frame';art.before(frame);frame.append(art);const key=Object.keys(designs).find(k=>item.classList.contains(k));if(key){art.classList.add('gallery-old-art');frame.insertAdjacentHTML('beforeend',designs[key]);}}
-const sync=()=>{d.style.setProperty('background',d.dataset.theme==='neon'?'#19132f':'#414954','important');d.style.setProperty('color','#f7f7fa','important');};
+const sync=()=>{d.style.setProperty('background',d.dataset.theme==='neon'?'#19132f':'#B8B5CC','important');d.style.setProperty('color',d.dataset.theme==='neon'?'#f7f7fa':'#3f3c50','important');};
 new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-theme']});sync();
 const back=document.createElement('a');back.className='gallery-study-back';back.href='./index.html?labChoice=1';const label=()=>back.textContent=d.dataset.entryLang==='en'?'Original layout':'기존 화면 보기';new MutationObserver(label).observe(d,{attributes:true,attributeFilter:['data-entry-lang']});label();d.querySelector('.choice-layout').append(back);
 })();</script></body></html>

@@ -1099,6 +1099,7 @@ function categorizeLab(root){
  ['identity','랩실 소개','ABOUT','이곳은 어떤 곳인가?','What kind of place is this?',['lab-origin','lab-symbols','lab-philosophy','lab-every-life']],
  ['structure','조직과 사업','STRUCTURE','무엇을 하는가?','What do we do?',['lab-business']],
  ['framework','운영 체계','FRAMEWORK','어떤 기준과 방법으로 만드는가?','How do we work?',['lab-operating-framework','lab-stabilization','lab-practices']],
+ ['development-model','개발 모형','DEVELOPMENT MODEL','어떤 수준과 목적으로 탐구하는가?','At what level and for what purpose do we explore?',['lab-development-model']],
  ['possibilities','가능성','POSSIBILITIES','무엇을 할 수 있는가?','What might be possible?',['lab-imagination','lab-extra-combinations','lab-more-maps','lab-app-archive','lab-unknown']],
  ['archive','수집과 기록','ARCHIVE','무엇을 축적하는가?','What do we collect?',['lab-collections','lab-reference','lab-questions']],
  ['laboratory','실험 공간','EXPERIMENTS','무엇을 경험할 수 있는가?','What can we experience?',['lab-rooms']]];
@@ -1117,6 +1118,7 @@ function categorizeLab(root){
  const publicSpaces=[];
  const spaces=publicSpaces.map(([id,en,ko,dk,de])=>{const a=el('section','lx-section lab-public-space');a.id='lab-public-'+id;const link=el('a','lab-public-link');link.href=prefix+id+'.html?lang='+lang;link.append(el('i','lab-public-dot'),el('span','',en),el('small','',t(ko,'')));a.append(link,el('p','lx-desc',t(dk,de)));return a});
  const framework=labOperatingFramework(root);const model=el('section','lx-section');model.id='lab-stabilization';model.append(el('h2','lx-title',t('체계 기반 안정화 모형','Structure-based stabilization model')),el('p','lx-desc',t('자체 연구·개발 중인 개념 모형(가칭)입니다. 복잡한 정보와 생각을 분류하고 구조화하여 시각화한 뒤, 개인의 목적과 상황에 맞춰 적용하고 계획하는 과정을 통해 불확실성과 복잡성의 감소를 지향합니다. 아직 학술적 효과가 검증된 모형은 아닙니다.','A provisional conceptual model under independent research and development. It aims to reduce complexity and uncertainty by organizing and visualizing information, applying it to individual contexts and planning. Its effects have not yet been scientifically validated.')),el('p','lab-model-flow',t('혼재 → 분류 → 구조화 → 시각화 → 적용 → 계획 → 안정화','Mixed information → Classification → Structuring → Visualization → Application → Planning → Stabilization'))); const lookup=new Map([...root.children,business,life,unknown,archiveRoom,questionRoom,intro,buildDotLab(),framework,model,...spaces].map(n=>[n.id,n]));
+ const developmentModel=el('section','lx-section');developmentModel.id='lab-development-model';developmentModel.append(el('p','lx-desc',t('난이도 5단계 × 목적 7가지 × 학문 분류. 콘텐츠마다 여러 태그를 부여하는 공통 개발 모형과 이매진 적용 사례입니다.','Five levels × seven purposes × disciplines. A shared multi-tag development model and an Imagine application.')));const developmentLink=el('a','v22-app-link',t('개발 모형 및 탐색 기능 열기','Explore the development model'));developmentLink.href=prefix+'development-model.html?lang='+lang;developmentModel.append(developmentLink);lookup.set(developmentModel.id,developmentModel);
  const nav=el('nav','lab-category-nav');nav.setAttribute('aria-label',t('랩실 탐색','Explore the lab'));
  sections.forEach(([id,ko,en,qko,qen,ids],i)=>{
   const group=el('section','lab-category');group.id='lab-category-'+id;

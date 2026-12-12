@@ -607,18 +607,44 @@ html body #lab-organization .tree-scroll{overflow-x:auto!important;overflow-y:hi
 <style id="lab-final-tweaks">html body #lab-organization .tree-scroll{max-width:920px!important;margin-inline:auto!important;overflow-x:auto!important;overflow-y:hidden!important}html body #lab-organization .tree-scroll>svg{width:920px!important;min-width:920px!important;max-width:none!important;height:auto!important;margin:0 auto!important}html body #lab-organization .home-footer{display:none!important;margin:0!important;height:0!important;min-height:0!important}.lab-fold-controls button{font-weight:400!important}.lab-fold-controls button[aria-pressed=true]{font-weight:700!important}html .lab-category.reading-active #lab-philosophy .v22-mode::before{background:radial-gradient(ellipse at 47% 43%,rgba(190,255,40,.38) 0%,rgba(190,255,40,.25) 35%,rgba(190,255,40,.10) 57%,rgba(190,255,40,0) 78%)}html body .tree-line.organic-branch:not(.stroke-static){stroke-dasharray:1!important;animation:labInkDraw var(--stroke-duration,750ms) var(--stroke-delay,0ms) ease both!important}@keyframes labInkDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}html body .tree-line.organic-branch.stroke-static{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}.symbol-only .sound,.symbol-only .landscape-hint,.symbol-only .home-logo{display:none!important}.symbol-only main{max-width:850px;margin:0 auto;padding:40px 24px}.symbol-only #lab-symbols{margin:24px auto!important}@media(prefers-reduced-motion:reduce){html body .tree-line.organic-branch{animation:none!important;stroke-dashoffset:0!important;stroke-dasharray:none!important}}</style>
 <style>@media(max-width:700px) and (orientation:portrait){html body #lab-organization .home-top-hint{display:flex!important;visibility:visible!important;opacity:1!important;}html body:not(.symbol-only) #lab-organization .tree-scroll{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;}}</style>
 <link rel="stylesheet" href="../lab-design.css?v=71"><style>
-#lab-symbols .chem{scroll-margin-top:88px;max-width:740px;padding:18px 0;margin:25px 0;font-size:14px;line-height:1.65;color:#555560;text-align:left}
+#lab-symbols .chem{scroll-margin-top:88px;max-width:740px;padding:20px 0;margin:20px 0;font-size:14px;line-height:1.65;color:#555560;text-align:left}
 #lab-symbols .chem.big{font-size:18px}
-#lab-symbols .chem summary{cursor:pointer;font-weight:600;font-size:1.1em;color:#6353b4;margin-bottom:14px}
-#lab-symbols .chem>div{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
-#lab-symbols .chem h4{font-weight:500;font-size:.9em;margin:16px 0 6px}
-#lab-symbols .chem button,#lab-symbols .chem-jump{font:inherit;font-size:.92em;min-height:42px;cursor:pointer;padding:6px 11px;border:1px solid #ded9f0;border-radius:23px;background:transparent;color:#6556b9}
-#lab-symbols .chem button[aria-pressed=true]{background:#6856bd;color:white;border-color:#6856bd}
-#lab-symbols .chem button:disabled{opacity:.45}#lab-symbols .chem p{font:inherit;white-space:pre-line;overflow-wrap:anywhere;margin:12px 0}
-#lab-symbols .chem canvas{width:min(100%,420px);display:block;margin:6px auto 10px;touch-action:none;cursor:grab;background:#faf9ff;border-radius:12px}
+#lab-symbols .chem summary{cursor:pointer;font-weight:600;font-size:1.08em;color:#555560;list-style:none;margin-bottom:8px}
+#lab-symbols .chem summary::-webkit-details-marker{display:none}
+#lab-symbols .chem summary:before{content:'';width:7px;height:7px;background:#7866db;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:8px}
+#lab-symbols .chem[open] summary:before{background:#b6e442}
+#lab-symbols .chem>div{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+#lab-symbols .chem h4{font-weight:500;font-size:.9em;margin:15px 0 5px;color:#7b7789}
+#lab-symbols .chem button,#lab-symbols .chem-jump{font:inherit;font-size:.92em;min-height:38px;cursor:pointer;padding:5px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#6655b3;line-height:1.45}
+#lab-symbols .chem-jump{padding-left:0;font-size:13px}
+#lab-symbols .chem button:hover,#lab-symbols .chem button[aria-pressed=true]{background:#f6f4ff;color:#5d49b7;border-color:#ded9f6}
+#lab-symbols .chem button:disabled{opacity:.4}
+#lab-symbols .chem p{font:inherit;white-space:pre-line;overflow-wrap:anywhere;margin:10px 0;word-break:keep-all}
+#lab-symbols .chem>p:first-of-type{font-size:.94em;color:#767282;margin-bottom:16px}
+#lab-symbols .chem canvas{width:100%;max-width:580px;aspect-ratio:3/2;display:block;margin:8px auto;touch-action:none;cursor:grab;border-radius:12px;background:radial-gradient(ellipse,#fff 0%,#f7f6ff 86%)}
+#lab-symbols .chem>div.actions{justify-content:center;gap:4px}
+#lab-symbols .chem .actions button:not(.watch){border-color:#e7e3f6}
+#lab-symbols .chem .watch{color:#5740bf;font-weight:600}
 #lab-symbols .chem label{display:block;margin-top:20px}
-#lab-symbols .chem input{display:block;max-width:100%;width:26em;padding:9px 0;background:transparent;font:inherit;font-size:max(16px,1em);border:none;border-bottom:1px solid #b6acd9;color:inherit}
+#lab-symbols .chem input[type=text]{display:block;max-width:100%;width:26em;padding:9px 0;background:transparent;font:inherit;font-size:max(16px,1em);border:none;border-bottom:1px solid #b6acd9;color:inherit}
 #lab-symbols .chem small{font:inherit;font-size:.85em}
+#lab-symbols .chem-view{color:#423c60;box-sizing:border-box;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:28px 12px;overflow:auto;text-align:center;background:radial-gradient(ellipse at center,#fff 15%,#efedfc 100%);border:0}
+#lab-symbols .chem-view[open]{display:flex;flex-direction:column;align-items:center;justify-content:safe center}
+#lab-symbols .chem-view canvas{background:none;aspect-ratio:1;width:min(100%,66dvh);flex:none;margin:0 auto}
+#lab-symbols .chem-view .leave-view{position:absolute;top:max(10px,env(safe-area-inset-top));right:15px;font-size:26px;font-weight:300;width:44px}
+.chem-title{font-size:clamp(19px,2.2vw,26px);line-height:1.45;max-width:min(92%,620px);word-break:keep-all;overflow-wrap:anywhere}
+.chem-caption{font-size:13px;color:#736c89;margin:5px 0 14px}
+#lab-symbols .chem .chem-settings label{display:grid;align-items:center;grid-template-columns:66px minmax(84px,160px) 48px;gap:8px;margin:6px auto;font-size:13px}
+.chem-settings input{width:100%;accent-color:#7866db}html.watching-dots{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.chem-view[open]{animation:chem-open .6s ease-out both}@keyframes chem-open{from{opacity:0}to{opacity:1}}}
+#business-expansion h3 .lab-article-link{margin:0;display:inline-block;line-height:1.7;font-weight:500}
+#business-expansion h3{margin:20px 0 3px 18px;color:#6257a1}
+#business-expansion .v22-item p{max-width:680px;margin:5px 0 8px 18px;word-break:keep-all;overflow-wrap:anywhere}
+#business-expansion .v22-item>a{margin:6px 0 8px 18px}
+.lab-category .lab-business-atlas .v22-item{padding-block:11px}
+.lab-expansion .v22-item summary:before{box-sizing:border-box;top:calc(.825em - 3.5px)}
+.lab-expansion .lx-cell .lx-dot,.compact-status.stage-dot,.compact-dot.stage-dot::before,.compact-status.stage-dot::before{aspect-ratio:1;flex:none}
+@media(max-width:650px){.lab-expansion .lx-cell .lx-dot,.compact-status.stage-dot,.compact-status.stage-dot::before{width:13px;height:13px;min-width:13px}}
 </style></head><body class=""><header><button aria-label="Lab home" class="home-logo" data-go="home"><svg aria-hidden="true" class="nemo-static" viewbox="0 0 58 28" xmlns="http://www.w3.org/2000/svg"><rect fill="none" height="24" rx="5" stroke="#7264cf" stroke-dasharray=".1 2.6" stroke-linecap="round" stroke-width="1.2" width="54" x="2" y="2"></rect><path d="M-4 -4.5 C-4 -8.7 4.7 -8.8 4.7 -4.1 C4.7 -.8 0 0 0 3.0 M0 6.7 L0 6.8" fill="none" stroke="#7264cf" stroke-linecap="round" stroke-width="2.8" transform="translate(29 14) scale(.90 .96)"></path></svg><span class="lab-word">lab</span></button><div class="controls"><div aria-label="Language" class="lang"><button aria-label="한국어" data-lang="ko"><span class="code">KO</span><span class="flag">🇰🇷</span></button><span>/</span><button aria-label="English" data-lang="en"><span class="code">EN</span><span class="flag">🇬🇧</span></button></div><button aria-label="소리 켜기" aria-pressed="false" class="sound quiet-sound"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M11 5L5 9H2V15H5L11 19Z"></path><path class="sound-waves" d="M15 8Q20 12 15 16M18 5Q26 12 18 19"></path><path class="sound-muted" d="M16 9L22 15M22 9L16 15"></path></svg></button></div><a id="lab-exit" href="../index.html?labChoice=1" aria-label="랩 선택 화면으로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></header><div class="landscape-hint"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3 Q11.4 12 11.8 21 M4 6 Q12 12 20 18 M3.5 17.5 Q12 12 20 5.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg><span lang="ko">옆으로 밀어 보세요!</span><span lang="en">Swipe sideways for a better view.</span></div><main></main><script>
 function labReferenceCatalog(){return {categories:[["영감","Inspiration","자연·예술·일상에서 발견한 창작의 출발점","Sources of creative ideas"],["디자인","Design","색채·서체·형태·움직임·시각적 구성","Color, typography, form, motion and composition"],["기술","Technical","알고리즘·제작법·인터랙션·구현 원리","Algorithms, fabrication, interaction and implementation"],["학술","Academic","학술서·논문·개념·연구 자료","Books, papers, concepts and research materials"],["제품","Product","앱·게임·교구·출판물 등 제품 사례","Apps, games, kits and publication examples"],["소재","Material","실·종이·빛·색·물감 등 창작 재료","Thread, paper, light, color and art materials"]],records:[["5분 뚝딱 철학","5-minute philosophy (5분 뚝딱 철학)","철학 콘텐츠 참고 · 구체적인 참고 요소는 추후 정리","Philosophy content reference; details pending",[0,3],"철학 · 콘텐츠","Philosophy & content","기존 기록","Existing record"],["Michael Bach — Optical Illusions & Visual Phenomena","Michael Bach — Optical Illusions & Visual Phenomena","시지각·착시 인터랙티브 아카이브 (michaelbach.de/ot/)","Interactive visual perception and illusions archive (michaelbach.de/ot/)",[0,2,3],"인지과학 · 착시","Cognition & illusions","기존 기록","Existing record"],["오기가미 나오코 — 동그라미","Naoko Ogigami — 동그라미","영화 디자인 레퍼런스 · 구체적인 참고 요소는 추후 정리","Film design reference · specific elements to be noted later",[1],"영화 · 디자인","Film & design","기존 기록","Existing record"],["tint. — Lykke Studios","tint. — Lykke Studios","수채화 색 혼합과 퍼즐","Watercolor mixing and puzzles",[0,1,2,4],"앱 · 게임","Apps & games","기존 기록","Existing record"],["Monument Valley","Monument Valley","공간·착시·기하학","Space, illusion and geometry",[0,1,2,4],"앱 · 게임","Apps & games","기존 기록","Existing record"],["Drops","Drops","시각적 어휘 학습","Visual vocabulary learning",[0,1,4],"앱 · 게임","Apps & games","기존 기록","Existing record"],["Hidden Folks (후보 / candidate)","Hidden Folks (후보 / candidate)","흑백 숨은그림 게임; 사용자 확인 전","Black-and-white search game; awaiting confirmation",[0,1,4],"앱 · 게임","Apps & games","기존 기록","Existing record"],["일본 방탈출 게임 / Japanese escape games","일본 방탈출 게임 / Japanese escape games","제목 미확인","Title unconfirmed",[0,4],"앱 · 게임","Apps & games","기존 기록","Existing record"],["강이연 / Yiyun Kang","강이연 / Yiyun Kang","몰입형 미디어아트","Immersive media art",[0,1],"예술 · 디자인","Art & design","기존 기록","Existing record"],["김종민 / cmiscm","김종민 / cmiscm","인터랙티브 디자인","Interactive design",[0,1,2],"예술 · 디자인","Art & design","기존 기록","Existing record"],["한나 — 차차차 / Hanna","한나 — 차차차 / Hanna","사유·감정의 글과 그림","Thought and emotion through text and drawing",[0,1],"예술 · 디자인","Art & design","기존 기록","Existing record"],["안민정 / Minjeong An (후보 / candidate)","안민정 / Minjeong An (후보 / candidate)","해부학적 도식과 시각적 설계; 사용자 확인 전","Anatomical diagrams and visual systems; awaiting confirmation",[0,1],"예술 · 디자인","Art & design","기존 기록","Existing record"],["The New Happy","The New Happy","개념과 감정의 시각화","Conceptual and emotional visualization",[0,1],"예술 · 디자인","Art & design","기존 기록","Existing record"],["꽃의 천사 메리벨 / Floral Magician Mary Bell","꽃의 천사 메리벨 / Floral Magician Mary Bell","꽃이 자라는 장면과 변형","Flower growth and transformation",[0,1],"애니메이션 · 교육","Animation & education","기존 기록","Existing record"],["신기랑 버스나라 (기억명 / remembered title)","신기랑 버스나라 (기억명 / remembered title)","제목 미확인","Title unconfirmed",[0],"애니메이션 · 교육","Animation & education","기존 기록","Existing record"],["에고스트 아일랜드 (기억명 / remembered title)","에고스트 아일랜드 (기억명 / remembered title)","일본 영어교육 애니; 제목 미확인","Japanese English-learning animation; title unconfirmed",[0,4],"애니메이션 · 교육","Animation & education","기존 기록","Existing record"],["석군의 과학","석군의 과학","사용자가 선정한 참고 자료","Creator-selected reference",[0],"과학 · 사유","Science & thought","기존 기록","Existing record"],["식빵이론","식빵이론","사용자가 선정한 참고 자료 · 세부 내용 미정","Creator-selected reference · details pending",[0],"과학 · 사유","Science & thought","기존 기록","Existing record"],["곰브리치 — 서양미술사 / E. H. Gombrich","곰브리치 — 서양미술사 / E. H. Gombrich","도감형 지식서의 질감과 구성","Reference-book texture and composition",[0,1,3,4],"출판 · 시각적 질감","Publishing & visual texture","기존 기록","Existing record"],["매듭 / Knots","매듭 / Knots","한국 및 세계의 전통매듭, 위상수학과 매듭이론, DNA·분자 매듭, 섬유 조형 자료 수집 구상","Planned collection of traditional knot craft, topology, knot theory, DNA and molecular knots, and textile art",[0,2,3,5],"전통공예 · 수학","Traditional craft & mathematics","기존 기록","Existing record"],["안민정 / 김민지 계열 작업 (작가 확인 중)","Minjeong An / Kim Minji reference (identity pending)","기존 참고 기록의 작가 후보. 동일 인물 또는 작품으로 확정하지 않음.","Earlier candidate attribution; identity and work not confirmed.",[0,1],"예술 · 디자인","Art & design","확인 필요","Pending verification"],["요제프 알버스 — 색채의 상호작용","Josef Albers — Interaction of Color","색의 상대적 지각과 상호작용. IMAGINE 색채 실험 참고.","Relative color perception and interaction; reference for IMAGINE color experiments.",[1,3],"색채","Color","소장 도서","Owned book"],["색채의 영향","Color effects (Korean title: 색채의 영향)","소장 도서 기록. 저자·판본 확인 후 서지 정보 보충.","Owned-book record; author and edition to be checked.",[1,3],"색채","Color","소장 · 서지 확인 필요","Owned · bibliographic details pending"],["문은배 — 색채 디자인 교과서","Moon Eun-bae — Color Design Textbook (Korean title)","색채 설계와 조합. IMAGINE 구현 중점 참고.","Color design and combinations; priority reference for IMAGINE.",[1,3],"색채","Color","소장 도서","Owned book"],["문은배 — 한국 전통색 관련 소장 도서","Moon Eun-bae — Korean traditional color book","한국 전통색 독립 영역의 중점 참고. 정확한 서명·판본 확인 필요.","Priority reference for the traditional color section; exact title and edition pending.",[1,3],"색채 · 전통문화","Color & heritage","소장 · 서지 확인 필요","Owned · bibliographic details pending"],["자연의 색과 패턴","Colors and patterns in nature","직접 관찰하거나 촬영한 자연의 색과 형태. 자연색 도감의 수집 주제.","Observed or photographed colors and forms; collection topic for a natural color atlas.",[0,1,5],"자연","Nature","수집 구상","Collection topic"],["한국과 세계의 전통매듭","Korean and world knot crafts","매듭의 형태, 색, 맺는 순서와 제작 기법을 수집하는 주제.","Collect knot forms, colors, sequences and making techniques.",[0,1,2,3],"전통공예","Traditional craft","수집 구상","Collection topic"],["위상수학과 매듭이론","Topology and knot theory","닫힌 수학적 매듭의 분류·불변량·변형. 열린 공예 매듭과 구분.","Classification, invariants and transformations of closed mathematical knots; distinguish from open craft knots.",[2,3],"수학","Mathematics","수집 구상","Collection topic"],["DNA와 분자 매듭","DNA and molecular knots","생명과학·화학에서 매듭 구조를 탐구할 참고자료 수집 주제.","Collect scientific references on knotted structures in biology and chemistry.",[3],"생명과학 · 화학","Biology & chemistry","수집 구상","Collection topic"],["섬유 조형과 매듭 패턴","Textile art and knot patterns","매듭을 조형·장신구·패턴으로 확장하는 작품 탐색.","Explore knot-based sculpture, jewelry and patterns.",[0,1,5],"예술 · 공예","Art & craft","수집 구상","Collection topic"],["매듭 제작 도구와 체험 교구","Knot-making tools and learning kits","실물 키트 구성과 사용성의 비교 참고 주제.","Study kit components and usability.",[2,4],"공예 · 교구","Craft & kits","수집 구상","Collection topic"],["명주실·끈·섬유","Silk thread, cord and fibers","굵기·재질·질감·장력·색을 비교할 소재 수집 주제.","Compare thickness, material, texture, tension and color.",[2,5],"소재","Materials","수집 구상","Collection topic"],["종이·물감·점토·빛","Paper, paint, clay and light","감각과 표현의 차이를 탐구할 소재 수집 주제.","Explore sensory and expressive differences between materials.",[0,5],"소재","Materials","수집 구상","Collection topic"],["이삭토스트","Isaac Toast","브랜드 참고 기록 · 구체적인 참고 요소는 아직 미정","Brand reference; specific aspects not yet specified",[0],"브랜드","Brand","기존 기록","Existing record"],["김민지 — 오혁 앨범 관련 작업 (확인 중)","Kim Minji — OHHYUK album-related work (pending verification)","사용자가 언급한 디자인 참고 대상. 정확한 작품명과 크레디트는 확인 필요.","User-mentioned design reference; exact work and credit pending verification.",[1],"앨범 디자인","Album design","확인 필요","Pending verification"]],groups:[["앱·게임","Apps & games"],["예술·디자인 작업","Art & design works"],["영화·애니메이션","Film & animation"],["과학·철학 콘텐츠 및 웹자료","Science, philosophy & web resources"],["도서·출판물","Books & publications"],["브랜드·제품 사례","Brands & products"],["수집·탐구 예정 주제","Collection & research topics"]],groupIndices:[[3,4,5,6,7],[8,9,10,11,12,20,34],[2,13,14,15],[0,1,16,17],[18,21,22,23,24],[33],[19,25,26,27,28,29,30,31,32]]};}
 function buildArchitecture(ko, full){
@@ -700,7 +726,7 @@ function buildDotLab(){
  const shapes=[['독립','Single','하나의 존재','One existence',[[0,0,0]],[]],['인접','Adjacent','공존','Coexistence',[[-.65,0,0],[.65,0,0]],[]],['선','Line','직접적 관계','Direct relation',[[-1.2,0,0],[0,0,0],[1.2,0,0]],[[0,1],[1,2]]],['수직','Stack','층위 · 축적','Layers · accumulation',[[0,-1.1,0],[0,0,0],[0,1.1,0]],[[0,1],[1,2]]],['중첩','Overlap','공유 · 교차','Sharing · intersection',[[-.13,0,0],[.13,0,0]],[]],['분자형','Molecule','결합 · 구성','Bond · composition',[[0,0,0],[-1,-.75,.2],[1,-.75,.2],[0,1,.4],[0,0,-1.2]],[[0,1],[0,2],[0,3],[0,4]]],['면','Plane','영역 · 구조','Field · structure',[[-1,-.8,0],[1,-.8,0],[1,.8,0],[-1,.8,0]],[[0,1],[1,2],[2,3],[3,0]]],['입방체','Cube','입체 · 공간','Volume · space',[[-.75,-.75,-.75],[.75,-.75,-.75],[.75,.75,-.75],[-.75,.75,-.75],[-.75,-.75,.75],[.75,-.75,.75],[.75,.75,.75],[-.75,.75,.75]],[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]],['군집','Cluster','집합 · 공동체','Group · community',[[-.9,-.4,0],[-.2,-.9,.4],[.7,-.6,0],[1,.2,.3],[.1,.1,0],[-.6,.7,.2],[.5,.8,0]],[]]];
  const game=E('div','dot-game');section.append(game);const live=E('div','dot-status dot-status-live');live.append(E('i','dot-status-mark'),E('span','',t('현재 체험 가능','Available to explore')));game.append(live);game.append(E('h3','dot-experiment-title',t('존재와 연결','Existence and connections')));const selectors=E('div','dot-selectors');game.append(selectors);
  let mi=0,si=0,points=[],edges=[],seen=new Set(),start=performance.now(),paused=false,free=false,angle=.55,tilt=.38,active=null,drag=null,frame=0;
- let dotAudio;function popSound(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;dotAudio=dotAudio||new C();const c=dotAudio;const play=()=>{const now=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(540,now);o.frequency.exponentialRampToValueAtTime(980,now+.055);o.frequency.exponentialRampToValueAtTime(440,now+.135);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.075,now+.013);g.gain.exponentialRampToValueAtTime(.0001,now+.16);o.connect(g);g.connect(c.destination);o.start(now);o.stop(now+.17)};if(c.state==='suspended')c.resume().then(play).catch(()=>{});else play()}catch(e){}}game.addEventListener('click',e=>{if(e.target.closest('button'))popSound()});const buttons=[];function group(title,items,kind){const g=E('div','dot-group');g.append(E('div','dot-label',title));const row=E('div','dot-options');items.forEach((a,i)=>{const b=E('button','dot-option',t(a[0],a[1]));b.type='button';b.onclick=()=>{if(kind===0){mi=i;paused=false;play.textContent=t('멈춤','Pause');if(i===3){try{navigator.vibrate?.(45)}catch(e){}}}else{si=i;free=false;resetPoints()}start=performance.now();update();};row.append(b);buttons.push([b,kind,i])});g.append(row);selectors.append(g)}
+ let dotAudio;function popSound(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;dotAudio=dotAudio||new C();const c=dotAudio;const play=()=>{const now=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(540,now);o.frequency.exponentialRampToValueAtTime(980,now+.055);o.frequency.exponentialRampToValueAtTime(440,now+.135);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.075,now+.013);g.gain.exponentialRampToValueAtTime(.0001,now+.16);o.connect(g);g.connect(c.destination);o.start(now);o.stop(now+.17)};if(c.state==='suspended')c.resume().then(play).catch(()=>{});else play()}catch(e){}}game.addEventListener('click',e=>{if(e.target.closest('button'))popSound()});const buttons=[];function group(title,items,kind){const g=E('div','dot-group');g.append(E('div','dot-label',title));const row=E('div','dot-options');items.forEach((a,i)=>{const b=E('button','dot-option',t(a[0],a[1]));b.type='button';b.onclick=()=>{if(kind===0){mi=i;paused=false;play.textContent=t('멈춤','Pause');if(i===3){try{navigator.vibrate?.(45)}catch(e){}}}else{si=i;free=false;resetPoints();jump.hidden=i!==5}start=performance.now();update();};row.append(b);buttons.push([b,kind,i])});g.append(row);selectors.append(g)}
  group(t('움직임의 경우의 수','Ways to move'),motions,0);group(t('연결의 경우의 수','Ways to connect'),shapes,1);
  const stage=E('div','dot-stage');const canvas=document.createElement('canvas');canvas.tabIndex=0;canvas.setAttribute('aria-label',t('닷 실험 공간. 닷을 드래그하거나 아래 조작 버튼을 사용하세요.','Dot experiment. Drag dots or use the controls below.'));stage.append(canvas);const count=E('span','dot-count');stage.append(count);game.append(stage);
  const meaning=E('div','dot-meaning');const hint=E('p','dot-hint',t('닷을 끌어 위치를 바꾸고, 입방체나 분자형의 빈 공간을 끌어 회전해 보세요.','Drag dots to rearrange them. Drag empty space in the cube or molecule to rotate it.'));game.append(meaning,hint);
@@ -737,10 +763,10 @@ function buildDotLab(){
  canvas.addEventListener('keydown',e=>{if(e.key==='Tab')return;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter'].includes(e.key))return;e.preventDefault();if(e.key==='Enter'){active=(active===null?0:(active+1)%points.length);return}if(active===null||active<0)active=0;if(!free){const sc=Math.min(W,H)*.25;points=proj.map(p=>[(p.x-W/2)/sc,(p.y-H/2)/sc,0]);free=true;angle=tilt=0;update(false)}const p=points[active];p[0]+=(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0)*.08;p[1]+=(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0)*.08});
 function chemistry(){
  const box=E('details','chem'),add=(tag,txt,par=box)=>{let el=E(tag,'',txt);par.append(el);return el};
- add('summary',t('닷으로 만나는 화학','Chemistry in dots'));box.open=true;box.id='dot-chemistry';
+ add('summary',t('점이 원자라면?','What if a dot were an atom?'));add('p',t('점과 점 사이에 선을 그어 보았다. 이번에는 그 선을 결합으로, 점을 원자로 생각해 보자.','We drew a line between two dots. Now imagine the dots as atoms and the line as a bond.'));box.open=true;box.id='dot-chemistry';
  const row=()=>add('div'),btn=(par,label,fn)=>{let b=add('button',label,par);b.type='button';b.onclick=fn;return b};
  const levels=row();add('h4',t('분자 구조','Molecular structures'));const choices=row();add('h4',t('수소 원자 오비탈','Hydrogen orbitals'));const shells=row(),note=add('p'),c=add('canvas'),ctx=c.getContext('2d'),tools=row(),desc=add('p'),extra=add('p');
- c.width=760;c.height=520;c.tabIndex=0;desc.setAttribute('aria-live','polite');
+ tools.className='actions';c.width=1440;c.height=960;c.tabIndex=0;desc.setAttribute('aria-live','polite');
  const list=[
  ['H₂O','O','H',2,104.5,2,t('굽은형','Bent'),t('물','Water')],
  ['CO₂','C','O',2,180,0,t('직선형','Linear'),t('이산화 탄소','Carbon dioxide')],
@@ -758,22 +784,98 @@ function chemistry(){
    let q=Math.sqrt(1-z*z),phi=Math.random()*Math.PI*2,x=q*Math.cos(phi),y=q*Math.sin(phi);
    let xyz=j===2?[z,y,x]:j===3?[x,z,y]:[x,y,z];cloud.push([...xyz.map(v=>v*r),j===1?r<2:j===0||z>0])}
  }
- function rotate([x,y,z]){let a=x*Math.cos(yaw)-z*Math.sin(yaw),b=x*Math.sin(yaw)+z*Math.cos(yaw);return [a,y*Math.cos(pitch)-b*Math.sin(pitch),y*Math.sin(pitch)+b*Math.cos(pitch)]}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let frameId=0,lastTime=0,clock=0,spin=0,visible=false,playing=!reduced.matches,drag=null,arrival=null;
+ const speed=add('input'),distance=add('input');
+ const viewer=add('dialog'),exitButton=btn(viewer,'×',()=>viewer.close()),title=add('div','',viewer),caption=add('div','',viewer),viewerControls=add('div','',viewer);
+ viewer.className='chem-view';title.className='chem-title';caption.className='chem-caption';viewerControls.className='viewer-controls';
+ exitButton.className='leave-view';exitButton.setAttribute('aria-label',t('감상 마치기','Exit viewing mode'));viewer.setAttribute('aria-label',t('가만히 바라보기','Contemplation'));
+ const watch=btn(tools,'',()=>{}),viewPlay=btn(viewerControls,'',()=>togglePlay()),tune=btn(viewerControls,t('움직임 조절','Motion'),()=>{tuning.hidden=!tuning.hidden;tune.setAttribute('aria-expanded',!tuning.hidden)});
+ const tuning=add('div','',viewer);tuning.hidden=true;tuning.className='chem-settings';
+ for(const [el,txt,min,max,value] of [[speed,t('한 바퀴','Revolution'),8,60,28],[distance,t('거리','Distance'),80,125,100]]){
+  const label=add('label',txt,tuning);el.type='range';el.min=min;el.max=max;el.value=value;label.append(el);let out=add('output','',label);
+  el.oninput=()=>{out.value=el.value+(el===speed?t('초',' s'):'%');draw()};out.value=value+(el===speed?t('초',' s'):'%')
+ }
+ const linkName=()=>list[id]?list[id][7]+'  ·  '+list[id][0]:t('수소 원자 · ','Hydrogen · ')+orbit[id-list.length];
+ function playLabel(){for(let b of [viewPlay,tools.querySelector('.spin-toggle')])if(b)b.textContent=playing?t('멈춤','Pause'):t('재생','Play')}
+ function togglePlay(){playing=!playing;playLabel();run()}
+ function openView(){
+  
+  arrival=null;title.textContent=field.value.trim()||linkName();caption.textContent=field.value.trim()?linkName():(list[id]?list[id][6]:t('위치 확률 구름','Probability cloud'));
+  c.height=1440;viewer.insertBefore(c,title);viewer.showModal();document.documentElement.classList.add('watching-dots');playing=!reduced.matches;playLabel();run()
+ }
+ viewer.onclose=()=>{c.height=960;document.documentElement.classList.remove('watching-dots');box.insertBefore(c,tools);tuning.hidden=true;tune.setAttribute('aria-expanded','false');renderChem();watch.focus({preventScroll:true})};
+ function step(now){
+  frameId=0;if(!box.isConnected||!box.open||(!visible&&!viewer.open)||document.hidden)return;
+  if(lastTime&&playing&&!drag){let dt=Math.min(.05,(now-lastTime)/1000);clock+=dt;spin+=dt*2*Math.PI/Number(speed.value)}
+  lastTime=now;draw();
+  if(playing||arrival)frameId=requestAnimationFrame(step)
+ }
+ function run(){cancelAnimationFrame(frameId);lastTime=0;draw();frameId=requestAnimationFrame(step)}
+ const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;run()});io.observe(c);
+ const onVis=()=>{if(!box.isConnected){io.disconnect();document.removeEventListener('visibilitychange',onVis);return}run()};
+ document.addEventListener('visibilitychange',onVis);box.ontoggle=run;
+ const palette={H:['#ffffff','#eae6ff','#a39acb'],O:['#ffeff3','#ee6c90','#992b5b'],C:['#e0e5f3','#5c617b','#222538'],F:['#d0fff5','#45baac','#106858'],N:['#f3f6ff','#6486ed','#2a429b'],B:['#fff3df','#e99f54','#96522f'],S:['#ffffdb','#efc947','#ab710b']};
+ const tau=2*Math.PI;
+ function rotate([x,y,z]){
+  const u=yaw+spin,v=pitch+.23*Math.sin(spin*2),a=x*Math.cos(u)-z*Math.sin(u),b=x*Math.sin(u)+z*Math.cos(u);
+  return [a,y*Math.cos(v)-b*Math.sin(v),y*Math.sin(v)+b*Math.cos(v)]
+ }
+ function circle(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill()}
+ function sphere(p){
+  const {x,y,r,m}=p,[light,mid,dark]=palette[m],g=ctx.createRadialGradient(x-.34*r,y-.42*r,.045*r,x,y,r);
+  g.addColorStop(0,light);g.addColorStop(.46,mid);g.addColorStop(.9,dark);g.addColorStop(1,mid);
+  ctx.save();ctx.shadowColor='#372b6d30';ctx.shadowBlur=r*.65;ctx.shadowOffsetY=r*.27;circle(x,y,r,g);ctx.restore();
+  circle(x-r*.33,y-r*.45,r*.105,'#ffffff99');
+  if(!viewer.open){ctx.fillStyle=['H','S'].includes(m)?'#392f5b':'white';ctx.font='600 '+Math.max(10,r*.62)+'px Arial';ctx.textAlign='center';ctx.fillText(m,x,y+r*.22)}
+ }
  function draw(){
-  ctx.setTransform(2,0,0,2,380,260);ctx.clearRect(-190,-130,380,260);
-  let mol=list[id];if(!mol){for(let p of cloud){let [x,y,z]=rotate(p);if(cut&&Math.abs(z)>.6)continue;ctx.fillStyle=p[3]?'#6046c488':'#ce437777';ctx.fillRect(10*x,10*y,1.45,1.45)}return}
-  let [,center,side,num,ang]=mol,A=ang*rad/2,h=Math.sqrt(Math.max(0,(1+2*Math.cos(ang*rad))/3));
-  let v=num===2?[[-Math.sin(A),Math.cos(A),0],[Math.sin(A),Math.cos(A),0]]:num===3?[0,1,2].map(i=>[Math.sin(i*120*rad)*Math.sqrt(1-h*h),-Math.cos(i*120*rad)*Math.sqrt(1-h*h),h]):num===4?[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(p=>p.map(x=>x/Math.sqrt(3))):[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
-  let pts=v.slice(0,level?num:n).map(p=>rotate(p).map(x=>x*91));
-  for(let [x,y] of pts){ctx.save();ctx.rotate(Math.atan2(y,x));for(let i of id===1?[-3,3]:[0]){ctx.fillStyle='#a79adc';ctx.fillRect(0,i-1,Math.hypot(x,y),2)}ctx.restore()}
-  for(let [x,y,z,m] of [...pts.map(p=>[...p,side]),[0,0,0,center]].sort((a,b)=>a[2]-b[2])){ctx.beginPath();ctx.arc(x,y,(m===center?24:17)+z*.035,0,Math.PI*2);ctx.fillStyle=({H:'#e1dbff',C:'#373449',O:'#bd365f',N:'#4257a9',F:'#177769'})[m]||'#725bca';ctx.fill();ctx.fillStyle=m==='H'?'#342775':'white';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText(m,x,y+5)}
+  const W=480,H=viewer.open?480:320,zoom=viewer.open?(list[id]?152:110)/+distance.value:1;
+  ctx.setTransform(c.width/W,0,0,c.height/H,c.width/2,c.height/2);ctx.clearRect(-240,-H/2,W,H);
+  const mol=list[id];ctx.save();ctx.scale(zoom,zoom);
+  if(!mol){
+   const scale=id===6?27:11.2;
+   for(const p of cloud){const [x,y,z]=rotate(p);if(cut&&Math.abs(z)>.6)continue;
+    const size=Math.max(.7,1.55+z*.08);ctx.fillStyle=p[3]?'#6751c6a0':'#dc467699';ctx.fillRect(scale*x,scale*y,size,size)}
+   ctx.restore();return
+  }
+  const [,center,side,num,ang]=mol,A=ang*rad/2,h=Math.sqrt(Math.max(0,(1+2*Math.cos(ang*rad))/3));
+  const v=num===2?[[-Math.sin(A),Math.cos(A),0],[Math.sin(A),Math.cos(A),0]]:num===3?[0,1,2].map(i=>[Math.sin(i*120*rad)*Math.sqrt(1-h*h),-Math.cos(i*120*rad)*Math.sqrt(1-h*h),h]):num===4?[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(p=>p.map(x=>x/Math.sqrt(3))):[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  const count=level||viewer.open?num:n;
+  const orbitPoint=(i,u)=>{const a=u+.52*i,b=145+11*(i%3),x=Math.cos(a)*b,y=Math.sin(a)*b;
+   const tilt=i%2?.36:-.32;
+   return [x*Math.cos(tilt)-y*.3*Math.sin(tilt),x*Math.sin(tilt)+y*.3*Math.cos(tilt),y*.88]};
+  function project(q){let k=550/(550-q[2]);return {x:q[0]*k,y:q[1]*k,z:q[2],k}}
+  let progress=arrival?Math.min(1,(performance.now()-arrival.time)/850):1;
+  if(progress>=1)arrival=null;
+  if(count<num||arrival){
+   ctx.lineWidth=.78;
+   for(let i=0;i<Math.min(num,2);i++){ctx.beginPath();for(let j=0;j<=120;j++){const p=project(orbitPoint(i,j*tau/120));ctx.lineTo(p.x,p.y)}ctx.strokeStyle='#9986d24d';ctx.stroke()}
+  }
+  const pts=v.map((v0,i)=>{
+   const target=rotate(v0).map(a=>a*96),source=orbitPoint(i%2,clock*.48+i*tau/num);
+   let f=i<count?1:0;
+   if(arrival&&arrival.i===i)f=progress*progress*(3-2*progress);
+   const p=project(target.map((a,k)=>a*f+source[k]*(1-f)));
+   return {...p,r:(side==='H'?16:21)*p.k,m:side,f}
+  });
+  function bond(p){
+   if(!p.f)return;const len=Math.hypot(p.x,p.y);if(len<1)return;
+   ctx.save();ctx.globalAlpha=p.f;ctx.rotate(Math.atan2(p.y,p.x));const g=ctx.createLinearGradient(0,-3,0,3);g.addColorStop(0,'#ada6ce');g.addColorStop(.38,'#f7f5ff');g.addColorStop(1,'#9286bf');ctx.fillStyle=g;
+   for(const y of id===1?[-5,5]:[0])ctx.fillRect(p.z>=0?24:0,y-2.6,Math.max(0,len-(p.z>=0?24:0)),5.2);ctx.restore()
+  }
+  pts.sort((a,b)=>a.z-b.z);
+  for(const p of pts)if(p.z<0){bond(p);sphere(p)}
+  sphere({x:0,y:0,r:27,m:center});
+  for(const p of pts)if(p.z>=0){bond(p);sphere(p)}
+  ctx.restore()
  }
  function renderChem(){
   [...levels.children].slice(0,3).forEach((b,i)=>b.setAttribute('aria-pressed',level===i));
   [...choices.children,...shells.children].forEach((b,i)=>b.setAttribute('aria-pressed',id===i));tools.replaceChildren();extra.textContent='';
   let m=list[id];note.textContent=t('끌거나 방향키로 돌려 보세요.','Drag or use arrow keys to rotate.');c.setAttribute('aria-label',[...choices.children,...shells.children][id].textContent+' · '+note.textContent);
   if(m){let [f,a,b,k,angle,lone,shape,name]=m;
-   if(!level){note.textContent=t(name+' · '+a+'에 '+b+' 닷 '+k+'개를 붙여 보세요.', 'Add '+k+' '+b+' dots to '+a+'.');let plus=btn(tools,'+ '+b,()=>{n++;renderChem()});plus.disabled=n>=k;btn(tools,t('다시','Reset'),()=>{n=0;renderChem()});desc.textContent=n===k?name+' · '+f+' · '+shape:n+' / '+k}
+   if(!level){note.textContent=t(name+' · '+a+'에 '+b+' 닷 '+k+'개를 붙여 보세요.', 'Add '+k+' '+b+' dots to '+a+'.');let plus=btn(tools,'+ '+b,()=>{if(n>=k)return;arrival=reduced.matches?null:{i:n,time:performance.now()};n++;renderChem()});plus.disabled=n>=k;btn(tools,t('다시','Reset'),()=>{n=0;arrival=null;renderChem()});desc.textContent=n===k?name+' · '+f+' · '+shape:(n+' / '+k+' · '+t('떠도는 점은 결합 전의 원자를 표현한 연출입니다.','Circling dots represent atoms before bonding.'));if(n===k)note.textContent=t('완성했어요. 손으로 돌려 보세요.','Complete. Drag to rotate.')}
    else{desc.textContent=name+' · '+shape+' · ≈ '+angle+'°'+(id===5?' / 180°':'')+' · '+t('중심 원자의 비공유 전자쌍 ','Central lone pairs ')+lone;
     extra.textContent=level===1?t('중심 원자 주변의 전자 영역은 '+(k+lone)+'개예요. 이중 결합도 한 영역으로 세요. 물과 이산화 탄소를 비교해 보세요.',(k+lone)+' electron regions around the center. A double bond counts as one region. Compare water with carbon dioxide.'):('VSEPR · AX'+k+(lone?'E'+lone:'')+' · '+([0,2].includes(id)?t('극성','Polar'):t('무극성','Nonpolar'))+'\n'+t('결합 쌍극자를 벡터로 더하면 상쇄될까요? 모형의 결합 길이는 임의이며 각도는 대표값입니다. VSEPR은 정확한 각도를 계산하지 않습니다.','Do bond dipoles cancel as vectors? Lengths are illustrative. Angles are approximate, not computed by VSEPR.'))}
   }else{
@@ -783,13 +885,16 @@ function chemistry(){
    desc.textContent=[t('수소 원자 하나를 여러 번 똑같이 준비하고 전자의 위치를 재면 어디에 점이 모일까요?','Where might you find an electron in repeated measurements on identically prepared hydrogen atoms?'),t('점은 위치 확률을 나타내요. 색은 파동함수의 부호예요. 2s의 빈 껍질과 2p의 마디면을 찾아보세요.','Dots sample position probability. Colors show wavefunction sign. Find the spherical node in 2s and the nodal plane in 2p.'),['ψ ∝ exp(−ρ)','ψ ∝ (2−ρ) exp(−ρ/2)','ψ ∝ (x/a₀) exp(−ρ/2)','ψ ∝ (y/a₀) exp(−ρ/2)','ψ ∝ (z/a₀) exp(−ρ/2)'][j]+' · ρ = r/a₀\n'+t('수소 원자 |ψ|² 표본 6,500개 · r ≤ 20a₀. 투영과 두께 1.2a₀ 단면을 비교해 보세요.','6,500 samples of hydrogen |ψ|² for r ≤ 20a₀. Compare projection and a slice of thickness 1.2a₀.')][level];
    extra.textContent=t('점은 한 전자의 이동 경로가 아닙니다.','Dots do not trace an electron path.')
   }
-  btn(tools,t('시점 복원','Reset view'),resetView);draw()
+  btn(tools,t('시점 복원','Reset view'),resetView);
+  btn(tools,'',togglePlay).className='spin-toggle';playLabel();
+  watch.className='watch';watch.textContent=!m?t('확률 구름 감상하기','View cloud'):level||n===m[3]?t('완성된 분자 감상하기','View molecule'):t('완성 모습 미리 보기','Preview molecule');
+  watch.onclick=openView;tools.append(watch);run()
  }
- function resetView(){field.value=titles.get(id)||"";showTitle();yaw=id===3||id===5?.54:0;pitch=id===2||id===3||id===5?.55:id===10?1.57:0;renderChem()}
- ;[t('만들어 보기','Explore'),t('원리 찾기','Explain'),t('깊이 탐구하기','Investigate')].forEach((s,i)=>btn(levels,s,()=>{level=i;renderChem()}));
+ function resetView(){spin=0;arrival=null;field.value=titles.get(id)||"";showTitle();yaw=id===3||id===5?.54:0;pitch=id===2||id===3||id===5?.55:id===10?1.57:0;renderChem()}
+ ;[t('만들어 보기','Explore'),t('원리 찾기','Explain'),t('깊이 탐구하기','Investigate')].forEach((s,i)=>btn(levels,s,()=>{level=i;arrival=null;renderChem()}));
  let big=btn(levels,t('큰 글씨','Large text'),()=>big.setAttribute('aria-pressed',box.classList.toggle('big')));
  [...list.map(m=>m[0]),...orbit].forEach((s,i)=>btn(i<list.length?choices:shells,s,()=>{id=i;n=0;cut=false;if(!list[id])sample();resetView()}));
- [...shells.children].slice(2).forEach((b,i)=>{b.textContent='2p';add('sub','xyz'[i],b)});let drag;c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=e};c.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag.clientX)*.014;pitch+=(e.clientY-drag.clientY)*.014;drag=e;draw()}};c.onlostpointercapture=()=>drag=null;
+ [...shells.children].slice(2).forEach((b,i)=>{b.textContent='2p';add('sub','xyz'[i],b)});c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=e};c.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag.clientX)*.014;pitch+=(e.clientY-drag.clientY)*.014;drag=e;draw()}};c.onlostpointercapture=()=>drag=null;
  c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw+=e.key==='ArrowLeft'?-.15:e.key==='ArrowRight'?.15:0;pitch+=e.key==='ArrowUp'?-.15:e.key==='ArrowDown'?.15:0;draw()}};
  const naming=add('label',t('내가 붙인 이름','My title')),field=add('input',undefined,naming),mark=add('p');
  field.type='text';field.placeholder=t('이 점들의 만남에 이름을 붙여 보세요','Name this arrangement');field.maxLength=42;
@@ -801,7 +906,7 @@ function chemistry(){
 }
 
  const chemPanel=chemistry();section.insertBefore(chemPanel,planned);
- const jump=E('button','chem-jump',t('화학 실험으로 이동','Explore chemistry'));jump.type='button';jump.onclick=()=>{chemPanel.open=true;chemPanel.scrollIntoView({block:'start'});chemPanel.querySelector('summary').focus({preventScroll:true})};section.insertBefore(jump,game);
+ const jump=E('button','chem-jump',t('점이 원자라면?','What if a dot were an atom?'));game.append(jump);jump.hidden=true;jump.type='button';jump.onclick=()=>{chemPanel.open=true;chemPanel.scrollIntoView({block:'start'});chemPanel.querySelector('summary').focus({preventScroll:true})};
  frame=requestAnimationFrame(draw);return section;
 }
 function dotLabEntry(){const b=document.createElement('button');b.type='button';b.className='dot-entry';b.innerHTML='<i aria-hidden="true"></i><span></span><small></small>';b.querySelector('span').textContent=t('상징','Symbols');b.querySelector('small').remove();b.onclick=()=>{const target=document.getElementById('lab-symbols');const group=target?.closest('.lab-category');if(group?.classList.contains('category-collapsed'))group.querySelector('.lab-category-heading').click();labJump('lab-symbols')};return b}

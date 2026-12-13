@@ -3686,7 +3686,7 @@ svg.removeAttribute('class');svg.removeAttribute('style');svg.removeAttribute('w
 cloud.dataset.projectCloud='true';
 items.forEach((item,i)=>{const art=item.querySelector('.choice-art');if(!art)return;const mark=document.createElement('span');mark.className='thought-mark';mark.style.setProperty('--x',positions[i][0]+'%');mark.style.setProperty('--y',positions[i][1]+'%');mark.style.setProperty('--dur',(4.1+i*.65)+'s');mark.style.setProperty('--delay',(-i*1.2)+'s');const copy=cloneArt(art,i);if(item.matches('.cognition-live')){copy.setAttribute('fill','#7866db');for(const path of copy.querySelectorAll('path')){path.setAttribute('fill','#7866db');path.style.setProperty('fill','#7866db','important')}}mark.append(copy);cloud.append(mark);item.dataset.thoughtProject='true'});
 const caption=document.createElement('p');caption.className='thought-caption';cloud.after(caption);
-const neonCaption=document.createElement('span');neonCaption.className='thought-neon-caption';d.append(neonCaption);
-function sync(){const neon=d.dataset.theme==='neon',label=d.dataset.entryLang==='en'?'Ideas in the making':'구상 중인 것들';caption.textContent=label;neonCaption.textContent=label;for(const item of items){item.hidden=!neon;item.inert=true;item.setAttribute('aria-hidden','true')}}
+
+function sync(){const neon=d.dataset.theme==='neon',label=d.dataset.entryLang==='en'?'Ideas in the making':'구상 중인 것들';caption.textContent=label;for(const item of items){item.hidden=!neon;item.inert=true;item.setAttribute('aria-hidden','true')}}
 new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-theme','data-entry-lang','open']});sync();
 })();</script><style id="entry-neon-hide-instruments-20261214">html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-instruments{display:none!important}</style></body></html>

@@ -3614,15 +3614,12 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>:is(a,#oopsChoiceAbout) small{grid-row:2!important}
 }
 
-/* Korean optical balance 20261214: mobile WHITE only; preserve the English axis, artwork and hit areas. */
+/* Mobile WHITE: original typography and spacing, subtly centered artwork/text group. */
 @media(min-width:361px) and (max-width:899px) and (orientation:portrait){
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][data-entry-lang="ko"][open] .oops-choice-options{--entry-icon-gap:calc(clamp(18px,5.5vw,26px) + 4px);--entry-optical-inset:clamp(0px,calc(40vw - 140px),16px)}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][data-entry-lang="ko"][open] .oops-choice-options>:is(a,#oopsChoiceAbout){padding-inline-start:var(--entry-optical-inset)!important}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][data-entry-lang="ko"][open] .oops-choice-options>.entry-worlds{padding-inline-start:calc(var(--entry-icon-width) + var(--entry-icon-gap) + var(--entry-optical-inset))!important}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][data-entry-lang="ko"][open] .oops-choice-options>:is(.symbol-live,.future-live,.essays-live) .choice-label{letter-spacing:-.01em!important}
-}
-@media(min-width:361px) and (max-width:430px) and (orientation:portrait){
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][data-entry-lang="ko"][open] .oops-choice-options>.future-live{min-height:78px!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options{--entry-optical-inset:clamp(4px,2.3vw,10px)}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][data-entry-lang="en"][open] .oops-choice-options{--entry-optical-inset:clamp(0px,calc(2vw - 5px),4px)}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>:is(a,#oopsChoiceAbout){padding-inline-start:var(--entry-optical-inset)!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.entry-worlds{padding-inline-start:calc(var(--entry-icon-width) + var(--entry-icon-gap) + var(--entry-optical-inset))!important}
 }
 </style><style id="entry-mobile-native-menu-guard-css">
 @media (any-pointer:coarse){

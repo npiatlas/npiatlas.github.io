@@ -89,10 +89,10 @@ const line=(x1,y1,x2,y2,color='#b3b7c2',w=7,cls='')=>'<path class="'+cls+'" d="M
 const guide=(contents)=>'<g class="guide">'+contents+'</g>';
 function paintStimulus(){
  const f=levels[index]/100,b=extras[index],flip=swapped[index]?-1:1;let g='';
- if(index===0){for(const [x,k] of [[98,1],[282,-1]]){for(let j=0;j<6;j++){const a=j*Math.PI/3;g+=c(x+b*Math.cos(a),126+b*Math.sin(a),17+7*k*f*flip,'#c5ced8','surround')}g+=c(x,126,16,'#b1a5df')}g+=guide('<path d="M98 110H282M98 142H282" stroke="#8e85b5" stroke-dasharray="3 5" fill="none"/>')}
+ if(index===0){for(const [x,k] of [[98,1],[282,-1]]){for(let j=0;j<6;j++){const a=j*Math.PI/3;g+=c(x+b*Math.cos(a),126+b*Math.sin(a),17+7*k*f*flip,'#ded8ef','surround')}g+=c(x,126,16,'#9c8dce')}g+=guide('<path d="M98 110H282M98 142H282" stroke="#8e85b5" stroke-dasharray="3 5" fill="none"/>')}
  if(index===1){const mid=blend(bgA,bgB,.5),cols=(swapped[index]?[bgB,bgA]:[bgA,bgB]).map(x=>blend(mid,x,f));for(let i=0;i<2;i++){const x=23+i*176;g+='<rect class="context" x="'+x+'" y="60" width="158" height="132" rx="12" fill="'+cols[i]+'"/><rect x="'+(x+79-b/2)+'" y="'+(126-b/2)+'" width="'+b+'" height="'+b+'" rx="5" fill="'+center+'"/>'}g+=guide('<path d="M102 126H278" stroke="'+center+'" stroke-width="'+b+'"/>')}
  if(index===2){const d=37*f,dx=d*Math.cos(b*Math.PI/180),dy=d*Math.sin(b*Math.PI/180);for(let i=0;i<2;i++){const y=86+81*i,k=(i?1:-1)*flip;g+=line(100,y,280,y);for(const [x,sgn] of [[100,k],[280,-k]]){g+='<path class="surround" d="M'+(x+sgn*dx)+' '+(y-dy)+'L'+x+' '+y+'L'+(x+sgn*dx)+' '+(y+dy)+'" fill="none" stroke="#b3b7c2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';g+=c(x,y,4.5,'#b1a5df')}}g+=guide('<path d="M100 86V167M280 86V167" stroke="#9282c9" stroke-dasharray="3 5" fill="none"/>')}
- if(index===3){const scale=b/100,pts=[[190,51,90],[105,198,-30],[275,198,210]].map(([x,y,a])=>[190+(x-190)*scale,126+(y-126)*scale,a]);for(const [x,y,a] of pts)g+='<g transform="translate('+x+' '+y+') rotate('+a+')"><g class="pac" style="transform-origin:0 0;transition:transform .65s"><path d="M0 0L30 -17.32A34.64 34.64 0 1 0 30 17.32Z" fill="#aebfd2"/></g></g>';g+=guide('<path d="M'+pts.map(p=>p[0]+' '+p[1]).join('L')+'Z" fill="none" stroke="'+lime+'" stroke-width="1.4" stroke-dasharray="3 6"/>')}
+ if(index===3){const scale=b/100,pts=[[190,51,90],[105,198,-30],[275,198,210]].map(([x,y,a])=>[190+(x-190)*scale,126+(y-126)*scale,a]);for(const [x,y,a] of pts)g+='<g transform="translate('+x+' '+y+') rotate('+a+')"><g class="pac" style="transform-origin:0 0;transition:transform .65s"><path d="M0 0L30 -17.32A34.64 34.64 0 1 0 30 17.32Z" fill="#b3c6d9"/></g></g>';g+=guide('<path d="M'+pts.map(p=>p[0]+' '+p[1]).join('L')+'Z" fill="none" stroke="#7899b8" stroke-width="1.4" stroke-dasharray="3 6"/>')}
  if(index===4){const y1=126-b/2,y2=126+b/2,top=142-102*f;g+=line(190-top,25,48,228,'#d0d1d7',5,'surround')+line(190+top,25,332,228,'#d0d1d7',5,'surround');for(const y of [y1,y2])g+=line(145,y,235,y,'#b1a5df',8);g+=guide('<path d="M145 '+y1+'V'+y2+'M235 '+y1+'V'+y2+'" fill="none" stroke="'+iris+'" stroke-dasharray="3 5"/>')}
  if(index===5){const width=24+levels[index]*.96,l=190-width/2,r=190+width/2,m=(swapped[index]?1:-1)*Math.tan(b*Math.PI/180),Y=x=>126+(x-190)*m;g+=line(40,Y(40),l,Y(l))+line(r,Y(r)+offset,340,Y(340)+offset);g+='<rect class="surround" x="'+l+'" y="22" width="'+width+'" height="208" rx="11" fill="#f4ebc7" stroke="#ded5b3" stroke-width="1"/>';g+=guide('<path d="M'+l+' '+Y(l)+'L340 '+Y(340)+'" stroke="#9483c9" stroke-width="2" stroke-dasharray="4 4" fill="none"/>')}
  const svg=art.querySelector('svg');if(svg.dataset.stimulus!==g){svg.innerHTML=g;svg.dataset.stimulus=g}if(index===3)svg.querySelectorAll('.pac').forEach(el=>el.style.transform='rotate('+(revealed?60:(1-f)*60)+'deg)');
@@ -279,21 +279,21 @@ html[data-lab-page=seem] main .seem-experiment-head{border-bottom:0;padding:16px
 html[data-lab-page=seem] main .experiment-selector select{background:#f2f3f6;border-radius:12px;padding:10px 12px;color:var(--soft-ink)}
 html[data-lab-page=seem] main .seem-stimulus-panel{border-radius:0;padding-top:18px}
 html[data-lab-page=seem] main #explore .question{font-weight:450!important;color:var(--soft-ink)!important}
-html[data-lab-page=seem] main #reveal{background:var(--soft-iris);color:#554888;border-radius:13px;min-height:48px}
-html[data-lab-page=seem] main #reveal[aria-pressed=true]{background:var(--soft-butter);color:#64562e}
+html[data-lab-page=seem] main #reveal{background:#f4f4f6;color:#555361;border-radius:13px;min-height:48px}
+html[data-lab-page=seem] main #reveal[aria-pressed=true]{background:#ededf0;color:#555361}
 html[data-lab-page=seem] main #reveal::before{background:#a395d7}
-html[data-lab-page=seem] main #variable{background:#f8f9fb;border-top:0;border-radius:18px 18px 0 0;padding-top:16px}
-html[data-lab-page=seem] main #restore{border-radius:10px;background:#e8edf4;color:#535f72;padding:0 12px;min-height:36px}
+html[data-lab-page=seem] main #variable{background:#fff;border-top:1px solid #ececf0;border-radius:18px 18px 0 0;padding-top:16px}
+html[data-lab-page=seem] main #restore{border-radius:10px;background:#f1f1f3;color:#62646d;padding:0 12px;min-height:36px}
 html[data-lab-page=seem] main input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:12px;background:#dce1e8}
 html[data-lab-page=seem] main input[type=range]::-moz-range-track{height:8px;border-radius:12px;background:#dce1e8}
 html[data-lab-page=seem] main input[type=range]::-webkit-slider-thumb{height:20px;width:20px;border:2px solid #fff;background:#b1a5df;box-shadow:0 0 0 1px #a79aca;margin-top:-6px}
 html[data-lab-page=seem] main input[type=range]::-moz-range-thumb{height:16px;width:16px;border:2px solid #fff;background:#b1a5df;box-shadow:0 0 0 1px #a79aca}
-html[data-lab-page=seem] main #swap{background:var(--soft-blue);color:#4f6074;border-radius:11px;padding:6px 12px}
-html[data-lab-page=seem] main #swap[aria-pressed=true]{background:var(--soft-iris);color:#554888}
+html[data-lab-page=seem] main #swap{background:#f1f1f3;color:#62646d;border-radius:11px;padding:6px 12px}
+html[data-lab-page=seem] main #swap[aria-pressed=true]{background:#eeeeF1;color:#555361}
 html[data-lab-page=seem] main #colorOptions input[type=color]{border-radius:9px;padding:3px;background:#fff}
 html[data-lab-page=seem] main #match{border-radius:22px}
-html[data-lab-page=seem] main #match #judge{background:var(--soft-iris);color:#554888;border-radius:13px}
+html[data-lab-page=seem] main #match #judge{background:#f4f4f6;color:#555361;border-radius:13px}
 html[data-lab-page=seem] main .page.active::before{background:#b1a5df}
-html[data-lab-page=seem] main .arrow:hover{background:var(--soft-blue)}
+html[data-lab-page=seem] main .arrow:hover{background:#f1f1f3}
 @media(max-width:480px){html[data-lab-page=seem] main .seem-widget,html[data-lab-page=seem] main #match{border-radius:18px}html[data-lab-page=seem] main .seem-experiment-head{padding:13px 13px 8px}}
 </style></body></html>

@@ -32,3 +32,6 @@ html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open]:not([dat
 /* Optical weight compensation for Hangul; all artwork stays unchanged. */
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open]:not([data-entry-lang=en]) .choice-layout .oops-choice-options>:is(a,button,.palette-atelier)>.choice-label[data-ko-title]{font-size:18px!important;font-weight:600!important;letter-spacing:-.035em!important;line-height:1.44!important}
 @media(max-width:899px) and (orientation:portrait){html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open]:not([data-entry-lang=en]) .choice-layout .oops-choice-options>:is(a,button,.palette-atelier)>.choice-label[data-ko-title]{font-size:17px!important;font-weight:600!important;line-height:1.45!important}}
+
+/* Subtle section divider after ATELIER, not part of its logo. */
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>.palette-atelier{padding-bottom:18px!important;border-bottom:1px dotted #a9adb5!important;margin-bottom:2px!important}

@@ -3636,11 +3636,13 @@ sync();if(touch.addEventListener)touch.addEventListener('change',sync);else touc
 stage.addEventListener('keydown',e=>{const a=e.target.closest?.('a[data-entry-href]');if(a?.parentElement===stage&&e.key==='Enter'){e.preventDefault();a.click();}});
 stage.addEventListener('contextmenu',e=>{if(touch.matches&&e.target.closest?.('a,button')?.parentElement===stage)e.preventDefault();},true);
 stage.addEventListener('dragstart',e=>{if(touch.matches&&e.target.closest?.('a,button')?.parentElement===stage)e.preventDefault();},true);
-})();</script><style id="entry-curiosity-trail-style-20261214">
+})();</script><link id="entry-curiosity-handwriting-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&amp;family=Caveat:wght@400&amp;display=swap"><style id="entry-curiosity-trail-style-20261214">
 .entry-curiosity-trail{display:none}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-curiosity-trail{position:fixed;top:23px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:55vw;height:24px;pointer-events:none;z-index:11;color:#7866db;white-space:nowrap;font:400 10px/1.3 var(--entry-lab-font,Arial,sans-serif);letter-spacing:.025em}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-curiosity-trail svg{width:92px;height:20px;flex:0 0 auto;overflow:visible}
 .entry-curiosity-trail .curiosity-iris,.entry-curiosity-trail .curiosity-path,.entry-curiosity-trail .curiosity-lime,.entry-curiosity-trail .curiosity-copy{opacity:0}
+#oopsChoice .entry-curiosity-trail .curiosity-copy{font-family:"Nanum Pen Script","Apple SD Gothic Neo",cursive;font-size:1.5em;font-weight:400;line-height:1;letter-spacing:.01em;transform:rotate(-3deg);transform-origin:left center}
+#oopsChoice[data-entry-lang="en"] .entry-curiosity-trail .curiosity-copy{font-family:"Caveat","Bradley Hand","Segoe Print",cursive;font-size:1.4em}
 .entry-curiosity-trail.is-running .curiosity-iris{animation:curiosityIris 12s ease both}
 .entry-curiosity-trail.is-running .curiosity-path{animation:curiosityPath 12s ease both}
 .entry-curiosity-trail.is-running .curiosity-lime{animation:curiosityLime 12s linear both}

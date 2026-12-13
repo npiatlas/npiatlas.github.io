@@ -3372,6 +3372,9 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 @media(min-width:900px) and (min-height:481px){html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[open] .choice-layout{padding-top:clamp(94px,19vh,170px)!important}}
 @media(max-width:899px) and (orientation:portrait){
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) #oopsChoice .entry-welcome-desktop{display:none}
+/* Default portrait entry only: reduce each horizontal inset by 5px. */
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[open] .choice-layout{width:min(560px,calc(100% - max(19px,env(safe-area-inset-left,0px)) - max(19px,env(safe-area-inset-right,0px))))!important;margin-inline:auto!important}
+
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) #oopsChoice #entryMobileHeader .entry-welcome-mobile{display:block;position:absolute;top:calc(59px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%)}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[open] .oops-choice-options>:is(a,button) small{font-size:11px!important}
 }

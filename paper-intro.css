@@ -23,3 +23,11 @@ html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-expe
 html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-experience) header .imagine-brand{visibility:hidden!important}
 html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-experience) #imagine-choice .imagine-development-entry a{color:#b13b4c}
 @media(max-width:520px){html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-experience) #imagine-choice>.paper-intro{margin-top:8px;margin-bottom:42px;padding-inline:16px}.paper-heading{margin-bottom:24px}.paper-overview{margin-bottom:28px}}
+
+/* Classification reasoning sketches: scoped to the two approved areas. */
+.classification-sketch{margin:24px 0 32px;text-align:left;font-family:var(--reading,Arial,sans-serif)}
+.classification-sketch :is(h2,h3){font-size:15px!important;color:#7866db!important;font-weight:500!important;line-height:1.6;margin:0 0 9px!important}
+.classification-sketch p{font-size:13px;line-height:1.85;margin:0 0 9px;color:#656570}
+.classification-sketch svg{width:min(100%,410px);height:auto;display:block;margin:12px auto 9px}
+.classification-sketch .paper-script{font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive!important;font-style:italic;font-size:11px}
+.classification-sketch .classification-note{font-size:12px;max-width:410px;color:#777780;margin:4px auto 0;line-height:1.8}

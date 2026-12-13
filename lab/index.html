@@ -1013,6 +1013,34 @@ function labOperatingFramework(expansion){
  ['08_ARCHIVE','이전 버전 · 개발일지 · 백업','Previous versions · Development logs · Backups']];
  for(const [name,ko,en] of dirs){const row=make('div','');row.setAttribute('role','listitem');row.style.cssText='display:grid;grid-template-columns: minmax(0,1fr);gap:2px;margin:12px 0 0 14px;padding-left:12px;border-left:1px solid currentColor;';const label=make('strong','',name);label.style.cssText='font-size:inherit;overflow-wrap:anywhere;';const desc=make('span','',t(ko,en));desc.style.cssText='font-size:12px;line-height:1.6;overflow-wrap:anywhere;';row.append(label,desc);list.append(row);}
  folders.append(list);root.append(folders);
+ const reviewGroup=(id,k,e,descK,descE)=>{
+  const d=make('details','lab-framework-group');d.id=id;
+  const summary=make('summary','lab-framework-summary'),label=make('span','lab-framework-label');
+  label.append(make('strong','',t(k,e)));if(lang==='ko')label.append(make('small','',e));
+  const toggle=make('span','lab-framework-toggle','+');toggle.setAttribute('aria-hidden','true');summary.append(label,toggle);
+  const content=make('div','lab-framework-content');content.append(make('p','',t(descK,descE)));
+  d.append(summary,content);d.addEventListener('toggle',()=>toggle.textContent=d.open?'−':'+');root.insertBefore(d,folders);return content;
+ };
+ const quality=reviewGroup('lab-quality-standard','공통 완성 기준','QUALITY STANDARD','앱·도감·지식지도 등 결과물의 완성도를 검토하는 공통 체크리스트입니다. 프로젝트마다 적용 범위와 검증 방법을 정합니다.','A shared completion checklist for apps, atlases and knowledge maps. Define applicable criteria and verification methods for each project.');
+ const criteria=[
+ ['학술적으로 정확한가?','Is it academically accurate?'],
+ ['직관적으로 이해할 수 있는가?','Is it intuitive to understand?'],
+ ['직접 경험하는 재미가 있는가?','Is it enjoyable to experience directly?'],
+ ['시각적으로 정교하고 아름다운가?','Is it visually refined and aesthetically considered?'],
+ ['기존 서비스와 다른 가치가 있는가?','Does it offer distinctive value?'],
+ ['사용하기 편리하고 안정적인가?','Is it usable and reliable?'],
+ ['실제로 필요한 사람에게 도움이 되는가?','Does it help the people who need it?'],
+ ['지속적으로 관리하고 발전시킬 수 있는가?','Can it be maintained and developed sustainably?']];
+ for(const [k,e] of criteria){const label=make('label','');label.style.cssText='display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:6px 0;line-height:1.65;';const input=make('input','');input.type='checkbox';input.style.cssText='flex:none;width:15px;height:15px;margin:5px 0 0;accent-color:#7264cf;';label.append(input,make('span','',t(k,e)));quality.append(label);}
+ quality.append(make('p','',t('재미 · 편의 · 차별화 · 정확성 · 지속 가능성. 체크는 현재 화면에서만 사용하며 검증 결과는 별도로 기록합니다.','Enjoyment · Usability · Distinctive value · Accuracy · Sustainability. Checks are temporary on this screen; record verification results separately.')));
+ const review=reviewGroup('lab-operating-review','운영 점검 기준','OPERATING REVIEW','아우트라인 이후 실제 제작·검증 단계에서 점검할 다섯 가지 영역입니다.','Five areas to review during production and validation after initial planning.');
+ const reviewItems=[
+ ['서비스 구조','Service structure','ARC와 IMAGINE의 역할, 독립 앱과의 관계 및 연결 방식을 정교화합니다. 통합은 검토 사항이며 확정하지 않습니다.','Clarify the roles of ARC and IMAGINE, their relationship to standalone apps and ways of connecting them. Integration remains under consideration.'],
+ ['사용자 경험','User experience','첫 방문에서 자유 체험까지의 흐름, 탐색의 편의, 접근성 및 모바일 사용성을 확인합니다.','Review the first-visit journey, free exploration, navigation, accessibility and mobile usability.'],
+ ['품질 관리','Quality management','공통 완성 기준을 적용하고 출처·학술적 정확성·디자인·조작성·안정성을 검증합니다.','Apply the shared quality standard and verify references, scholarly accuracy, design, interaction and reliability.'],
+ ['사업 검증','Business validation','실제 사용자 반응, 구매 의사, 제작비, 유지비와 수익성을 검토합니다.','Evaluate real user feedback, willingness to pay, production and maintenance costs, and profitability.'],
+ ['지속 가능성','Sustainability','1인 운영 범위, 작업량, 유지보수와 향후 협업·고용·업무 분담 기준을 검토합니다.','Review solo operating scope, workload, maintenance and criteria for future collaboration, hiring and delegation.']];
+ for(const [k,e,dk,de] of reviewItems){const item=make('div','');item.style.cssText='margin:14px 0;';item.append(make('strong','',t(k,e)),make('p','',t(dk,de)));review.append(item);}
  return root;
 }
 

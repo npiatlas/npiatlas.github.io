@@ -15,6 +15,24 @@ An independent project exploring knowledge structures, relationships and human e
 - `essays.html` — public writings.
 - `taxonomy.json` — taxonomy data.
 
+## Source map and maintenance
+
+| Area | Active source |
+| --- | --- |
+| ARC entry and experience | `index.html` |
+| LAB entry | `lab/index.html` |
+| Shared visual conventions | `lab-design.css` |
+| Illusion experience | `preview.html`, `seem-guide.html`, `vision-science.html` |
+| Perception map | `perception-science.html` (markup), `perception-science.css` (presentation), `perception-science.js` (data and interaction) |
+| Color exploration | `imagine-preview.html`, `color-science.html` |
+| Future models | `future.html` |
+| Writing | `essays.html`, `essay-admin.html`, `essay-common.js`, `essay-public.js`, `essay-admin.js`, `essay-style.css` |
+| Research and data | `research.html`, `taxonomy.json`, `concepts.json` |
+
+Historical-looking root files (such as `ARC_20261209.html`, `index 2.html`, `index-.html`, `index-14.html`, `index-2.html` and `imagine-test.html`) remain in place until internal references and external entry points are verified. This is an inventory, not a declaration that these files are unused.
+
+Maintenance workflow: show design previews for approval before changing visual behavior; keep source-only refactoring separate from design changes; preserve existing assets and entry URLs; check source integrity, automated checks and deployment separately from browser verification. Do not consolidate CSS or JavaScript merely on the basis of similar selectors or function names.
+
 ## Development and limitations
 
 The project is evolving. Draft classifications, prototypes and proposed models are not validated clinical evidence or clinical decision support. Existing legacy HTML files are retained pending a dependency and deployment review. Public writing can use bundled fallback content; remote administration requires a configured backend and verified access controls.

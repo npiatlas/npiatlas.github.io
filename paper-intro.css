@@ -1,0 +1,25 @@
+/* White-paper introductions only. Existing brand artwork and experiment styles are untouched. */
+.paper-heading{--paper-ink:#7866db;text-align:left;margin:0 0 30px;color:var(--paper-ink);font-family:var(--reading,"Helvetica Neue",Arial,"IBM Plex Sans KR",sans-serif)}
+.paper-heading h1{font-size:clamp(36px,7vw,52px)!important;font-weight:700!important;line-height:1.12!important;letter-spacing:-.025em!important;margin:0 0 12px!important;color:var(--paper-ink)!important;text-align:left!important}
+.paper-heading p{font-size:clamp(20px,4.4vw,27px)!important;font-weight:500!important;line-height:1.4!important;letter-spacing:-.035em!important;color:#595959!important;margin:0!important;text-align:left!important}
+.paper-overview{text-align:left;margin:30px 0 38px}
+.paper-overview h2{font-size:16px!important;line-height:1.6!important;font-weight:500!important;margin:0 0 8px!important;letter-spacing:-.02em!important;color:var(--paper-ink,#7866db)!important;text-align:left!important}
+.paper-model{display:block;width:min(100%,410px);height:auto;margin:12px auto 0;font-family:var(--reading,Arial,sans-serif)}
+.paper-script{font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-style:italic;font-size:11px;opacity:.85}
+.paper-note{font-size:12px!important;line-height:1.8!important;color:#777780!important;text-align:center!important;max-width:410px;margin:8px auto 0!important}
+html[data-lab-page=seem] body main:has(>.paper-heading){padding-top:78px}
+html[data-lab-page=seem] body main:has(>.paper-heading)>.lead{margin:0 0 22px;font-size:14px;line-height:1.9}
+html[data-lab-page=seem] body main:has(>.paper-heading)>.paper-overview .caption{margin:0 auto 8px}
+html[data-lab-page=seem] body main:has(>.paper-heading)>.paper-overview .map-note{margin:0 auto;font-size:11px}
+html[data-lab-page=seem] body main:has(>.paper-heading) .category[aria-pressed=true]{background:transparent}
+html[data-lab-page=seem] body main:has(>.paper-heading) .category:hover{background:#7866db08}
+html[data-lab-page=imagine] .paper-intro{display:none}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-experience) #imagine-choice>.paper-intro{display:block;--paper-ink:#c74655;max-width:608px;margin:12px auto 60px;padding:0 clamp(15px,4vw,40px);color:#595959;background:#fff}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-experience) #imagine-choice .paper-heading{--paper-ink:#c74655}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-experience) #imagine-choice .paper-intro .paper-overview{margin-top:38px}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-experience) .imagine-stars{display:none!important}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-experience){background:#fff!important}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-experience) #imagine-choice #concept-worlds .hero :is(.logo-art,h1,.en,p){display:none!important}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-experience) header .imagine-brand{visibility:hidden!important}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-experience) #imagine-choice .imagine-development-entry a{color:#b13b4c}
+@media(max-width:520px){html[data-lab-page=imagine] body:not(.imagine-berry-choice):not(.imagine-in-experience) #imagine-choice>.paper-intro{margin-top:8px;margin-bottom:42px;padding-inline:16px}.paper-heading{margin-bottom:24px}.paper-overview{margin-bottom:28px}}

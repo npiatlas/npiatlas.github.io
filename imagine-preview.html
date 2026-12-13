@@ -103,7 +103,7 @@ function compose(){
   pen.restore()
  }
  $('describe').textContent='양쪽 '+['원의','글자의','패턴의'][mode]+' 색은 모두 '+mid+'입니다. '+(flat?'두 배경을 같은 회색으로 맞췄어요.':'배경을 가리면 어떤 차이가 남을까요?');
- $('toSeem').href='./preview.html?v=arc73&experiment=color&a='+selected[0].slice(1)+'&b='+selected[1].slice(1)+'&mid='+mid.slice(1)+'&r='+$('ratio').value;
+ $('toSeem').href='./preview.html?v=soft-geometry-20261213&experiment=color&a='+selected[0].slice(1)+'&b='+selected[1].slice(1)+'&mid='+mid.slice(1)+'&r='+$('ratio').value;
  $('undo').hidden=!historyColors.length;
 }
 modes.forEach((b,i)=>b.onclick=()=>{mode=i;compose()});
@@ -258,4 +258,32 @@ body.imagine-berry-choice #imagine-choice .imagine-development-entry a{color:#ff
 body.imagine-berry-choice #imagine-choice .imagine-development-entry a:is(:hover,:focus-visible){background:#ffffff18}
 @media(max-width:520px){#imagine-choice .imagine-development-entry{margin-bottom:12px}#imagine-choice .imagine-development-entry a{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#imagine-choice .imagine-development-entry a{transition:none}}
+</style><style id="imagine-visual-grammar-20261213">
+/* Shared form language. Never recolor the user's swatches, HSL charts, or experimental output. */
+html[data-lab-page=imagine] body:not(.imagine-berry-choice) #imagine-choice svg.study-mark{
+ color:#b5b9c3!important;
+ --tone0:#c897a5;--tone1:#c8ae65;--tone2:#a3b58b;--tone3:#8ab5ad;--tone4:#91abc6;--tone5:#a496cf;--tone6:#c5a0c0;
+ stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round;
+}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice) #imagine-choice svg.study-mark :is(path,ellipse,rect){stroke-linecap:round;stroke-linejoin:round;stroke-width:2.35!important}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice) #imagine-choice svg.study-mark rect{rx:7px;ry:7px}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice) #imagine-choice svg.study-mark [style*="fill-opacity"]{fill-opacity:.27!important}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice) #imagine-choice svg.study-mark circle[stroke="none"]{stroke:none}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice) #imagine-choice :is(.choice-item,.world-portal,.world-detail,.world-detail a,.choice-themes button){border-radius:15px!important}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice) #concept-worlds :is(.concept-candy,.concept-cluster .concept-candy){border-radius:10px!important}
+html[data-lab-page=imagine] body:not(.imagine-berry-choice) #imagine-choice :is(.choice-item,.world-portal):is(:hover,:focus-visible){background:transparent!important}
+html[data-lab-page=imagine] body #color-lab .resultbar{border-radius:16px!important;overflow:hidden}
+html[data-lab-page=imagine] body #color-studio #work{border-radius:20px!important;overflow:hidden;display:block}
+html[data-lab-page=imagine] body #color-lab .custom input[type=color]{border-radius:8px;overflow:hidden}
+html[data-lab-page=imagine] body #color-lab .custom input[type=color]::-webkit-color-swatch{border-radius:6px}
+html[data-lab-page=imagine] body #color-lab .custom input[type=color]::-moz-color-swatch{border-radius:6px}
+html[data-lab-page=imagine] body :is(#color-lab,#maturation) input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;min-height:40px;cursor:pointer}
+html[data-lab-page=imagine] body :is(#color-lab,#maturation) input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:10px;background:#e0e2e8}
+html[data-lab-page=imagine] body :is(#color-lab,#maturation) input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border:2px solid white;background:#aa9bd5;border-radius:50%;margin-top:-6px;box-shadow:0 0 0 1px #a496c5}
+html[data-lab-page=imagine] body :is(#color-lab,#maturation) input[type=range]::-moz-range-track{height:8px;border-radius:10px;background:#e0e2e8}
+html[data-lab-page=imagine] body :is(#color-lab,#maturation) input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid white;background:#aa9bd5;border-radius:50%;box-shadow:0 0 0 1px #a496c5}
+html[data-lab-page=imagine] body #color-studio .studio-bar button{border-radius:11px}
+html[data-lab-page=imagine] body #color-lab .swatch[aria-pressed=true]{outline-width:2px}
+html[data-lab-page=imagine] body #imagine-map #map>path{stroke:#c4c7d0;stroke-width:3;stroke-linecap:round;stroke-dasharray:none}
+html[data-lab-page=imagine] body .output svg{stroke:#a7adb8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style></body></html>

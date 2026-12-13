@@ -3193,7 +3193,7 @@ for(const item of items){const age=Date.now()-Date.parse(item.dataset.published)
 
 
 
-<script id="entry-mobile-header-layout-v56">(()=>{const d=document.getElementById('oopsChoice');if(!d)return;const nodes=['.entry-theme','.entry-sound','.entry-lang'].map(s=>d.querySelector(s));if(nodes.some(n=>!n))return;const anchors=nodes.map(n=>{const a=document.createComment('entry control position');n.before(a);return a;});const header=d.querySelector('#entryMobileHeader');const mq=matchMedia('(max-width:899px) and (orientation:portrait)');function sync(){if(mq.matches){nodes.forEach(n=>header.append(n));}else{nodes.forEach((n,i)=>anchors[i].after(n));}}sync();if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);})();</script>
+<script id="entry-mobile-header-layout-v56">(()=>{const d=document.getElementById('oopsChoice');if(!d)return;const nodes=['.entry-theme','.entry-sound','.entry-lang'].map(s=>d.querySelector(s));if(nodes.some(n=>!n))return;const anchors=nodes.map(n=>{const a=document.createComment('entry control position');n.before(a);return a;});const header=d.querySelector('#entryMobileHeader');const mq=matchMedia('(max-width:899px) and (orientation:portrait)');const track=d.querySelector('.entry-track'),trackAnchor=document.createComment('entry track position');track?.before(trackAnchor);function sync(){if(mq.matches){nodes.forEach(n=>header.append(n));if(track){if(d.dataset.theme==='neon')header.append(track);else trackAnchor.after(track);}}else{nodes.forEach((n,i)=>anchors[i].after(n));if(track)trackAnchor.after(track);}}sync();new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-theme']});if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);})();</script>
 
 
 <style id="entry-zone-spacing-20261212">
@@ -3461,6 +3461,15 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] #entryMobileHeader{background:transparent!important}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .entry-theme::after{content:none!important;display:none!important}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .entry-lang{display:flex!important;color:#e4d8ff!important;z-index:56!important}
+/* Separate language, track and speaker controls; never overlay the EN label. */
+@media(min-width:900px), (orientation:landscape){
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .entry-lang{right:150px!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] button.entry-track{left:auto!important;right:100px!important;top:16px!important;height:36px!important}
+}
+@media(max-width:899px) and (orientation:portrait){
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] #entryMobileHeader .entry-lang{right:calc(max(16px,env(safe-area-inset-right,0px)) + 48px)!important;top:calc(48px + env(safe-area-inset-top,0px))!important;height:24px!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] #entryMobileHeader button.entry-track{position:absolute!important;left:auto!important;right:max(12px,calc(env(safe-area-inset-right,0px) - 4px))!important;top:calc(48px + env(safe-area-inset-top,0px))!important;width:44px!important;height:24px!important;margin:0!important}
+}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .choice-art text{display:none!important}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .lab-here-link .choice-art .entry-optical-lab-here-link{transform:translate(48px,0)}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .oops-choice-options{height:clamp(180px,calc(100dvh - 153px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),930px)!important;isolation:isolate}

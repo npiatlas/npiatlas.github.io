@@ -3686,4 +3686,37 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-author{grid-area:9/1/10/7!important}
 
 }
-</style><style id="arc-research-entry-hidden-20261214">html #root #end .hub-nav,html #root #research,html #root .prologue .pro-link{display:none!important}</style></body></html>
+</style><style id="arc-research-entry-hidden-20261214">html #root #end .hub-nav,html #root #research,html #root .prologue .pro-link{display:none!important}</style><style id="entry-thought-cloud-20261214">
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-work-preview .entry-cloud{width:clamp(188px,55vw,270px)!important;height:94px!important;max-width:100%;margin:0 auto 7px!important;scale:1!important;overflow:visible!important;isolation:isolate}
+#oopsChoice .entry-cloud[data-project-cloud] > i{display:none!important}
+#oopsChoice .entry-cloud[data-project-cloud]::before{inset:0 4px!important;border-radius:48%;background:radial-gradient(ellipse at 30% 48%,#dcd5fa78,transparent 66%),radial-gradient(ellipse at 70% 50%,#b8a9ed38,transparent 67%),radial-gradient(ellipse at 50% 30%,#e7e2f988,transparent 68%)!important;filter:blur(8px)!important}
+#oopsChoice .entry-cloud[data-project-cloud] .thought-mark{position:absolute;left:var(--x);top:var(--y);width:clamp(32px,11vw,49px);height:34px;display:grid;place-items:center;pointer-events:none;animation:entry-thought-drift var(--dur) ease-in-out infinite;animation-delay:var(--delay)}
+#oopsChoice .entry-cloud[data-project-cloud] .thought-mark svg{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;overflow:visible!important;animation:none!important;transform:none!important;filter:none!important}
+#oopsChoice .entry-cloud[data-project-cloud] .thought-mark svg *{animation:none!important}
+#oopsChoice .entry-work-preview .thought-caption{display:block;font-size:10px!important;font-weight:400;color:#8073b6!important;letter-spacing:.055em;margin:0 0 8px!important}
+@keyframes entry-thought-drift{0%,100%{transform:translate(-50%,-50%) translate(-5px,3px) rotate(-4deg)}50%{transform:translate(-50%,-50%) translate(5px,-5px) rotate(4deg)}}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .oops-choice-options > [data-thought-project]{pointer-events:none!important;cursor:default!important;width:clamp(52px,15vw,100px)!important;height:clamp(42px,11vw,72px)!important;min-height:0!important}
+#oopsChoice .thought-neon-caption{display:none}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .thought-neon-caption{display:block;position:fixed;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 62px);transform:translateX(-50%);font-size:10px;letter-spacing:.12em;color:#e4d7ff;pointer-events:none;z-index:51}
+@media(max-height:480px) and (orientation:landscape){html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-work-preview .entry-cloud{height:68px!important}#oopsChoice .entry-cloud[data-project-cloud] .thought-mark{height:26px}}
+@media(prefers-reduced-motion:reduce){#oopsChoice .entry-cloud[data-project-cloud] .thought-mark{animation:none!important;transform:translate(-50%,-50%)}}
+</style><script id="entry-thought-cloud-20261214-js">(()=>{
+const html=document.documentElement,d=document.getElementById('oopsChoice');
+if(!d||!html.classList.contains('arc-choice-entry')||html.matches('.arc-gallery-study,.arc-refined-study'))return;
+const stage=d.querySelector('.oops-choice-options'),cloud=d.querySelector('.entry-cloud'),preview=d.querySelector('.entry-work-preview');
+if(!stage||!cloud||!preview)return;
+const selectors=['.imagine-live','.cognition-live','.symbol-live','.future-live'];
+const positions=[[22,49],[41,25],[61,65],[79,36]];
+const items=selectors.map(s=>stage.querySelector(s)).filter(Boolean);
+function cloneArt(source,i){
+const svg=source.cloneNode(true),map=new Map();
+for(const node of svg.querySelectorAll('[id]')){const id=node.id,next='thought-'+i+'-'+id;map.set(id,next);node.id=next}
+for(const node of [svg,...svg.querySelectorAll('*')]){for(const a of [...node.attributes]){if(a.name==='id')continue;let value=a.value;for(const [old,next] of map){if(value==='#'+old)value='#'+next;value=value.split('url(#'+old+')').join('url(#'+next+')')}if(value!==a.value)node.setAttribute(a.name,value)}}
+svg.removeAttribute('class');svg.removeAttribute('style');svg.removeAttribute('width');svg.removeAttribute('height');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');return svg}
+cloud.dataset.projectCloud='true';
+items.forEach((item,i)=>{const art=item.querySelector('.choice-art');if(!art)return;const mark=document.createElement('span');mark.className='thought-mark';mark.style.setProperty('--x',positions[i][0]+'%');mark.style.setProperty('--y',positions[i][1]+'%');mark.style.setProperty('--dur',(4.1+i*.65)+'s');mark.style.setProperty('--delay',(-i*1.2)+'s');mark.append(cloneArt(art,i));cloud.append(mark);item.dataset.thoughtProject='true'});
+const caption=document.createElement('p');caption.className='thought-caption';cloud.after(caption);
+const neonCaption=document.createElement('span');neonCaption.className='thought-neon-caption';d.append(neonCaption);
+function sync(){const neon=d.dataset.theme==='neon',label=d.dataset.entryLang==='en'?'In the making':'구상 중';caption.textContent=label;neonCaption.textContent=label;for(const item of items){item.hidden=!neon;item.inert=true;item.setAttribute('aria-hidden','true')}}
+new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-theme','data-entry-lang','open']});sync();
+})();</script></body></html>

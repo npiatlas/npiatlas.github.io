@@ -3173,13 +3173,13 @@ function play(gesture=false){
  let p;try{p=a.play()}catch(e){pendingPlay=false;sync();return}
  Promise.resolve(p).then(()=>{if(req!==playRequest)return;pendingPlay=false;if(!active()||!wanted){pause();return}playing=!a.paused;sync()}).catch(()=>{if(req===playRequest){pendingPlay=false;playing=false;sync()}});
 }
-function gesturePlay(){if(!d.open||document.hidden)return;window.__entryLeaving=false;d.classList.remove('entry-is-leaving');play(true)}
+function gesturePlay(){if(!d.open||document.hidden)return;window.__entryLeaving=false;d.classList.remove('entry-is-leaving');if(!wanted)return;if(a.error){pause();a.src=music[song];a.load()}a.muted=false;play(true)}
 window.__entryMusicGesture=gesturePlay;
 b.onclick=e=>{e.stopPropagation();if(playing&&!a.paused){wanted=false;try{localStorage.setItem('lab-entry-sound','0')}catch{};pause()}else{wanted=true;try{localStorage.setItem('lab-entry-sound','1')}catch{};gesturePlay()}};
 pick.onclick=e=>{e.stopPropagation();pause();song=1-song;trackLabel();a.src=music[song];wanted=true;try{localStorage.setItem('lab-entry-sound','1')}catch{};gesturePlay()};
 a.addEventListener('playing',()=>{if(!active()||!wanted){pause();return}playing=true;pendingPlay=false;sync()});
 a.addEventListener('pause',()=>{if(a.paused){playing=false;sync()}});
-a.addEventListener('error',()=>{++playRequest;pendingPlay=false;playing=false;sync()});
+a.addEventListener('error',()=>{++playRequest;pendingPlay=false;playing=false;sync();b.setAttribute('aria-label','음악을 불러오지 못했습니다. 다시 눌러 재생');});
 d.addEventListener('close',pause);
 new MutationObserver(()=>{if(!active())pause()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 const leave=()=>{window.__entryLeaving=true;d.classList.add('entry-is-leaving');pause();window.__genesis?.silence?.()};

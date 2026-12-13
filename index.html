@@ -3429,4 +3429,16 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options{row-gap:17px!important}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>:is(a,button){min-height:55px!important}
 }
+
+/* Align the WHITE header controls to the right edge of the logo column. */
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open]{--white-entry-right:max(24px,calc((100% - 560px)/2))}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-sound{right:var(--white-entry-right)!important;left:auto!important;top:16px!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] button.entry-track{right:var(--white-entry-right)!important;left:auto!important;top:50px!important;justify-items:end;padding-right:2px}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-lang{right:var(--white-entry-right)!important;left:auto!important;top:74px!important;height:22px!important;justify-content:flex-end}
+@media(max-width:899px) and (orientation:portrait){
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] #entryMobileHeader .entry-sound{right:var(--white-entry-right)!important;left:auto!important;top:calc(12px + env(safe-area-inset-top,0px))!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] button.entry-track{top:calc(46px + env(safe-area-inset-top,0px))!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] #entryMobileHeader .entry-lang{right:var(--white-entry-right)!important;left:auto!important;top:calc(70px + env(safe-area-inset-top,0px))!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] #entryMobileHeader{height:calc(98px + env(safe-area-inset-top,0px))!important}
+}
 </style></body></html>

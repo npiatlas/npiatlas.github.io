@@ -9,6 +9,7 @@ An independent project exploring knowledge structures, relationships and human e
 - `index.html` — main entry and ARC experience.
 - `lab/index.html` — LAB.
 - `research.html` — ARC research and methodology.
+- `cognitive-science.html` — SEEM cognitive science overview.
 - `preview.html` — perception experiments.
 - `imagine-preview.html` — color experiments.
 - `future.html` — future scenarios and models.
@@ -22,6 +23,7 @@ An independent project exploring knowledge structures, relationships and human e
 | ARC entry and experience | `index.html` |
 | LAB entry | `lab/index.html` |
 | Shared visual conventions | `lab-design.css` |
+| SEEM overview | `cognitive-science.html`, `cognitive-science.css`, `cognitive-science.js` |
 | Illusion experience | `preview.html`, `seem-guide.html`, `vision-science.html` |
 | Perception map | `perception-science.html` (markup), `perception-science.css` (presentation), `perception-science.js` (data and interaction) |
 | Color exploration | `imagine-preview.html`, `color-science.html` |

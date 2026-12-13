@@ -3622,19 +3622,34 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-portal[data-depth="3"] svg{transform:rotate(120deg) scale(.95)}
 @media(prefers-reduced-motion:reduce){html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-instruments button,html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-portal svg{transition:none!important}}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][data-club-trail="true"][open] .oops-choice-options{touch-action:none}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open]{background-color:var(--club-light)!important;background-image:radial-gradient(ellipse at 50% 45%,var(--club-light) 0%,#170d3d 100%)!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open][data-club-light="1"]{--club-light:#126580;--club-glow:#a5f3ff}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open][data-club-light="2"]{--club-light:#8b285e;--club-glow:#ffc0ed}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open][data-club-light="3"]{--club-light:#46652d;--club-glow:#d9ff77}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-instruments{isolation:isolate;pointer-events:auto!important;position:relative!important;z-index:100!important;gap:clamp(2px,2.2vw,22px);box-sizing:border-box;width:100%}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-instruments button{pointer-events:auto!important;position:relative!important;z-index:1;display:grid!important;place-items:center!important;box-sizing:border-box!important;min-height:44px!important;min-width:44px!important;touch-action:manipulation!important;color:#e9deff!important;-webkit-tap-highlight-color:transparent}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-instruments button svg{pointer-events:none!important;width:29px;height:29px;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-instruments button[aria-pressed="true"]{color:#d9ff77!important;box-shadow:inset 0 0 0 1px #d9ff7790,0 0 15px #d9ff7730;background:#d9ff771a!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-chamber:not([hidden]){pointer-events:auto!important;z-index:50!important;overflow:hidden}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-chamber button{pointer-events:auto!important;justify-content:center!important;touch-action:manipulation!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-chamber button svg{pointer-events:none!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-chamber .club-close{color:#e9deff!important;z-index:2;display:grid!important;padding:8px!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-swatches button{display:block!important;padding:0!important;border-radius:50%!important;background:var(--swatch)!important;min-height:44px!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-portal:not([hidden]){display:grid!important;justify-content:stretch!important;align-items:center!important;padding:0!important;color:var(--club-glow)!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-fx{pointer-events:none!important}
 </style><script id="club-wordless-instruments-script-20261213">(()=>{
 const d=document.getElementById('oopsChoice'), stage=d?.querySelector('.oops-choice-options');
 if(!stage||d.querySelector('.club-instruments'))return;
 const active=()=>d.open&&d.dataset.theme==='neon'&&document.documentElement.classList.contains('arc-choice-entry')&&!document.documentElement.classList.contains('arc-gallery-study')&&!document.documentElement.classList.contains('arc-refined-study');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const svg=(body)=>'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
+const svg=(body)=>'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
 const btn=(name,shape)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',name);b.setAttribute('aria-pressed','false');b.innerHTML=svg(shape);return b};
-const bar=document.createElement('div');bar.className='club-instruments';bar.setAttribute('role','group');bar.setAttribute('aria-label','빛과 도형 실험');stage.after(bar);
+const bar=document.createElement('div');bar.className='club-instruments';bar.setAttribute('role','group');bar.setAttribute('aria-label','빛과 도형 실험');stage.after(bar);bar.addEventListener("click",e=>e.stopPropagation());
 const light=btn('조명 바꾸기','<path d="M16 2v4"/><circle cx="16" cy="16" r="10"/><ellipse cx="16" cy="16" rx="5" ry="10"/><path d="M6 16h20M8 10h16M8 22h16M2 7l2 2m24 14 2 2"/>');
 const trail=btn('빛의 잔상 켜기 또는 끄기','<path d="M5 27 23 9m-5-3 5 3 3 5m-1-12v4m-2-2h4M5 6v6m-3-3h6"/>');
 const battle=btn('두 로고의 빛 연결','<circle cx="10" cy="16" r="6"/><circle cx="22" cy="16" r="6"/><path d="m16 3-2 5 4-1-2 5m0 8-2 5 4-1-2 5"/>');
 const mix=btn('색의 혼합 실험','<circle cx="12" cy="12" r="7" stroke="#cdb4ff"/><circle cx="20" cy="12" r="7" stroke="#a5f3ff"/><circle cx="16" cy="20" r="7" stroke="#d9ff77"/>');
-const door=btn('비밀의 공간','<path d="M8 27V5l16 4v18H8Z"/><path d="M8 5h13v3M18 16h.1" stroke-width="1.5"/>');
+const door=btn('비밀의 공간','<rect x="8" y="4" width="16" height="24" rx="5"/><path d="M17 16h.1" stroke-width="3"/>');
 const moon=btn('고요한 밤 모드','<path d="M25 21A12 12 0 0 1 12 5a11 11 0 1 0 13 16Z"/><path d="M23 4v6m-3-3h6"/>');
 bar.append(light,trail,battle,mix,door,moon);
 const canvas=document.createElement('canvas');canvas.className='club-fx';canvas.setAttribute('aria-hidden','true');stage.append(canvas);const ctx=canvas.getContext('2d');
@@ -3651,12 +3666,12 @@ const pressed=(b,on)=>b.setAttribute('aria-pressed',String(on));
 function setPanel(next){mode=next;chamber.hidden=!next;mixer.hidden=next!=='mix';portal.hidden=next!=='door';pressed(mix,next==='mix');pressed(door,next==='door');if(next)close.focus({preventScroll:true})}
 close.onclick=()=>{const prev=mode;setPanel('');(prev==='mix'?mix:door).focus({preventScroll:true})};
 mix.onclick=()=>setPanel(mode==='mix'?'':'mix');door.onclick=()=>setPanel(mode==='door'?'':'door');
-light.onclick=()=>{palette=(palette+1)%4;d.dataset.clubLight=String(palette);pressed(light,palette!==0)};
-trail.onclick=()=>{trailOn=!trailOn;d.dataset.clubTrail=String(trailOn);pressed(trail,trailOn);if(!trailOn)points=[];requestDraw()};
-battle.onclick=()=>{battleOn=!battleOn;pressed(battle,battleOn);if(!battleOn)bursts=[];requestDraw()};
+light.onclick=()=>{palette=(palette+1)%4;d.dataset.clubLight=String(palette);pressed(light,palette!==0);flash(light);};
+trail.onclick=()=>{trailOn=!trailOn;d.dataset.clubTrail=String(trailOn);pressed(trail,trailOn);if(!trailOn)points=[];else{resize();const now=performance.now();for(let i=0;i<24;i++){const u=i/23;points.push({x:w*(.18+.64*u),y:h*(.5+.13*Math.sin(u*Math.PI*2)),t:now-(23-i)*14})}}flash(trail);requestDraw()};
+battle.onclick=()=>{battleOn=!battleOn;pressed(battle,battleOn);if(!battleOn)bursts=[];else{resize();const logos=[...stage.children].filter(el=>el.matches("a,button")&&el.querySelector(".choice-art")&&el.getBoundingClientRect().width>0);if(logos.length>1)pairEffect(logos[0],logos[1]);}flash(battle);requestDraw()};
 function setNight(on){night=on;d.dataset.clubNight=String(on);pressed(moon,on);const a=window.entryMotionAudio;if(a){if(on){if(volume===null)volume=a.volume;a.volume=Math.min(a.volume,.08)}else if(volume!==null){a.volume=volume;volume=null}}}
-moon.onclick=()=>setNight(!night);
-function resize(){if(!active())return;const box=stage.getBoundingClientRect();w=box.width;h=box.height;const ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));ctx?.setTransform(ratio,0,0,ratio,0,0);requestDraw()}
+moon.onclick=()=>{setNight(!night);flash(moon)};
+function flash(el){if(!reduced.matches)el.animate?.([{scale:"1"},{scale:"1.17"},{scale:"1"}],{duration:280,easing:"ease-out"})}function pairEffect(a,b){const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),sr=stage.getBoundingClientRect();bursts.push({x:ar.left+ar.width/2-sr.left,y:ar.top+ar.height/2-sr.top,xx:br.left+br.width/2-sr.left,yy:br.top+br.height/2-sr.top,t:performance.now()});if(!reduced.matches){for(const [i,el] of [a,b].entries())el.querySelector(".choice-art")?.animate?.([{rotate:"0deg",scale:"1"},{rotate:i?"14deg":"-14deg",scale:"1.25"},{rotate:i?"-8deg":"8deg",scale:".93"},{rotate:"0deg",scale:"1"}],{duration:800,easing:"ease-in-out"})}requestDraw()}function resize(){if(!active())return;const box=stage.getBoundingClientRect();w=box.width;h=box.height;const ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));ctx?.setTransform(ratio,0,0,ratio,0,0);requestDraw()}
 function requestDraw(){if(!raf&&ctx&&active())raf=requestAnimationFrame(draw)}
 function draw(now){raf=0;if(!ctx||!active())return;ctx.clearRect(0,0,w,h);points=points.filter(p=>now-p.t<720);bursts=bursts.filter(p=>now-p.t<900);ctx.globalCompositeOperation='screen';
 for(const p of points){const a=1-(now-p.t)/720;ctx.beginPath();ctx.fillStyle='rgba(203,184,255,'+(a*.6)+')';ctx.shadowColor='#b99aff';ctx.shadowBlur=12;ctx.arc(p.x,p.y,2+4*a,0,Math.PI*2);ctx.fill()}

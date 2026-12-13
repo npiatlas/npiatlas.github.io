@@ -3719,4 +3719,4 @@ const caption=document.createElement('p');caption.className='thought-caption';cl
 const neonCaption=document.createElement('span');neonCaption.className='thought-neon-caption';d.append(neonCaption);
 function sync(){const neon=d.dataset.theme==='neon',label=d.dataset.entryLang==='en'?'Ideas in the making':'구상 중인 것들';caption.textContent=label;neonCaption.textContent=label;for(const item of items){item.hidden=!neon;item.inert=true;item.setAttribute('aria-hidden','true')}}
 new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-theme','data-entry-lang','open']});sync();
-})();</script></body></html>
+})();</script><style id="entry-neon-hide-instruments-20261214">html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="neon"][open] .club-instruments{display:none!important}</style></body></html>

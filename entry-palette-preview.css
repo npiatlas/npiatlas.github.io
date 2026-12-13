@@ -15,7 +15,7 @@ html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options #oopsChoiceAbout{--project-ink:#526dc1}
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .cognition-live{--project-ink:#398589}
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .imagine-live{--project-ink:#c74655}
-html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .palette-atelier{--project-ink:#668d3d}
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .palette-atelier{--project-ink:#7ca64e}
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .symbol-live{--project-ink:#777b85}
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .future-live{--project-ink:#777b85}
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .essays-live{--project-ink:#777b85}
@@ -71,3 +71,19 @@ html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>:is(a,button:not(.palette-peek-trigger),.palette-atelier)>.choice-label::before,html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>:is(a,button:not(.palette-peek-trigger),.palette-atelier)>.choice-label::after{display:none!important}
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>.palette-atelier{padding-bottom:26px!important}
 @media(max-width:899px) and (orientation:portrait){html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>:is(a,button:not(.palette-peek-trigger),.palette-atelier){min-height:76px!important;padding-block:10px!important}html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>.palette-atelier{padding-bottom:24px!important}}
+
+/* Equal-height index, no rules, original compact marks at the right edge. */
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options{gap:20px!important}
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>:is(a,button:not(.palette-peek-trigger),.palette-atelier){min-height:92px!important;padding-block:14px!important;margin:0!important;border:0!important;grid-template-rows:minmax(0,1fr)!important;align-content:center!important}
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>:is(a,button:not(.palette-peek-trigger),.palette-atelier)>.choice-label,
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open]:not([data-entry-lang=en]) .choice-layout .oops-choice-options>:is(a,button,.palette-atelier)>.choice-label[data-ko-title]{font-size:28px!important;font-weight:700!important;line-height:1.25!important;letter-spacing:-.035em!important}
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>.symbol-live{--project-ink:#7866db}
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>.future-live{--project-ink:#3d1aab}
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>.symbol-live>.choice-art circle[cx="90"]:not(.neon-core){fill:#b6e442!important}
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>.symbol-live>.choice-art circle:not([cx="90"]):not(.neon-core){fill:#7866db!important}
+@media(max-width:899px) and (orientation:portrait){
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options{gap:18px!important}
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>:is(a,button:not(.palette-peek-trigger),.palette-atelier){min-height:84px!important;padding-block:12px!important;margin:0!important;border:0!important}
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>:is(a,button:not(.palette-peek-trigger),.palette-atelier)>.choice-label,
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open]:not([data-entry-lang=en]) .choice-layout .oops-choice-options>:is(a,button,.palette-atelier)>.choice-label[data-ko-title]{font-size:26px!important;line-height:1.25!important;font-weight:700!important}
+}

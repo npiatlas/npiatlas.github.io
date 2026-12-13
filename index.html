@@ -3577,13 +3577,26 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 </style><style id="entry-white-pastel-panels-20261213">
 /* WHITE entry: extremely pale project-specific tints, no outlines or shadows. */
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options{row-gap:10px!important}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>:is(.lab-here-link,#oopsChoiceAbout,.cognition-live,.imagine-live,.entry-white-materia,.symbol-live,.future-live,.essays-live){box-sizing:border-box!important;background:var(--entry-panel-tint,#fff)!important;border-radius:9px!important;padding:10px 12px!important;border:0!important;box-shadow:none!important}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.lab-here-link{--entry-panel-tint:#f5f2fc}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>#oopsChoiceAbout{--entry-panel-tint:#f1f4fc}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.cognition-live{--entry-panel-tint:#eff8f8}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.imagine-live{--entry-panel-tint:#fcf1f3}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.entry-white-materia{--entry-panel-tint:#f4f8ee}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.symbol-live{--entry-panel-tint:#f6fae9}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.future-live{--entry-panel-tint:#f2eefb}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.essays-live{--entry-panel-tint:#f4f4f6}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>:is(.lab-here-link,#oopsChoiceAbout,.cognition-live,.imagine-live,.entry-white-materia,.symbol-live,.future-live,.essays-live){box-sizing:border-box!important;background:var(--entry-panel-tint,#fff)!important;border-radius:5px!important;padding:10px 12px!important;border:0!important;box-shadow:none!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.lab-here-link{--entry-panel-tint:#f9f7fd}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>#oopsChoiceAbout{--entry-panel-tint:#f6f8fd}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.cognition-live{--entry-panel-tint:#f5fbfb}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.imagine-live{--entry-panel-tint:#fdf6f8}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.entry-white-materia{--entry-panel-tint:#f8fbf4}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.symbol-live{--entry-panel-tint:#f8fbed}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.future-live{--entry-panel-tint:#f7f4fd}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.essays-live{--entry-panel-tint:#f8f8f9}
+
+/* Keep the original beat and SVG artwork, but vary the direction of each WHITE logo. */
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options .entry-white-label{font-size:clamp(26px,7.7vw,35px)!important;letter-spacing:-.018em!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>:is(a,button) .choice-art{--white-drift-x:3px;--white-drift-y:-3px;--white-drift-turn:3deg;animation:entry-white-drift var(--beat,1s) ease-in-out infinite!important;animation-delay:var(--motion-phase,0s)!important;overflow:visible!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.lab-here-link .choice-art{--white-drift-x:-4px;--white-drift-y:-2px;--white-drift-turn:-3deg}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>#oopsChoiceAbout .choice-art{--white-drift-x:4px;--white-drift-y:-2px;--white-drift-turn:2deg}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.cognition-live .choice-art{--white-drift-x:1px;--white-drift-y:-4px;--white-drift-turn:5deg}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.imagine-live .choice-art{--white-drift-x:-4px;--white-drift-y:2px;--white-drift-turn:-2deg}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.symbol-live .choice-art{--white-drift-x:3px;--white-drift-y:-3px;--white-drift-turn:0deg}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.future-live .choice-art{--white-drift-x:-2px;--white-drift-y:-5px;--white-drift-turn:2deg}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>.essays-live .choice-art{--white-drift-x:4px;--white-drift-y:3px;--white-drift-turn:-3deg}
+@keyframes entry-white-drift{0%,100%{translate:0 0;rotate:0deg}35%{translate:var(--white-drift-x) var(--white-drift-y);rotate:var(--white-drift-turn)}70%{translate:0 0;rotate:0deg}}
+@media(prefers-reduced-motion:reduce){html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options>:is(a,button) .choice-art{animation:none!important;translate:none!important;rotate:none!important}}
 </style></body></html>

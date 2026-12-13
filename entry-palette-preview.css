@@ -16,9 +16,9 @@ html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .cognition-live{--project-ink:#398589}
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .imagine-live{--project-ink:#c74655}
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .palette-atelier{--project-ink:#668d3d}
-html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .symbol-live{--project-ink:#987d37}
-html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .future-live{--project-ink:#73737c}
-html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .essays-live{--project-ink:#96785f}
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .symbol-live{--project-ink:#777b85}
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .future-live{--project-ink:#777b85}
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options .essays-live{--project-ink:#777b85}
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .palette-atelier .palette-status{grid-column:2;grid-row:1/3;font-size:10px;color:#777780;justify-self:center;text-align:center}
 html.arc-palette-preview body dialog#oopsChoice:not([data-theme=white]) .palette-atelier{display:none!important}
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .entry-worlds{grid-area:auto!important;align-self:stretch!important;margin:8px 0 0!important;width:100%!important;max-width:none!important}
@@ -28,3 +28,7 @@ html.arc-palette-preview body dialog#oopsChoice[open] .palette-return{font-size:
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>:is(a,button,.palette-atelier){grid-template-columns:minmax(0,1fr) 110px!important;column-gap:12px!important;min-height:64px!important}
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>:is(a,button,.palette-atelier)>.choice-art{width:110px!important;height:55px!important}
 html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open]:not([data-entry-lang=en]) .choice-layout .oops-choice-options>:is(a,button,.palette-atelier)>.choice-label[data-ko-title],html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open] .choice-layout .oops-choice-options>:is(a,button,.palette-atelier)>.choice-label{font-size:20px!important}}
+
+/* Optical weight compensation for Hangul; all artwork stays unchanged. */
+html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open]:not([data-entry-lang=en]) .choice-layout .oops-choice-options>:is(a,button,.palette-atelier)>.choice-label[data-ko-title]{font-size:18px!important;font-weight:600!important;letter-spacing:-.035em!important;line-height:1.44!important}
+@media(max-width:899px) and (orientation:portrait){html.arc-palette-preview body dialog#oopsChoice[data-theme=white][open]:not([data-entry-lang=en]) .choice-layout .oops-choice-options>:is(a,button,.palette-atelier)>.choice-label[data-ko-title]{font-size:17px!important;font-weight:600!important;line-height:1.45!important}}

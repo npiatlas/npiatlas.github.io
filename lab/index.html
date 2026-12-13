@@ -998,6 +998,21 @@ function labOperatingFramework(expansion){
  ['운영과 기록','MANAGEMENT & ARCHIVE',[['실행 계획 · 재무 관리 · 연구개발 기록 · 자료와 레퍼런스 관리','Planning, financial management, project records and references']]]];
  for(const [i,[k,e,items]] of groups.entries()){
  const d=make('details','lab-framework-group');const summary=make('summary','lab-framework-summary');const label=make('span','lab-framework-label');label.append(make('strong','',t(k,e)));if(lang==='ko')label.append(make('small','',e));summary.append(label,make('span','lab-framework-toggle','+'));d.append(summary);const content=make('div','lab-framework-content');for(const [a,b] of items)content.append(make('p','',t(a,b)));if(i===1){const method=expansion.querySelector('#lab-methodology');if(method)content.append(method);}d.append(content);root.append(d);d.addEventListener('toggle',()=>summary.lastChild.textContent=d.open?'−':'+');}
+ const folders=make('section','lx-section');folders.id='lab-work-folders';
+ folders.append(make('h2','lx-title',t('작업 폴더','WORKSPACE FOLDERS')),make('p','lx-desc',t('연구·개발·창작·출판을 중심으로 개인 작업 자료를 관리하는 폴더 체계입니다.','A personal workspace directory structure centered on research, development, creation and publishing.')));
+ const list=make('div','lab-framework-content');list.setAttribute('role','list');list.setAttribute('aria-label',t('LAB 작업 폴더','LAB workspace folders'));
+ const home=make('strong','','LAB /');list.append(home);
+ const dirs=[
+ ['01_RESEARCH','논문 · 연구 · 학술 데이터','Papers · Research · Academic data'],
+ ['02_DEVELOPMENT','ARC · 앱 · 웹 소스','ARC · Apps · Web source'],
+ ['03_CREATION','스케치 · 디자인 · 이미지 · 사운드','Sketches · Design · Images · Sound'],
+ ['04_PUBLISHING','전자책 · 종이책 · 디지털 자료','E-books · Print books · Digital materials'],
+ ['05_BUSINESS','사업계획 · 수익화 · 법률 · 행정','Business plans · Revenue · Legal · Administration'],
+ ['06_LEARNING','코딩 · 수학 · 과학 학습','Coding · Mathematics · Science'],
+ ['07_REFERENCES','레퍼런스 · 참고 자료','References · Resources'],
+ ['08_ARCHIVE','이전 버전 · 개발일지 · 백업','Previous versions · Development logs · Backups']];
+ for(const [name,ko,en] of dirs){const row=make('div','');row.setAttribute('role','listitem');row.style.cssText='display:grid;grid-template-columns: minmax(0,1fr);gap:2px;margin:12px 0 0 14px;padding-left:12px;border-left:1px solid currentColor;';const label=make('strong','',name);label.style.cssText='font-size:inherit;overflow-wrap:anywhere;';const desc=make('span','',t(ko,en));desc.style.cssText='font-size:12px;line-height:1.6;overflow-wrap:anywhere;';row.append(label,desc);list.append(row);}
+ folders.append(list);root.append(folders);
  return root;
 }
 

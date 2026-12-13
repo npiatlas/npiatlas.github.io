@@ -42,3 +42,29 @@ html[data-lab-page=seem] body main:has(>.paper-heading)>.exploration-framework .
 .perception-panel #topic-detail{border-top:1px solid #e8e5ef;padding-top:18px;margin-top:24px}
 .perception-panel #topic-title{font-size:20px!important;font-weight:600;color:#45454e}
 @media(max-width:420px){.category-pair .category{grid-template-rows:18px 45px auto auto}.category-pair .category svg{height:45px}.topic-group .topic-list{margin-left:9px}}
+
+/* SEEM approved type scale and breathing room; visual changes only. */
+html[data-lab-page=seem] body main:has(>.paper-heading){--level-project:42px;--level-major:28px;--level-middle:22px;--level-small:18px;--level-item:15px;--level-note:13px;--hand-dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 15' preserveAspectRatio='none'%3E%3Cpath d='M2 7 Q39 5 72 8 T146 7 T219 9 T317 6' fill='none' stroke='%237866db' stroke-opacity='.55' stroke-width='1.5' stroke-dasharray='1 6' stroke-linecap='round'/%3E%3C/svg%3E");}
+html[data-lab-page=seem] main .paper-heading h1{font-size:var(--level-project)!important;line-height:1.15!important}
+html[data-lab-page=seem] main .paper-heading p{font-size:var(--level-major)!important;line-height:1.4!important}
+html[data-lab-page=seem] main>.paper-overview h2,html[data-lab-page=seem] main>.panel>h2{font-size:var(--level-major)!important;font-weight:600!important;line-height:1.4!important;color:#45454e!important;margin-bottom:12px!important}
+html[data-lab-page=seem] main .section-english{font-size:var(--level-note)!important;font-weight:500;letter-spacing:.05em;line-height:1.5;margin-bottom:6px;color:#777780}
+html[data-lab-page=seem] main .group-heading,html[data-lab-page=seem] main .topic-group .topic-group-title{font-size:var(--level-middle)!important;font-weight:500!important;line-height:1.45;margin-bottom:8px}
+html[data-lab-page=seem] main .category-pair .category>span,html[data-lab-page=seem] main .topic>span>span,html[data-lab-page=seem] main #topic-title,html[data-lab-page=seem] main .panel>h3{font-size:var(--level-small)!important;font-weight:500!important;line-height:1.5}
+html[data-lab-page=seem] main .category-pair .category strong{font-size:var(--level-note);line-height:1.5}
+html[data-lab-page=seem] main .category-pair .category{grid-template-rows:auto 48px auto auto;gap:6px}
+html[data-lab-page=seem] main .level-intro,html[data-lab-page=seem] main .simple-list p,html[data-lab-page=seem] main .seem-link{font-size:var(--level-item);line-height:1.8}
+html[data-lab-page=seem] main .topic-note,html[data-lab-page=seem] main .hover-note,html[data-lab-page=seem] main .group-caption,html[data-lab-page=seem] main .topic-group-reason,html[data-lab-page=seem] main #topic-desc{font-size:var(--level-note);line-height:1.7}
+html[data-lab-page=seem] main .topic-group .topic-list{grid-template-columns:minmax(0,1fr);margin:16px 0 0;gap:16px}
+html[data-lab-page=seem] main .topic-group .topic{min-height:44px;gap:10px;padding:0 2px}
+html[data-lab-page=seem] main .topic-group .topic i{margin-top:11px}
+html[data-lab-page=seem] main .topic-group .topic-note{display:block;margin-top:5px}
+html[data-lab-page=seem] main .exploration-framework .seem-categories{gap:0}
+html[data-lab-page=seem] main .category-group{padding:0;margin:0}
+html[data-lab-page=seem] main .topic-group{margin:0 0 24px}
+html[data-lab-page=seem] main .category-group+.category-group,html[data-lab-page=seem] main .topic-group+.topic-group,html[data-lab-page=seem] main>.exploration-framework,html[data-lab-page=seem] main>.panel,html[data-lab-page=seem] main .perception-panel #topic-detail{border:0;position:relative;padding-top:36px;margin-top:32px}
+html[data-lab-page=seem] main .category-group+.category-group::before,html[data-lab-page=seem] main .topic-group+.topic-group::before,html[data-lab-page=seem] main>.exploration-framework::before,html[data-lab-page=seem] main>.panel::before,html[data-lab-page=seem] main .perception-panel #topic-detail::before{content:"";display:block;position:absolute;left:0;top:0;width:min(100%,320px);height:15px;background:var(--hand-dots) left center/100% 15px no-repeat;pointer-events:none}
+html[data-lab-page=seem] main>.panel{margin-top:40px;padding-top:32px}
+html[data-lab-page=seem] main .level-intro{margin-bottom:32px}
+html[data-lab-page=seem] main .level-bridge{margin-bottom:24px}
+@media(max-width:420px){html[data-lab-page=seem] main .category-pair .category{grid-template-rows:auto 45px auto auto}}

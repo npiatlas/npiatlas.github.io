@@ -3732,4 +3732,22 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .choice-layout{row-gap:clamp(8px,1.4dvh,12px)!important;}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options{row-gap:clamp(7px,1.4dvh,12px)!important;}
 }
-</style></body></html>
+</style><style id="arc-public-enter-20261216">
+#root .arc-public-enter{position:fixed!important;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:100000;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #a89ae8;border-radius:4px;background:transparent;color:#a89ae8!important;font:500 11px/1 Arial,sans-serif;letter-spacing:.13em;text-decoration:none!important;opacity:0;visibility:hidden;transition:opacity .5s ease,color .25s ease,border-color .25s ease;pointer-events:none}
+#root .arc-public-enter.is-ready{opacity:1;visibility:visible;pointer-events:auto}
+#root.done .arc-public-enter{color:#7866db!important;border-color:#7866db}
+#root .arc-public-enter:is(:hover,:focus-visible){background:#7866db20;outline-offset:4px}
+html.arc-enter-leaving body::after{content:"";position:fixed;inset:0;background:white;z-index:2147483647;pointer-events:none;animation:arc-enter-white .32s ease both}
+@keyframes arc-enter-white{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#root .arc-public-enter{transition:none}html.arc-enter-leaving body::after{animation:none}}
+</style><script id="arc-public-enter-20261216-js">(()=>{
+if(arcRoute!=='work'||arcRouteParams.has('work'))return;
+const root=document.getElementById('root');if(!root)return;
+const key='arc.labEntered.v1';let returning=false,leaving=false;
+try{returning=localStorage.getItem(key)==='1'}catch(e){}
+const enter=document.createElement('a');enter.className='arc-public-enter';enter.href='./index.html?labChoice=1';enter.textContent='ENTER →';enter.setAttribute('aria-label','Enter the lab');root.append(enter);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show=()=>enter.classList.add('is-ready');if(returning||reduced)show();else setTimeout(show,1200);
+enter.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(leaving)return;leaving=true;try{localStorage.setItem(key,'1')}catch(err){};try{window.__genesis?.silence?.()}catch(err){};if(reduced){location.assign(enter.href);return}document.documentElement.classList.add('arc-enter-leaving');setTimeout(()=>location.assign(enter.href),320)});
+window.addEventListener('pageshow',e=>{if(e.persisted){leaving=false;document.documentElement.classList.remove('arc-enter-leaving');show()}});
+})();</script></body></html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-labelledby="title desc">
+<title id="title">현상, 감상, 해석</title><desc id="desc">현상은 감상하는 사람에게 지각되고 해석하는 사람에게 평가된다. 감상 속에는 여러 감정과 생각이 겹칠 수 있으며, 그 감상 역시 해석의 대상이 될 수 있다. 이 그림은 글의 논점을 나타낸 개념도이다.</desc>
+<style>text{font-family:"Helvetica Neue",Arial,"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-anchor:middle;fill:#526b80;font-size:11px;font-weight:400}.head{font-size:14px;font-weight:600;fill:#4d718f}.en{font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-style:italic;font-size:11px;fill:#688ca8}.small{font-size:9.5px;fill:#6b7884}.note{font-size:10px;fill:#657988}</style>
+<g fill="none" stroke="#779bb6" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<path d="M158 63 C137 70 110 77 94 96 M94 88 Q91 94 92 99 Q99 97 104 94"/>
+<path d="M202 63 C225 70 250 77 266 96 M256 94 Q263 97 268 99 Q269 94 266 88"/>
+<path d="M137 131 Q180 128 222 131 M215 126 Q220 128 225 131 L216 136" stroke-dasharray="3 4"/>
+</g>
+<g fill="#759bb9"><circle cx="180" cy="23" r="4.5"/><circle cx="90" cy="110" r="4.5"/><circle cx="270" cy="110" r="4.5"/></g>
+<text class="en" x="180" y="12">1</text><text class="head" x="180" y="44">현상</text><text x="180" y="58">숙련된 인간의 행위</text>
+<text class="small" x="105" y="73">지각 · 경험</text><text class="small" x="255" y="73">평가</text>
+<text class="en" x="77" y="111">2</text><text class="head" x="90" y="132">감상</text><text x="90" y="148">감상하는 사람</text>
+<text class="en" x="257" y="111">3</text><text class="head" x="270" y="132">해석</text><text x="270" y="148">해석하는 사람</text>
+<text class="small" x="180" y="121">감상의 해석</text>
+<g stroke-width=".8" stroke="#90b2c9" fill="#c7e1f0" fill-opacity=".32"><ellipse cx="90" cy="198" rx="77" ry="41" fill="none" stroke-dasharray="3 4"/><circle cx="55" cy="181" r="24"/><circle cx="96" cy="180" r="28" fill="#add8ea"/><circle cx="131" cy="195" r="23" fill="#d3d8ed"/><circle cx="66" cy="214" r="23" fill="#c4e4e2"/><circle cx="107" cy="218" r="23" fill="#d9e3f1"/></g>
+<g><text x="48" y="182">감탄</text><text x="98" y="181">즐거움</text><text x="133" y="197">위안</text><text x="61" y="215">안정감</text><text x="112" y="220">짐작</text></g>
+<text class="note" x="90" y="253">여러 심리적 과정의 중첩</text>
+<g fill="none" stroke="#91a9bb" stroke-width="1.2" stroke-linecap="round"><path d="M270 158 Q269 164 270 169"/><path d="M250 190 Q270 194 290 190"/></g>
+<text x="270" y="184">평가 · 분석 · 설명</text><text class="note" x="270" y="210">해석자의 경험과 인식</text>
+<text class="note" x="270" y="225">해석의 근거와 한계</text>
+</svg>

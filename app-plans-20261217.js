@@ -76,6 +76,30 @@ window.LAB_APP_PLAN_DETAILS = {
       "Linguistic expansion",
       "음운론·형태론·통사론·의미론·화용론·담화·언어사 등 언어학 분야를 단계적으로 연결한다. 소리에서 문자와 단어·문장·텍스트·의사소통으로 넘어가는 관계를 구조화하고, 예문 비교·시각화·조작형 실습·학습 교구 등의 형태를 검토한다. 세부 교육과정과 학술 검증은 아직 확정되지 않았다.",
       "Connect phonology, morphology, syntax, semantics, pragmatics, discourse and language history. Structure the progression from sounds to letters, words, sentences, discourse and communication, using examples, visualization, interactive practice and learning materials. Detailed curriculum and academic review remain unconfirmed."
+    ],
+    [
+      "미묘한 단어의 차이 · 의미와 표현 체험",
+      "Subtle distinctions · Meaning and expression",
+      "사고(思考), 사유(思惟), 사색(思索)처럼 모두 생각한다는 의미가 겹치지만 문맥과 의도에 따라 미묘하게 다르게 느껴지는 단어를 비교해 정확하게 익히고, 필요한 상황에서 적합한 단어를 골라 표현하도록 돕는 앱 구상이다. 단순히 사전식 정의와 동의어 목록을 외우는 것을 넘어 실제로 어떤 문장과 장면에서 각각 쓰이는지 살핀다. 국어·언어학 학습의 의미론·화용론 영역에 먼저 연결하되, 독립 앱으로도 확장할 수 있는 모듈로 고려한다.",
+      "Compare subtly overlapping words such as 사고 (thinking), 사유 (thought/reflection) and 사색 (contemplation) in contexts and with intentions. Learn to choose and use a fitting word rather than memorizing definitions and synonym lists. Connect first to semantics and pragmatics within Korean linguistics, while allowing an independent app later."
+    ],
+    [
+      "그림·영상·실제 사례로 구별하기",
+      "Distinguish using images, videos and examples",
+      "단어마다 떠오르는 상황을 스케치나 손으로 그린 그림, 사진, 영상, 짧은 대화, 뉴스·실제 사례 및 명확히 표시한 상상 사례로 표현한다. 예: 자료를 분석해 해결책을 찾는 모습, 하나의 질문을 오래 헤아리는 모습, 조용히 산책하며 깊이 생각하는 모습을 나란히 비교하되, 이 장면들이 단어의 뜻을 한 가지로 고정하거나 완전히 나눈다는 의미는 아니다. 실제 사전 정의와 다양한 용례·문맥을 검토하고 같은 문장에서 단어를 바꾸었을 때 의미와 뉘앙스가 어떻게 달라지거나 겹치는지도 탐색한다. 실제 사례 자료는 출처·저작권을 확인한다.",
+      "Represent situations with sketches or hand-drawn illustrations, photos, videos, dialogues, sourced news or real cases, and clearly labeled fiction. Compare scenes of solving a problem, reflecting on a question or thinking deeply during a quiet walk without implying rigid boundaries. Examine dictionary definitions and varied examples, including how substituting terms changes or overlaps in nuance. Verify sources and rights."
+    ],
+    [
+      "표현 연습과 다른 앱과의 연결",
+      "Expression practice and app connections",
+      "사진이나 그림을 보고 어울리는 단어를 선택하거나 여러 표현을 비교한 뒤 이유를 설명한다. 이용자가 자기 손으로 그림을 그리거나 장면과 문장을 만들어 나만의 단어 노트를 채우고, 실제 글쓰기와 말하기에서 사용해 본다. 생각의 문법은 정보를 정확히 판단하고 적합한 언어로 표현하는 훈련과 연결하며, 영어 어휘 탐험은 같은 멀티미디어 기반 어휘 탐색 방식을 공유하고, 암기법 앱은 연상 그림 및 회상으로 연결한다. 사서삼경의 원문·사례와 연결할 수도 있고 장기적으로 ARC에 개념의 관계와 문맥별 의미를 구조화할 가능성을 검토한다.",
+      "Choose or compare words for an image or situation and explain why. Draw personal illustrations, create scenarios and sentences, preserve a word journal and try the language in speech and writing. Connect to the Grammar of Thought for accurate reasoning and expression; the English vocabulary explorer shares multimodal discovery; memory methods support imagery and recall. Classics passages and examples may also connect, and ARC could later model conceptual relationships and contextual meanings."
+    ],
+    [
+      "참고자료와 검증",
+      "Reference and verification",
+      "국립국어원 한국어기초사전·표준국어대사전 등 신뢰할 수 있는 사전과 실제 사용 자료를 참고해 단어의 정의, 한자어 원어, 문형, 결합 표현, 용례를 검토한다. 예시 하나를 근거로 절대적인 구분이라고 단정하지 않고, 검토 상태와 여러 가능한 해석을 표시하는 방식으로 개발한다. 참고: https://krdict.korean.go.kr/ — 현재 이 의미 탐색 모듈은 구상 단계이다.",
+      "Review word definitions, original Chinese characters, grammar, collocations and usage via reliable National Institute of Korean Language dictionaries and authentic language materials. Avoid treating a single example as an absolute distinction; indicate review status and alternative readings. Reference: https://krdict.korean.go.kr/ — this module remains a concept."
     ]
   ],
   "외국어 학습 · 영어 어휘 탐험": [

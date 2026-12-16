@@ -43,6 +43,8 @@ for(const p of entries){if(p.id===toastEssay.id||p.title?.trim()===toastEssay.ti
 if(!entries.some(p=>p.id===toastEssay.id||p.title?.trim()===toastEssay.title))entries.push({...toastEssay});
 for(const original of [connectingEssay,lineOneEssay]){const idx=entries.findIndex(p=>p.id===original.id||p.title?.trim()===original.title);if(idx<0)entries.push({...original});else entries[idx]={...entries[idx],...original};}
 entries=entries.filter(p=>p.id!=='c013f7a6-7362-4f43-8c62-0edfd3cf3b14'&&p.title?.trim()!=='무력함에 대하여');
+// Temporarily hide this essay from public listings; preserve the original text.
+entries=entries.filter(p=>p.id!==connectingEssay.id&&p.title?.trim()!==connectingEssay.title);
 for(const p of entries){if((p.id===accessEssay.id||p.title?.trim()===accessEssay.title)&&typeof p.body==='string')p.body=p.body.replace("손을 움직이기 어려운 사람에게","신체적 제약이나 일시적인 어려움으로 버튼을 누르기 힘든 사람에게").replace(/랩실에서\s*앞으로\s*탐구해?\s*보고\s*싶은\s*(?:건|것은|것이 있다면)\s*[,，:]?\s*|랩실에서\s*앞으로\s*탐구하고\s*싶은\s*(?:건|것은)\s*[,，:]?\s*/g,"").replace(/기술이 사람의 의도를 잘못 짚었을 때\s*,?\s*그 사람이 얼마나 쉽게 [“"]그게 아니야[”"]라고 말할 수 있는가 하는 문제다\./g,"기술이 사람의 의도를 잘못 짚었을 때, 그 사람은 얼마나 쉽게 “그게 아니야”라고 말할 수 있을까.");}
 if(!entries.some(p=>p.id===accessEssay.id||p.title===accessEssay.title))entries.push(accessEssay);
 for(const p of entries){if(p.id===futurePost.id||p.title?.trim()===futurePost.title)p.body=futurePost.body;}

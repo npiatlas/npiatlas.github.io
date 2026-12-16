@@ -714,6 +714,7 @@ html[data-lab-page=lab] body:not(.symbol-only) .lab-room-navigation .lab-categor
 .lab-room-tile{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:132px;text-align:left;border:1px solid #eeecf3!important;border-radius:12px!important;background:#fff!important;padding:18px!important;color:var(--ink-lab,#555560);cursor:pointer;transition:background .18s,border-color .18s;min-width:0;font:inherit}
 .lab-room-grid>.lab-room-tile:last-child{grid-column:1/-1;min-height:110px}
 .lab-space-subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lab-space-side-group{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.lab-space-side-title{font-weight:500;color:#6555b8}.lab-space-side-child{padding-left:22px;font-size:12px}.lab-space-side-child:before{width:4px;height:4px}
+.lab-combination-shortcuts{display:flex;flex-direction:column;gap:2px;margin:20px 0 0;padding:4px 0;min-width:0}.lab-combination-shortcuts>strong{font-size:13px;color:#7264cf;font-weight:500;padding:4px 0}.lab-combination-link{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:none;border:0;border-radius:6px;color:var(--ink-lab,#555560);font:inherit;font-size:13px;min-height:40px;padding:8px 3px;cursor:pointer}.lab-combination-link span{color:#8274ce}
 .lab-room-dot{width:9px;height:9px;border-radius:50%;background:var(--room-color,#8274ce);margin-bottom:6px}
 .lab-room-tile strong{font-size:16px;font-weight:500}
 .lab-room-en{font-size:9px;letter-spacing:.055em;color:#85838f}
@@ -1218,7 +1219,7 @@ function categorizeLab(root){
  const tree=main.querySelector('.home'),business=main.querySelector('.home-combinations');
  const sections=[
  ['identity','랩실 소개','ABOUT','이곳은 어떤 곳인가?','What kind of place is this?',['lab-origin','lab-philosophy','lab-public-about','lab-symbols']],
- ['structure','체계와 운영','SYSTEM','어떤 기준과 방법으로 운영하는가?','How do we organize and work?',['lab-business','lab-business-atlas','business-expansion','lab-operating-framework','lab-practices','lab-development-model','lab-stabilization','lab-product-portfolio']],
+ ['structure','체계와 운영','SYSTEM','어떤 기준과 방법으로 운영하는가?','How do we organize and work?',['lab-business','lab-business-atlas','business-expansion','lab-operating-framework','lab-practices','lab-methodology','lab-development-model','lab-stabilization','lab-product-portfolio']],
  ['laboratory','프로젝트와 탐구','PROJECTS','무엇을 연구하고 만드는가?','What do we research and make?',['lab-projects','lab-public-future','lab-thought-grammar','lab-every-life','lab-rooms','lab-public-essays','lab-works-index']],
  ['possibilities','상상지도','IMAGINATION MAP','무엇을 할 수 있는가?','What might be possible?',['lab-imagination','lab-extra-combinations','lab-more-maps','lab-app-archive','lab-long-term-expansion','lab-unknown']],
  ['archive','수집과 기록','ARCHIVE','무엇을 축적하는가?','What do we collect?',['lab-collections','lab-reference','lab-questions']]];
@@ -1330,6 +1331,7 @@ function categorizeLab(root){
  'business-expansion':['사업 확장지도','Business expansion map'],
  'lab-operating-framework':['운영 기준 · 업무 폴더 · 창업 준비','Operating standards · Workspace · Startup preparation'],
  'lab-practices':['공통 활동','Common practices'],
+ 'lab-methodology':['연구개발 방법','Research and development methods'],
  'lab-development-model':['개발 모형 · 난이도와 목적','Development model · Levels and purposes'],
  'lab-stabilization':['체계 기반 안정화 모형','Structure-based stabilization model'],
  'lab-collections':['수집실','Collections'],
@@ -1374,6 +1376,7 @@ function categorizeLab(root){
  for(const id of ids){const i=sections.findIndex(row=>row[0]===id);if(i<0)throw Error('Unknown LAB room '+id);const [,label,en]=sections[i];grid.append(makeRoomTile(label,en,roomDescriptions[i],roomColors[i],()=>roomShow(id,true)));const button=roomButton(t(label,en),()=>roomShow(id,true),'lab-room-side-button lab-space-side-child');button.style.setProperty('--room-color',roomColors[i]);sideGroup.append(button);roomButtons.set(id,button);}
  if(ids.length>1){spacePanels.set(spaceId,panel);roomContent.append(panel);}roomSide.append(sideGroup);}
  const indexLink=roomButton(t('다차원 탐색 · 결과물','Project & output index'),()=>roomShow('index',true),'lab-room-index-link');indexLink.append(el('small','',t('주제 · 활동 · 형식 · 진행 단계','Topic · activity · format · stage')));roomHome.append(indexLink);
+ const combinationLinks=el('div','lab-combination-shortcuts');combinationLinks.append(el('strong','',t('조합 탐색','Explore combinations')));for(const [id,k,e] of [['lab-imagination','인간의 경험 × 구현 방식','Experience × medium'],['lab-extra-combinations','학문 × 학문 등 확장 조합','Disciplines and more combinations'],['lab-more-maps','데이터 × 표현 등 탐구지도','Data × representation and exploration maps']]){const link=roomButton(t(k,e),()=>labJump(id),'lab-combination-link');link.append(el('span','','›'));combinationLinks.append(link);}roomHome.append(combinationLinks);
  const indexNav=roomButton(t('다차원 탐색','Project index'),()=>roomShow('index',true),'lab-room-side-button');roomSide.append(indexNav);roomButtons.set('index',indexNav);
  const projectRoom=roomGroups.find(g=>g.id==='lab-category-laboratory');if(projectRoom){const view=el('div','lab-project-view-links');view.append(el('p','lab-room-lead',t('프로젝트는 하나의 단위로 관리하고 여러 기준으로 탐색합니다.','Projects are organized as individual units and browsed from multiple perspectives.')));const viewButtons=el('div','lab-index-tabs');for(const [mode,k,e] of [['topic','주제별','By topic'],['activity','활동별','By activity'],['format','결과물별','By output'],['stage','진행 단계별','By stage']])viewButtons.append(roomButton(t(k,e),()=>{roomMode=mode;roomShow('index',true);},'lab-index-tab'));view.append(viewButtons);projectRoom.querySelector('.lab-category-heading').after(view);}
  const roomIndex=el('section','lab-project-index');roomIndex.id='lab-project-index';roomIndex.append(el('h2','lab-room-main-title',t('다차원 탐색','Project index')),el('p','lab-room-lead',t('같은 프로젝트와 구상을 여러 관점에서 탐색합니다. 탐색 태그는 개발·출시 확정을 의미하지 않습니다.','Explore projects and concepts from multiple perspectives. Tags do not imply confirmed development or release.')));

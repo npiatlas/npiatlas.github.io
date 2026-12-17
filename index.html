@@ -3873,14 +3873,14 @@ const defs=[
 ['imagine','.imagine-live','Imagine!','Imagine!','#bf5b59','#fdf0ef'],
 ['seem','.cognition-live','SEEM','SEEM','#456b9d','#edf5fb'],
 ['future','.future-live','닿아보는 미래','A Future We Can Touch','#7b838d','#eff1f4'],
-['island',null,'MAP ISLAND','MAP ISLAND','#a18134','#fff8e4']
+['island',null,'MAP ISLAND','MAP ISLAND','#d8bf63','#fff9e8']
 ];
 function cloneArt(source,key){
 const art=source.cloneNode(true),map=new Map();for(const el of art.querySelectorAll('[id]')){const old=el.id,next='preview-'+key+'-'+old;map.set(old,next);el.id=next}
 for(const el of [art,...art.querySelectorAll('*')])for(const a of [...el.attributes]){if(a.name==='id')continue;let v=a.value;for(const [old,next] of map){if(v==='#'+old)v='#'+next;v=v.split('url(#'+old+')').join('url(#'+next+')')}if(v!==a.value)el.setAttribute(a.name,v)}
 art.querySelectorAll('.future-secret-hit').forEach(el=>el.remove());art.setAttribute('aria-hidden','true');art.setAttribute('focusable','false');art.removeAttribute('tabindex');return art;
 }
-function islandArt(){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 180 90');svg.setAttribute('class','choice-art');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');const shapes=[['M39 51 59 23 92 37 77 63 54 69Z','#ead06e'],['M39 51 59 23 62 47 54 69Z','#fae8a0'],['M62 47 92 37 77 63 54 69Z','#c6a44b'],['M105 23 128 17 144 34 129 46 108 41Z','#f3d986'],['M105 23 128 17 121 35 108 41Z','#d8b95c'],['M104 59 121 49 145 62 126 74 109 70Z','#eac96b'],['M104 59 121 49 121 63 109 70Z','#fff0b6']];for(const [path,fill] of shapes){const el=document.createElementNS(ns,'path');el.setAttribute('d',path);el.setAttribute('fill',fill);svg.append(el)}return svg}
+function islandArt(){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 180 90');svg.setAttribute('class','choice-art');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');const shapes=[['M39 51 59 23 92 37 77 63 54 69Z','#f0d98c'],['M39 51 59 23 62 47 54 69Z','#fff0b6'],['M62 47 92 37 77 63 54 69Z','#dfc371'],['M105 23 128 17 144 34 129 46 108 41Z','#f7dfa0'],['M105 23 128 17 121 35 108 41Z','#e8ce80'],['M104 59 121 49 145 62 126 74 109 70Z','#efd791'],['M104 59 121 49 121 63 109 70Z','#fff3c3']];for(const [path,fill] of shapes){const el=document.createElementNS(ns,'path');el.setAttribute('d',path);el.setAttribute('fill',fill);svg.append(el)}return svg}
 const records=[];
 for(const [key,sel,ko,en,ink,tint] of defs){
  const card=document.createElement('div');card.className='entry-preview-card';card.dataset.project=key;card.style.setProperty('--preview-ink',ink);card.style.setProperty('--preview-tint',tint);

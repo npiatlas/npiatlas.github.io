@@ -75,3 +75,40 @@ html[data-lab-page=lab] .lab-blueprint-demo-icon svg{display:block;width:100%;he
 html[data-lab-page=lab] .lab-blueprint-demo-tile strong{font-size:14px;line-height:1.4;font-weight:600;color:#555560;word-break:keep-all;overflow-wrap:anywhere}
 html[data-lab-page=lab] .lab-blueprint-demo-status{font-size:12px;color:#777481;text-align:center;margin:15px 0 1px}
 @media(max-width:480px){html[data-lab-page=lab] .lab-blueprint-demo{padding:12px}html[data-lab-page=lab] .lab-blueprint-demo-tile{padding:10px;min-height:72px}html[data-lab-page=lab] .lab-blueprint-demo-tile strong{font-size:13px}}
+
+/* Interactive IMAGINE fragment prototype */
+html[data-lab-page=lab] .lab-fragment-launch{display:block;width:100%;margin:12px 0 1px;padding:10px 8px;border:1px solid #ded7ee;border-radius:8px;background:#f6f2fb;color:#7264cf;font:inherit;cursor:pointer;text-align:center}
+html[data-lab-page=lab] .lab-fragment-experiment{grid-column:1/-1;box-sizing:border-box;justify-self:center;width:min(100%,650px);border:1px solid #e2ddeb;border-radius:14px;background:white;padding:22px;margin:6px auto 14px;scroll-margin:20px;color:#555560;text-align:left}
+html[data-lab-page=lab] .lab-fragment-experiment[hidden],html[data-lab-page=lab] .fragment-result[hidden]{display:none!important}
+html[data-lab-page=lab] .lab-fragment-experiment h3{font-size:18px;color:#7264cf;font-weight:600;margin:0 0 8px;line-height:1.4}
+html[data-lab-page=lab] .fragment-caption{font-size:12px;color:#777481;line-height:1.65;margin:9px 0}
+html[data-lab-page=lab] .fragment-controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:10px;margin:22px 0 14px}
+html[data-lab-page=lab] .fragment-controls label{display:flex;flex-direction:column;gap:7px;font-size:12px;color:#777481;min-width:0}
+html[data-lab-page=lab] .fragment-controls select{width:100%;min-width:0;min-height:45px;box-sizing:border-box;background:#fbfafc;border:1px solid #e2ddeb;border-radius:8px;color:#555560;font:inherit;font-size:14px;padding:9px}
+html[data-lab-page=lab] .fragment-plus{color:#7264cf;align-self:end;padding:8px 0 12px;font-weight:500;font-size:19px}
+html[data-lab-page=lab] .fragment-birth,html[data-lab-page=lab] .fragment-keep{display:block;min-height:44px;border:0;border-radius:8px;background:#7264cf;color:white;padding:10px 15px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;margin:12px auto;box-sizing:border-box}
+html[data-lab-page=lab] .fragment-birth{width:100%}
+html[data-lab-page=lab] .fragment-result{text-align:center;border:1px solid #e8e2f1;border-radius:10px;margin:20px 0;padding:16px 12px;background:#faf8fd}
+html[data-lab-page=lab] .fragment-result h4{font-size:21px;font-weight:600;color:#7264cf;margin:3px 0 4px;overflow-wrap:anywhere}
+html[data-lab-page=lab] .fragment-pair{font-size:12px;color:#777481;margin:0 0 10px}
+html[data-lab-page=lab] .fragment-idea{font-size:14px;line-height:1.7;margin:10px auto;max-width:45ch;word-break:keep-all}
+html[data-lab-page=lab] .fragment-result small,html[data-lab-page=lab] .fragment-archive small{font-size:11px;color:#777481}
+html[data-lab-page=lab] .fragment-keep{background:#7ca64e}
+html[data-lab-page=lab] .fragment-keep:disabled{background:#e5eddc;color:#63833e;cursor:default}
+html[data-lab-page=lab] .fragment-feedback{font-size:12px;color:#63833e;margin:7px 0}
+html[data-lab-page=lab] .fragment-orbit svg{display:block;width:min(220px,100%);height:125px;margin:0 auto;overflow:visible}
+.fragment-spark-ring{transform-origin:90px 55px;animation:fragmentSpin .85s cubic-bezier(.2,.7,.2,1) both}
+.fragment-left,.fragment-right{transform-origin:90px 55px;animation:fragmentPop .8s cubic-bezier(.2,.7,.3,1) both}.fragment-left{--fragment-offset:-58px;--fragment-turn:-170deg}.fragment-right{--fragment-offset:58px;--fragment-turn:170deg}
+.fragment-core{transform-origin:90px 55px;animation:fragmentFlash .8s ease-out both}
+@keyframes fragmentSpin{from{transform:rotate(-300deg) scale(1.65);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+@keyframes fragmentPop{0%{opacity:0;transform:translateX(var(--fragment-offset)) rotate(var(--fragment-turn)) scale(.42)}45%{opacity:.85}100%{opacity:1;transform:translateX(0) rotate(0) scale(1)}}
+@keyframes fragmentFlash{0%,55%{transform:scale(0);opacity:0}75%{transform:scale(3);opacity:1}100%{transform:scale(1);opacity:.88}}
+html[data-lab-page=lab] .fragment-archive{margin-top:20px;border-top:1px solid #e7e3ec;padding-top:16px}
+html[data-lab-page=lab] .fragment-archive h4{font-size:15px;color:#7264cf;margin:0 0 4px}
+html[data-lab-page=lab] .fragment-archive ul{padding:0;list-style:none;margin:10px 0}
+html[data-lab-page=lab] .fragment-archive li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid #efedf4}
+html[data-lab-page=lab] .fragment-archive .fragment-empty{color:#777481;border:0}
+html[data-lab-page=lab] .fragment-open-saved,html[data-lab-page=lab] .fragment-remove{border:0;background:none;color:#7264cf;font:inherit;cursor:pointer;min-height:36px;text-align:left;padding:6px 0;overflow-wrap:anywhere}
+html[data-lab-page=lab] .fragment-remove{font-size:11px;color:#777481;flex-shrink:0;padding:6px 8px}
+@media(max-width:480px){html[data-lab-page=lab] .lab-fragment-experiment{padding:14px}html[data-lab-page=lab] .fragment-controls{gap:6px}html[data-lab-page=lab] .fragment-controls select{font-size:13px;padding:8px 5px}}
+@media(prefers-reduced-motion:reduce){.fragment-spark-ring,.fragment-left,.fragment-right,.fragment-core{animation:none!important}}

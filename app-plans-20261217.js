@@ -274,17 +274,17 @@ window.LAB_APP_PLAN_DETAILS = {
       "This is a long-term world concept. Cross-world routing, identifier system, dice navigation, visits, extended reality and social games are not implemented or scheduled."
     ]
   ],
-  "MATERIA · 매터리아": [
+  "MATERIAL · 매터리얼": [
     [
       "매체 탐구는 별도",
       "Independent media exploration",
-      "매터리아 안에서 미술 매체 자체를 탐구하는 별도 영역을 둔다. 매체의 형태·소재·질감·구성 및 사용 경험 등을 분류해 살펴보고, MAP ISLAND와 연결하여 관련 사물·색·소재·분야의 지도도 탐색할 수 있게 구상한다. 다른 서비스의 모든 자료를 그대로 복제하는 것이 아니라 연결점을 설계한다.",
-      "Keep a dedicated exploration area for art media within MATERIA. Explore form, material, texture, composition and experiences, and connect to MAP ISLAND's related object, color, material and interest maps."
+      "매터리얼 안에서 미술 매체 자체를 탐구하는 별도 영역을 둔다. 매체의 형태·소재·질감·구성 및 사용 경험 등을 분류해 살펴보고, MAP ISLAND와 연결하여 관련 사물·색·소재·분야의 지도도 탐색할 수 있게 구상한다. 다른 서비스의 모든 자료를 그대로 복제하는 것이 아니라 연결점을 설계한다.",
+      "Keep a dedicated exploration area for art media within MATERIAL. Explore form, material, texture, composition and experiences, and connect to MAP ISLAND's related object, color, material and interest maps."
     ],
     [
       "활동 → 치료 → 교육 세 가지 버전",
       "Three distinct versions: activity → therapy → education",
-      "매터리아를 활동, 치료, 교육의 세 가지 버전으로 둔다. 활동은 일반인이 미술 매체로 직접 체험하고 창작하는 영역, 치료는 적합한 자격·윤리·검증을 고려하는 전문 미술치료 영역, 교육은 매체의 개념과 활용 방법을 체계적으로 익히는 영역으로 분리하는 방향이다. 세 버전의 대상, 목적 및 공개 범위는 구체적으로 설계할 예정이며 일반인용 활동 체험을 검증된 치료로 표시하지 않는다.",
+      "매터리얼를 활동, 치료, 교육의 세 가지 버전으로 둔다. 활동은 일반인이 미술 매체로 직접 체험하고 창작하는 영역, 치료는 적합한 자격·윤리·검증을 고려하는 전문 미술치료 영역, 교육은 매체의 개념과 활용 방법을 체계적으로 익히는 영역으로 분리하는 방향이다. 세 버전의 대상, 목적 및 공개 범위는 구체적으로 설계할 예정이며 일반인용 활동 체험을 검증된 치료로 표시하지 않는다.",
       "Plan three versions: activity, therapy and education. Activities offer direct art-media exploration and creation for the public; therapy is a professional domain requiring appropriate qualifications, ethics and validation; education teaches media concepts and practices. Design audiences, purposes and access separately without presenting general creative activities as validated treatment."
     ],
     [

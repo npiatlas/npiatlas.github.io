@@ -20,3 +20,42 @@ html[data-lab-page=lab] .lab-gallery-mark:focus-visible{outline:2px solid var(--
 html[data-lab-page=lab] body.symbol-only .lab-project-gallery{display:none!important}
 @media(max-width:650px){html[data-lab-page=lab] .lab-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html[data-lab-page=lab] .lab-gallery-mark{min-height:112px}html[data-lab-page=lab] .lab-gallery-mark svg{width:120px;height:60px}}
 @media(prefers-reduced-motion:reduce){html[data-lab-page=lab] .lab-gallery-card,html[data-lab-page=lab] .lab-gallery-mark svg{transition:none}}
+
+/* Primary work is visually distinct; existing marks and their individual palettes remain unchanged. */
+html[data-lab-page=lab] .lab-gallery-focus-group .lab-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+html[data-lab-page=lab] .lab-gallery-focus-group h3{color:#7264cf;font-size:16px;font-weight:600}
+html[data-lab-page=lab] .lab-gallery-card[data-status=focus]{border:2.4px solid var(--project);background:color-mix(in srgb,var(--tint) 38%,white);border-radius:12px}
+html[data-lab-page=lab] .lab-gallery-card[data-status=focus] .lab-gallery-mark strong{font-weight:700;font-size:17px}
+html[data-lab-page=lab] .lab-gallery-card[data-status=focus] .lab-gallery-mark small{color:var(--project);font-weight:600}
+html[data-lab-page=lab] .lab-gallery-card[data-status=published] .lab-gallery-mark small{color:#9c7963}
+html[data-lab-page=lab] .lab-gallery-growing{background:transparent!important}
+html[data-lab-page=lab] .lab-growing-mark{cursor:default;min-height:122px;justify-content:center;gap:9px;color:#7264cf}
+html[data-lab-page=lab] .lab-growing-mark strong{font-size:14px;color:#7264cf}
+html[data-lab-page=lab] .lab-growing-mark svg{width:140px;height:68px;overflow:visible}
+html[data-lab-page=lab] .lab-growing-mark:hover svg{transform:none}
+.lab-growth-cloud{transform-origin:90px 49px;animation:labCloudBreathing 5.2s ease-in-out infinite}
+.lab-grow-sparks .spark{transform-box:fill-box;transform-origin:center;animation:labIdeasAppear 4.8s cubic-bezier(.24,.72,.28,1) infinite;opacity:.6}
+.lab-grow-sparks .s1{--dx:-42px;--dy:7px;animation-delay:-.3s}
+.lab-grow-sparks .s2{--dx:24px;--dy:24px;animation-delay:-.9s}
+.lab-grow-sparks .s3{--dx:0px;--dy:37px;animation-delay:-1.65s}
+.lab-grow-sparks .s4{--dx:-32px;--dy:23px;animation-delay:-2.2s}
+.lab-grow-sparks .s5{--dx:-43px;--dy:1px;animation-delay:-2.7s}
+.lab-grow-sparks .s6{--dx:-47px;--dy:-16px;animation-delay:-3.2s}
+.lab-grow-sparks .s7{--dx:45px;--dy:-21px;animation-delay:-3.7s}
+.lab-grow-sparks .s8{--dx:-18px;--dy:-26px;animation-delay:-4.3s}
+.lab-growth-core{transform-origin:90px 49px;animation:labCoreColors 6.5s linear infinite}
+@keyframes labIdeasAppear{0%,12%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}31%{transform:translate(0,0) scale(1.08);opacity:1}53%{transform:translate(0,-2px) scale(1);opacity:.95}85%,100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@keyframes labCloudBreathing{0%,100%{transform:scale(.98)}50%{transform:scale(1.035)}}
+@keyframes labCoreColors{0%,100%{fill:#b64b69}14%{fill:#e4aa50}28%{fill:#d6c453}42%{fill:#b6e442}56%{fill:#468b86}70%{fill:#496cc5}84%{fill:#7264cf}}
+html[data-lab-page=lab] .lab-gallery-open-ended{font-size:13px;line-height:1.8;text-align:center;color:#777481;max-width:660px;margin:12px auto 45px;word-break:keep-all}
+html[data-lab-page=lab] #lab-organization .tree-node.focus-project .hit{stroke:#496cc5;stroke-width:2;fill:#fff;fill-opacity:.85}
+html[data-lab-page=lab] #lab-organization .tree-node.material-project .hit{stroke:#7ca64e}
+html[data-lab-page=lab] #lab-organization .tree-node.material-project .node-dot{fill:#7ca64e!important}
+html[data-lab-page=lab] #lab-organization .tree-node.material-project text{fill:#628d3b!important;font-weight:700}
+html[data-lab-page=lab] #lab-organization .tree-node.open-projects text{font-weight:400;fill:#8274ce}
+html[data-lab-page=lab] .home .lab-current-table .lab-focus-row th{font-weight:700!important;color:#7264cf!important}
+html[data-lab-page=lab] .home .lab-current-table .lab-focus-row[data-project=material] th{color:#628d3b!important}
+html[data-lab-page=lab] .lab-current-note .lab-activity-more{margin-top:15px}
+html[data-lab-page=lab] .lab-current-note .lab-activity-more summary{font-size:12px;color:#7264cf;cursor:pointer;padding:6px 0}
+@media(max-width:650px){html[data-lab-page=lab] .lab-gallery-focus-group .lab-gallery-grid{gap:8px}html[data-lab-page=lab] .lab-gallery-card[data-status=focus] .lab-gallery-mark strong{font-size:14px}html[data-lab-page=lab] .lab-growing-mark{min-height:112px}html[data-lab-page=lab] .lab-growing-mark svg{width:120px;height:60px}}
+@media(prefers-reduced-motion:reduce){.lab-growth-cloud,.lab-grow-sparks .spark,.lab-growth-core{animation:none!important}.lab-grow-sparks .spark{opacity:1!important;transform:none!important}}

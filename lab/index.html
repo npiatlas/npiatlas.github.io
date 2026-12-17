@@ -1652,20 +1652,10 @@ html[data-lab-page=lab] body:not(.symbol-only) .home .lab-current-note .lab-curr
 </style><style id="desktop-lab-layout-20261217">
 /* Desktop reading grid. No changes to labels, navigation, data or animation. */
 @media(min-width:900px) and (hover:hover) and (pointer:fine){
+/* Restore the pre-desktop-grid organization chart: 960px reading frame minus 48px original padding. */
+html[data-lab-page=lab] body:not(.symbol-only) #lab-organization:not([hidden]){width:100%!important;max-width:912px!important;margin:0 auto!important;grid-template-columns:minmax(0,1fr)!important}
 html[data-lab-page=lab] body:not(.symbol-only) main{width:100%!important;max-width:1120px!important;padding:28px 36px 32px!important;box-sizing:border-box!important}
 html[data-lab-page=lab] body:not(.symbol-only) main:has(>.home:not([hidden])){max-width:1260px!important;padding-top:18px!important}
-html[data-lab-page=lab] body:not(.symbol-only) #lab-organization:not([hidden]){min-height:0!important;height:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important;align-content:start!important;align-items:start!important;margin:0!important;padding:0!important}
-html[data-lab-page=lab] body:not(.symbol-only) #lab-organization .tree-scroll{width:100%!important;max-width:none!important;min-width:0!important;margin:0 auto!important;padding:0!important;overflow-x:auto!important}
-html[data-lab-page=lab] body:not(.symbol-only) #lab-organization .tree-scroll>svg{width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;margin:0!important;display:block!important}
-html[data-lab-page=lab] body:not(.symbol-only) #lab-organization .tree-node text:not(.brand-text){font-size:18px!important;letter-spacing:0!important}
-html[data-lab-page=lab] body:not(.symbol-only) #lab-organization .tree-node .arc-text{font-size:17px!important}
-html[data-lab-page=lab] body:not(.symbol-only) .home .lab-current-note{width:100%!important;max-width:530px!important;margin:0 auto!important;padding:0!important;align-self:start!important;box-sizing:border-box!important}
-html[data-lab-page=lab] body:not(.symbol-only) .home .lab-current-note .lab-current-title{font-size:14px!important;line-height:1.5!important;font-weight:500!important;margin:0 0 12px!important}
-html[data-lab-page=lab] body:not(.symbol-only) .home .lab-current-note .lab-current-table thead th{font-size:12px!important;line-height:1.5!important}
-html[data-lab-page=lab] body:not(.symbol-only) .home .lab-current-note .lab-current-table tbody th{font-size:12px!important;line-height:1.5!important}
-html[data-lab-page=lab] body:not(.symbol-only) .home .lab-current-note .lab-current-table :is(th,td){padding:7px 3px!important}
-html[data-lab-page=lab] body:not(.symbol-only) .home .lab-current-note p.lab-current-legend{font-size:12px!important;line-height:1.75!important;margin-top:8px!important;word-break:keep-all}
-html[data-lab-page=lab] body:not(.symbol-only) .home .lab-current-note .lab-current-status-legend{margin-top:16px!important;gap:8px 14px!important}
 html[data-lab-page=lab] body:not(.symbol-only) .lab-expansion.v30-categories.lab-room-navigation{width:100%!important;max-width:none!important;margin:12px auto 30px!important;padding:0!important}
 html[data-lab-page=lab] body:not(.symbol-only) .lab-room-navigation .lab-room-home{width:100%!important;max-width:none!important;margin:0!important}
 html[data-lab-page=lab] body:not(.symbol-only) .lab-room-home .lab-room-main-title{font-size:25px!important;font-weight:400!important;margin:0 0 8px!important}
@@ -1696,9 +1686,6 @@ html[data-lab-page=lab] body:not(.symbol-only) .lab-room-content :is(.lab-index-
 html[data-lab-page=lab] body:not(.symbol-only) .lab-room-content .lab-index-group h3{font-size:14px!important}
 }
 @media(min-width:1100px) and (hover:hover) and (pointer:fine){
-html[data-lab-page=lab] body:not(.symbol-only) #lab-organization:not([hidden]){grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr)!important;gap:clamp(24px,3vw,48px)!important;align-items:start!important}
-html[data-lab-page=lab] body:not(.symbol-only) #lab-organization .tree-scroll{align-self:center!important}
-html[data-lab-page=lab] body:not(.symbol-only) .home .lab-current-note{max-width:none!important;margin:0!important}
 html[data-lab-page=lab] body:not(.symbol-only) main:has(>.home:not([hidden])) .lab-room-navigation{margin-top:30px!important}
 }
 </style><style id="lab-compact-iris-navigation-20261217">

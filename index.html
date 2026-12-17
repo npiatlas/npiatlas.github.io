@@ -3835,4 +3835,60 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 
 /* Match the existing pointer, keyboard and touch highlight to each project. */
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .oops-choice-options > :is(a,button).material-live{--entry-touch-tint:#eff5e9}
-</style></body></html>
+</style><style id="entry-projects-preview-20261218">
+/* Opt-in layout study; the ordinary entry remains unchanged. */
+#oopsChoice .entry-preview-grid{display:none}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-grid{display:grid!important;grid-column:1/-1!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:stretch;width:100%;min-width:0;box-sizing:border-box}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;min-width:0;min-height:164px;padding:14px 14px 16px;border-radius:12px;box-sizing:border-box;cursor:default;user-select:none}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card .choice-art{display:block!important;width:144px!important;max-width:100%!important;height:72px!important;min-height:72px!important;margin:0 auto 4px!important;overflow:visible;flex:none;pointer-events:none}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card .choice-label{color:var(--preview-ink)!important;-webkit-text-fill-color:var(--preview-ink)!important;font-size:clamp(19px,1.8vw,24px)!important;font-weight:600!important;line-height:1.3!important;text-align:center!important;margin:0!important;word-break:keep-all}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card small{display:block;color:#777580;font-size:13px;font-weight:400;line-height:1.65;margin:0;text-align:center}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-work-preview :is(.entry-cloud,.thought-caption){display:none!important}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card[data-project="seem"] .choice-art>path{fill:#456b9d}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card[data-project="future"] .choice-art{color:#7b838d}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card[data-project="future"] .choice-art .future-seed{fill:#7b838d!important}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card[data-project="future"] .future-wave{stroke:#7b838d;stroke-width:3.2}
+@media(hover:hover) and (pointer:fine){html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card:hover{background:var(--preview-tint)}}
+@media(min-width:900px) and (min-height:481px) and (hover:hover) and (pointer:fine){
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .choice-layout{grid-template-rows:auto auto auto!important;row-gap:clamp(23px,4.3vh,43px)!important;padding-top:clamp(92px,13vh,132px)!important}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-grid{grid-area:2/1/3/9!important}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-worlds{grid-area:3/1/4/3!important}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-work-preview{grid-area:3/3/4/7!important}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-help{grid-area:3/7/4/9!important}
+}
+@media(max-width:899px) and (orientation:portrait){
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-grid{grid-template-columns:minmax(0,1fr);gap:clamp(7px,1.4dvh,12px)}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card{display:grid;grid-template-columns:var(--entry-icon-width,clamp(80px,22vw,110px)) minmax(0,1fr);grid-template-rows:auto auto;gap:3px var(--entry-icon-gap,20px);min-height:68px;padding:6px 0 6px var(--entry-optical-inset,0px);align-items:center;justify-items:start;text-align:left}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card .choice-art{grid-column:1;grid-row:1/3;width:100%!important;height:56px!important;min-height:56px!important;margin:0!important}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card .choice-label{grid-column:2;grid-row:1;text-align:left!important;align-self:end;font-size:clamp(20px,5.7vw,29px)!important;letter-spacing:-.025em!important}
+html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card small{grid-column:2;grid-row:2;align-self:start;text-align:left;font-size:11px}
+}
+@media(max-height:480px) and (orientation:landscape){html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card{min-height:110px;padding:8px}html.arc-projects-preview.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice[data-theme="white"][open] .entry-preview-card .choice-art{height:50px!important;min-height:50px!important}}
+</style><script id="entry-projects-preview-20261218-js">(()=>{
+if(arcRoute!=='entry'||!arcRouteParams.has('projectsPreview'))return;
+const html=document.documentElement,d=document.getElementById('oopsChoice'),stage=d?.querySelector('.oops-choice-options'),worlds=stage?.querySelector('.entry-worlds');if(!stage||!worlds)return;
+html.classList.add('arc-projects-preview');
+const grid=document.createElement('div');grid.className='entry-preview-grid';grid.setAttribute('aria-label','프로젝트 미리보기');
+const defs=[
+['imagine','.imagine-live','Imagine!','Imagine!','#bf5b59','#fdf0ef'],
+['seem','.cognition-live','SEEM','SEEM','#456b9d','#edf5fb'],
+['future','.future-live','닿아보는 미래','A Future We Can Touch','#7b838d','#eff1f4'],
+['island',null,'MAP ISLAND','MAP ISLAND','#468b86','#e9f5f2']
+];
+function cloneArt(source,key){
+const art=source.cloneNode(true),map=new Map();for(const el of art.querySelectorAll('[id]')){const old=el.id,next='preview-'+key+'-'+old;map.set(old,next);el.id=next}
+for(const el of [art,...art.querySelectorAll('*')])for(const a of [...el.attributes]){if(a.name==='id')continue;let v=a.value;for(const [old,next] of map){if(v==='#'+old)v='#'+next;v=v.split('url(#'+old+')').join('url(#'+next+')')}if(v!==a.value)el.setAttribute(a.name,v)}
+art.querySelectorAll('.future-secret-hit').forEach(el=>el.remove());art.setAttribute('aria-hidden','true');art.setAttribute('focusable','false');art.removeAttribute('tabindex');return art;
+}
+function islandArt(){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 180 90');svg.setAttribute('class','choice-art');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');const shapes=[['M39 51 59 23 92 37 77 63 54 69Z','#41918b'],['M39 51 59 23 62 47 54 69Z','#72b6aa'],['M62 47 92 37 77 63 54 69Z','#377d79'],['M105 23 128 17 144 34 129 46 108 41Z','#76b9ae'],['M105 23 128 17 121 35 108 41Z','#4c9893'],['M104 59 121 49 145 62 126 74 109 70Z','#5ba69d'],['M104 59 121 49 121 63 109 70Z','#96c9bb']];for(const [path,fill] of shapes){const el=document.createElementNS(ns,'path');el.setAttribute('d',path);el.setAttribute('fill',fill);svg.append(el)}return svg}
+const records=[];
+for(const [key,sel,ko,en,ink,tint] of defs){
+ const card=document.createElement('div');card.className='entry-preview-card';card.dataset.project=key;card.style.setProperty('--preview-ink',ink);card.style.setProperty('--preview-tint',tint);
+ const source=sel&&stage.querySelector(sel+' .choice-art');if(sel&&!source)continue;
+ card.append(source?cloneArt(source,key):islandArt());
+ const title=document.createElement('span');title.className='choice-label';const status=document.createElement('small');card.append(title,status);grid.append(card);records.push({title,status,ko,en});
+}
+stage.insertBefore(grid,worlds);
+function sync(){const en=d.dataset.entryLang==='en';grid.setAttribute('aria-label',en?'Projects in development':'개발 중인 프로젝트');for(const r of records){r.title.textContent=en?r.en:r.ko;r.status.textContent=en?'In development':'개발 중'}}
+new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-entry-lang']});sync();
+})();</script></body></html>

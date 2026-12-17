@@ -12,9 +12,9 @@ const groups=[
         "Import palettes, shapes and movement into illusion experiments, varying contrast, background, size and speed. Link validated principles and sources to ARC; reuse rendering tools."
       ],
       [
-        "IMAGINE × MATERIA × 매체탐구",
-        "IMAGINE × MATERIA × Media exploration",
-        "개인 팔레트·도형·질감·붓촉을 매터리아의 수채화·점토·슬라임·섬유 표현에 적용하고 작품에서 색을 다시 추출한다. 매체의 소재·제작법은 MAP ISLAND로 이동.",
+        "IMAGINE × MATERIAL × 매체탐구",
+        "IMAGINE × MATERIAL × Media exploration",
+        "개인 팔레트·도형·질감·붓촉을 매터리얼의 수채화·점토·슬라임·섬유 표현에 적용하고 작품에서 색을 다시 추출한다. 매체의 소재·제작법은 MAP ISLAND로 이동.",
         "Bring palettes, shapes, textures and brush marks into media exploration; extract colors from creations and link materials and processes to MAP ISLAND."
       ],
       [
@@ -162,10 +162,10 @@ const groups=[
         "Explore object lifecycles and save owned, wanted or discarded objects with private memories, price, location and photos."
       ],
       [
-        "MAP ISLAND × PATTERN MAP × MAKING MAP × MATERIA",
-        "MAP ISLAND × Pattern/Making maps × MATERIA",
-        "직물·문구·도자기·공예 섬에서 색·패턴·재료·도구·공정을 발견하고 매터리아에서 직접 그리거나 제작. 만든 작품은 원본 참고 자료와 구별해 저장한다.",
-        "Discover colors, patterns, materials, tools and processes, then create in MATERIA and keep original work separate from references."
+        "MAP ISLAND × PATTERN MAP × MAKING MAP × MATERIAL",
+        "MAP ISLAND × Pattern/Making maps × MATERIAL",
+        "직물·문구·도자기·공예 섬에서 색·패턴·재료·도구·공정을 발견하고 매터리얼에서 직접 그리거나 제작. 만든 작품은 원본 참고 자료와 구별해 저장한다.",
+        "Discover colors, patterns, materials, tools and processes, then create in MATERIAL and keep original work separate from references."
       ],
       [
         "MAP ISLAND × SOUND MAP × 블렌디드 티·향",
@@ -222,8 +222,8 @@ const groups=[
         "Offer optional letting-go and restoration experiences with clear deletion boundaries and gentle returns to real-world activity."
       ],
       [
-        "SYMBOL·DOT × MATERIA × 생각의 문법",
-        "SYMBOL/DOT × MATERIA × Grammar of Thought",
+        "SYMBOL·DOT × MATERIAL × 생각의 문법",
+        "SYMBOL/DOT × MATERIAL × Grammar of Thought",
         "관계 속 거리·색·크기·배치·상징을 조작한 장면이나 그림에 자신의 사유를 붙여 기록. 관계나 성격을 자동 해석하지 않고 상담 활용은 전문 검증을 분리한다.",
         "Explore interpersonal distance and symbols through creation and reflection without automatic personality or relationship judgments."
       ],
@@ -240,26 +240,26 @@ const groups=[
     "Art, activity, education & professional work",
     [
       [
-        "MATERIA × ATELIER PRO × 심리검사·평가",
-        "MATERIA × ATELIER PRO × Professional assessment",
+        "MATERIAL × ATELIER PRO × 심리검사·평가",
+        "MATERIAL × ATELIER PRO × Professional assessment",
         "활동→치료→교육의 각 목적에 같은 매체 탐구·창작 엔진을 선택적으로 재사용. PRO는 프로그램 계획·회기 기록·실무 학습·가상 보고서 작성 훈련과 연결하되 실제 임상정보는 별도 보안 환경.",
         "Reuse art-media tools in distinct activity, therapy and education modes; connect PRO planning and fictional case training with secure clinical separation."
       ],
       [
-        "MATERIA × ATELIER × STORE × 치료 교구",
-        "MATERIA × ATELIER STORE × Therapeutic tools",
+        "MATERIAL × ATELIER × STORE × 치료 교구",
+        "MATERIAL × ATELIER STORE × Therapeutic tools",
         "디지털 재료 체험 후 실물 종이·붓·점토·색재료·촉각 교구를 선택해 맞춤 키트를 구성. 일반 활동·교육·치료 목적의 안전 및 전문 사용 기준을 구분한다.",
         "Offer optional physical kits after digital material exploration; separate activity, education and clinical safety requirements."
       ],
       [
-        "KNOT × 매듭 체험 키트 × MATERIA × 수학 교육",
-        "KNOT × Knot kit × MATERIA × Math",
-        "실 교차·색·굵기·반복을 시뮬레이션하고 실제 실을 묶어 과정과 사진을 기록. 위상수학은 과목별 Atlas, 공예는 MAKING MAP, 실물 매체는 MATERIA로 연결.",
+        "KNOT × 매듭 체험 키트 × MATERIAL × 수학 교육",
+        "KNOT × Knot kit × MATERIAL × Math",
+        "실 교차·색·굵기·반복을 시뮬레이션하고 실제 실을 묶어 과정과 사진을 기록. 위상수학은 과목별 Atlas, 공예는 MAKING MAP, 실물 매체는 MATERIAL로 연결.",
         "Explore knots digitally, then craft and document real pieces; connect topology, making and media."
       ],
       [
-        "마법학교 × MATERIA × 블렌디드 티·감각 키트",
-        "Magic school × MATERIA × Tea and sensory kits",
+        "마법학교 × MATERIAL × 블렌디드 티·감각 키트",
+        "Magic school × MATERIAL × Tea and sensory kits",
         "타로·별자리·향·색·차 테마를 그림·콜라주·감각 기록·실물 키트로 연결. 상징 놀이와 치료 주장 구분 및 향료·식품 안전 검토.",
         "Use symbolic themes for creative activity and optional sensory kits; review product safety and avoid therapeutic claims."
       ],
@@ -360,18 +360,18 @@ const proposals=[
   [
     "공통 엔진",
     "Shared engine",
-    "IMAGINE + PREVIEW + MATERIA",
-    "IMAGINE + PREVIEW + MATERIA",
+    "IMAGINE + PREVIEW + MATERIAL",
+    "IMAGINE + PREVIEW + MATERIAL",
     "창작·인지과학 실험·매체 체험이라는 목적은 다르므로 독립성을 유지. 색·도형·그림·모션·팔레트·내보내기 엔진만 한 번 개발. 이매진의 색도감과 창작 기능은 동일 팔레트·자료 체계에 귀속.",
     "Keep distinct purposes while sharing palettes, canvas, animation and exports; group IMAGINE color and creation modules."
   ],
   [
     "귀속",
     "Parent project",
-    "매체탐구 + ATELIER × STORE + 활동·치료·교육 → MATERIA",
-    "Media exploration + ATELIER STORE + activity/therapy/education → MATERIA",
-    "매터리아 안에서 매체탐구와 세 가지 버전 및 실물 키트 연계를 제공. ATELIER PRO는 MATERIA의 전문 계열 후보로 두되 전문 기록·권한·보안 업무 환경은 분리하고 최종 명칭은 미정.",
-    "Place media exploration, modes and kits in MATERIA; retain separate secure professional workflows under a possible PRO family."
+    "매체탐구 + ATELIER × STORE + 활동·치료·교육 → MATERIAL",
+    "Media exploration + ATELIER STORE + activity/therapy/education → MATERIAL",
+    "매터리얼 안에서 매체탐구와 세 가지 버전 및 실물 키트 연계를 제공. ATELIER PRO는 MATERIAL의 전문 계열 후보로 두되 전문 기록·권한·보안 업무 환경은 분리하고 최종 명칭은 미정.",
+    "Place media exploration, modes and kits in MATERIAL; retain separate secure professional workflows under a possible PRO family."
   ],
   [
     "귀속",
@@ -394,7 +394,7 @@ const proposals=[
     "Parent project",
     "KNOT + 매듭 체험 키트 + 수학 교구 → KNOT",
     "KNOT + craft kit & math aids → KNOT",
-    "시뮬레이션·위상수학·전통공예·실물 제작·교육을 한 프로젝트로 묶고 MATERIA·MAKING MAP·ARC와 연결.",
+    "시뮬레이션·위상수학·전통공예·실물 제작·교육을 한 프로젝트로 묶고 MATERIAL·MAKING MAP·ARC와 연결.",
     "Group simulation, topology, craft, physical kits and education under KNOT."
   ],
   [
@@ -402,14 +402,14 @@ const proposals=[
     "Parent project",
     "타로·별자리·향·색채놀이·포춘쿠키 → 마법학교",
     "Tarot, zodiac, scent, color & fortune cookies → Magic school",
-    "상징·감각 놀이를 하나의 테마 세계에 두고 MATERIA·IMAGINE 엔진 공유. 포춘쿠키 메시지 모듈은 월드에서도 사용. 블렌디드 티는 별도 제품 수요를 확인하기 전 감각놀이 코너로 시험.",
+    "상징·감각 놀이를 하나의 테마 세계에 두고 MATERIAL·IMAGINE 엔진 공유. 포춘쿠키 메시지 모듈은 월드에서도 사용. 블렌디드 티는 별도 제품 수요를 확인하기 전 감각놀이 코너로 시험.",
     "Combine symbolic and sensory play; reuse creation and fortune-cookie modules. Prototype tea as a sensory feature before deciding independence."
   ],
   [
     "분리 유지",
     "Remain distinct",
-    "심리검사·평가 및 PRO / 일반 MATERIA·LIFE ATLAS",
-    "Assessment & PRO / public MATERIA and LIFE ATLAS",
+    "심리검사·평가 및 PRO / 일반 MATERIAL·LIFE ATLAS",
+    "Assessment & PRO / public MATERIAL and LIFE ATLAS",
     "전문 실무 교육의 공통 이론·가상사례는 연결하되 검사 자료 접근·실제 임상기록·상담·치료와 일반 창작·일기는 분리. 자동 진단·채점이나 일반 기록의 임상 자동 전송을 하지 않는다.",
     "Connect professional education but separate protected test access, clinical records and public journals."
   ],
@@ -432,10 +432,10 @@ const proposals=[
   [
     "현재 집중",
     "Current focus",
-    "ARC + MATERIA부터 완성, 나머지는 기획 기록",
-    "Complete ARC and MATERIA first; archive others",
+    "ARC + MATERIAL부터 완성, 나머지는 기획 기록",
+    "Complete ARC and MATERIAL first; archive others",
     "모두 동시 개발하는 계획이 아니다. 지식 노드·자료 링크와 매체 탐구·팔레트·작업 기능부터 작게 실현하고 검증된 공통 모듈을 점차 재사용한다. 기존 프리뷰와 원래 구상은 삭제하지 않는다.",
-    "Complete small core ARC and MATERIA features first and reuse proven modules gradually; preserve all existing previews and concepts."
+    "Complete small core ARC and MATERIAL features first and reuse proven modules gradually; preserve all existing previews and concepts."
   ]
 ];
 const style=`

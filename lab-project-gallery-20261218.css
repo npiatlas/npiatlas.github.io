@@ -136,3 +136,5 @@ html[data-lab-page=lab] .lab-blueprint-demo-category{padding:12px 8px;border-top
 html[data-lab-page=lab] .lab-blueprint-demo-category h5{font-size:13px;color:#63833e;font-weight:600;margin:0 0 7px}
 html[data-lab-page=lab] .lab-blueprint-demo-category ul{font-size:12px;line-height:1.8;margin:0;padding-left:18px;color:#555560;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;overflow-wrap:anywhere}
 @media(max-width:480px){html[data-lab-page=lab] .lab-blueprint-demo-category ul{grid-template-columns:1fr}}
+
+html[data-lab-page=lab] .fragment-mode-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 0;flex-wrap:wrap}html[data-lab-page=lab] .fragment-mode-note{font-size:12px;color:#777481;line-height:1.5}html[data-lab-page=lab] .fragment-mode-toggle{border:1px solid #ded7ee;border-radius:8px;padding:8px 12px;min-height:38px;background:white;color:#7264cf;font:inherit;font-size:12px;cursor:pointer}html[data-lab-page=lab] .fragment-mode-toggle[aria-pressed=true]{background:#f2edf9;border-color:#a99bdf}

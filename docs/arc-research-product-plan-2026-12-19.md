@@ -46,3 +46,13 @@ DISCOVER 검색·탐색 → COLLECT 수집·문헌관리 → READ 원문·번역
 
 ## 상태
 본 문서는 개발 백로그이며 실제 기능 구현이나 시장 검증을 의미하지 않는다. 기존 사이트 화면 및 소스 동작은 변경하지 않는다.
+
+
+## ARC SUPPLEMENTARY STUDIO — planned publishing module (2026-12-19)
+
+- Produce scholarly supplementary materials: statistical charts, tables, concept/citation networks, methods diagrams, interactive 2D/3D figures and research models.
+- Export PNG, SVG, PDF, CSV, JSON and standalone HTML/CSS/JS ZIP packages. Researchers own deployment and hosting; ARC need not host their published outputs. A custom domain is optional.
+- Preserve source citations, data provenance, analysis parameters, version history, licensing and accessibility. Label reconstructions and distinguish measured from illustrative data.
+- Support journal-specific submission requirements; static alternatives for interactive outputs. Do not redistribute copyrighted material without permission or include confidential participant data in public exports.
+- Integrate as PUBLISH stage after DISCOVER → ORGANIZE → ANALYZE → VISUALIZE. Keep current search/library/PDF/knowledge extraction priorities unchanged.
+- Status: approved product direction; not implemented.

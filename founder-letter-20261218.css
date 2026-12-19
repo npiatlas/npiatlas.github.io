@@ -55,3 +55,7 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 #oopsChoice .founder-letter-lang button[aria-pressed=true]{color:#7264cf;font-weight:700;}
 #oopsChoice .founder-letter-lang button:focus-visible{outline:1px solid #7264cf;outline-offset:2px;border-radius:2px;}
 @media(max-width:480px){#oopsChoice .founder-letter-heading{gap:5px}#oopsChoice .founder-letter-heading h2{font-size:14px;gap:6px;line-height:1.5}#oopsChoice .founder-letter-heading .founder-star{width:20px;height:20px}}
+
+/* Compact, right-aligned replay control only after closing the letter. */
+#oopsChoice .founder-closed .founder-letter-reopen{font-size:11px!important;font-weight:400!important;margin:8px 7px 0 auto!important;padding:6px 8px!important;min-height:44px;gap:5px!important;}
+#oopsChoice .founder-closed .founder-letter-reopen .founder-star{width:15px;height:15px;}

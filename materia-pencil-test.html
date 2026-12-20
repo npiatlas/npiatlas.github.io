@@ -1,0 +1,128 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MATERIA · 연필과 색연필</title><style>html,body{margin:0;background:#fff;color:#353833;color-scheme:light;font:14px system-ui,sans-serif}*{box-sizing:border-box}body{max-width:760px;margin:auto}button,input{font:inherit}</style></head><body><div id="materia-pencil-lab" class="viz-dotted-background">
+<style>
+#materia-pencil-lab{padding:10px;box-sizing:border-box}
+#materia-pencil-lab .atelier{background:light-dark(#f7f5ef,#252623);color:light-dark(#333733,#f0eee4);border:1px solid light-dark(#e3dfd3,#45463e);border-radius:21px;padding:13px;display:grid;gap:12px;font-family:system-ui,sans-serif;box-sizing:border-box}
+#materia-pencil-lab .head,#materia-pencil-lab .controls,#materia-pencil-lab .subcontrols{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#materia-pencil-lab .brand{display:grid;gap:2px;letter-spacing:.10em}
+#materia-pencil-lab .brand small{font-size:11px;letter-spacing:.02em;opacity:.75}
+#materia-pencil-lab .paper{background:#ded7c7;border-radius:8px;padding:5px;box-shadow:0 5px 13px #34291c1b}
+#materia-pencil-lab canvas{display:block;width:100%;height:auto;aspect-ratio:10/7;border-radius:3px;touch-action:none;background:#f9f4e9;cursor:crosshair}
+#materia-pencil-lab .actions,#materia-pencil-lab .palette,#materia-pencil-lab .options{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#materia-pencil-lab button{font:inherit;font-size:12px;color:inherit;border:1px solid light-dark(#d8d9ce,#55584e);border-radius:25px;background:light-dark(#fcfaf5,#30332d);min-height:37px;padding:7px 10px}
+#materia-pencil-lab button[aria-pressed="true"]{background:light-dark(#e2e7dc,#435144);border-color:light-dark(#9bab9e,#adc3b3)}
+#materia-pencil-lab .sw{width:36px;height:36px;min-height:36px;padding:3px;display:grid;place-items:center;border-color:transparent;background:transparent}
+#materia-pencil-lab .sw span{display:block;background:var(--lead);width:25px;height:25px;border-radius:50%;box-shadow:inset 0 -2px 4px #0003,inset 0 2px 3px #fff6}
+#materia-pencil-lab .lead{display:flex;align-items:center;gap:5px}
+#materia-pencil-lab .lead i{display:inline-block;width:9px;height:19px;background:linear-gradient(to bottom,#333 0 3px,#cebe98 3px 7px,#8f9692 7px);border-radius:3px 3px 2px 2px;transform:rotate(24deg)}
+#materia-pencil-lab .label{font-size:12px;opacity:.8}
+#materia-pencil-lab label{display:flex;align-items:center;gap:7px;font-size:12px}
+#materia-pencil-lab input{accent-color:#789278;width:86px}
+#materia-pencil-lab #p-status{font-size:12px;opacity:.85}
+@media(max-width:440px){#materia-pencil-lab{padding:4px}#materia-pencil-lab .atelier{padding:10px;gap:10px}#materia-pencil-lab .sw{width:39px;height:39px}#materia-pencil-lab .controls{justify-content:flex-start}}
+</style>
+<div class="atelier">
+  <div class="head">
+    <div class="brand"><strong>MATERIA</strong><small>선과 결 · 연필 실험실</small></div>
+    <div class="actions"><button type="button" id="p-undo">되돌리기</button><button type="button" id="p-clear">새 종이</button></div>
+  </div>
+  <div class="paper"><canvas id="p-canvas" width="600" height="420" role="img" aria-label="연필 또는 색연필을 선택해 선을 그리고 명암을 표현하는 종이"></canvas></div>
+  <div class="controls">
+    <div class="palette">
+      <button type="button" class="lead" data-tool="hb" aria-pressed="true"><i aria-hidden="true"></i>HB</button>
+      <button type="button" class="lead" data-tool="6b" aria-pressed="false"><i aria-hidden="true"></i>6B</button>
+      <button type="button" class="sw" data-tool="rose" style="--lead:#b85355" aria-label="색연필 장미색" aria-pressed="false"><span></span></button>
+      <button type="button" class="sw" data-tool="ochre" style="--lead:#d7a738" aria-label="색연필 황토색" aria-pressed="false"><span></span></button>
+      <button type="button" class="sw" data-tool="green" style="--lead:#527f6a" aria-label="색연필 초록색" aria-pressed="false"><span></span></button>
+      <button type="button" class="sw" data-tool="blue" style="--lead:#5775a3" aria-label="색연필 파란색" aria-pressed="false"><span></span></button>
+      <button type="button" class="sw" data-tool="purple" style="--lead:#82678f" aria-label="색연필 보라색" aria-pressed="false"><span></span></button>
+      <button type="button" data-tool="erase" aria-pressed="false">지우개</button>
+    </div>
+  </div>
+  <div class="subcontrols">
+    <div class="options"><button type="button" id="p-tip" aria-pressed="true">연필 촉</button><button type="button" id="p-side" aria-pressed="false">연필 옆면</button><label>힘<input type="range" id="p-pressure" min="10" max="100" value="55" aria-label="필압"></label></div>
+    <span id="p-status" aria-live="polite">HB · 가늘고 단단한 선</span>
+  </div>
+</div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('materia-pencil-lab'), cv=root.querySelector('#p-canvas'), ctx=cv.getContext('2d',{alpha:false});
+ const W=cv.width,H=cv.height,N=W*H,img=ctx.createImageData(W,H),buf=img.data;
+ const tooth=new Float32Array(N),paper=new Float32Array(N);
+ let pigment=[new Float32Array(N),new Float32Array(N),new Float32Array(N)],history=[],seed=103952;
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;tooth[k]=.12+random()*.73+.14*Math.sin(x*.77+Math.sin(y*.29))+.1*Math.sin(y*1.17+x*.38);paper[k]=random()*4+.55*Math.sin(y*.77+x*.21)}
+ const tools={hb:{d:[.69,.71,.77],hard:.70,name:'HB · 가늘고 단단한 선'},'6b':{d:[1.7,1.78,1.92],hard:.29,name:'6B · 부드럽고 진한 흑연'},rose:{d:[.15,1.15,.97],hard:.40,name:'색연필 · 장미색'},ochre:{d:[.07,.39,1.66],hard:.40,name:'색연필 · 황토색'},green:{d:[1.23,.30,.78],hard:.40,name:'색연필 · 초록색'},blue:{d:[1.13,.63,.08],hard:.40,name:'색연필 · 파란색'},purple:{d:[.64,1.06,.35],hard:.40,name:'색연필 · 보라색'},erase:{d:[0,0,0],hard:0,name:'지우개'}};
+ let tool='hb',side=false,painting=false,last=null,dirty=[0,0,W-1,H-1];
+ function region(x,y,r){dirty[0]=Math.min(dirty[0],Math.max(0,Math.floor(x-r)));dirty[1]=Math.min(dirty[1],Math.max(0,Math.floor(y-r)));dirty[2]=Math.max(dirty[2],Math.min(W-1,Math.ceil(x+r)));dirty[3]=Math.max(dirty[3],Math.min(H-1,Math.ceil(y+r)))}
+ function all(){dirty=[0,0,W-1,H-1]}
+ function render(){if(dirty[0]>dirty[2])return;const [x1,y1,x2,y2]=dirty;for(let y=y1;y<=y2;y++)for(let x=x1;x<=x2;x++){const k=y*W+x,j=k*4,base=paper[k];
+ buf[j]=(250-base)*Math.exp(-pigment[0][k]);buf[j+1]=(247-base)*Math.exp(-pigment[1][k]);buf[j+2]=(238-base)*Math.exp(-pigment[2][k]);buf[j+3]=255}
+ ctx.putImageData(img,0,0,x1,y1,x2-x1+1,y2-y1+1);dirty=[W,H,-1,-1]}
+ function point(x,y,p,key=tool,flat=side,angle=0){
+ const t=tools[key],r=key==='erase'?12:flat?8+p*8:1.05+p*(key==='6b'?2.8:1.65),pad=Math.ceil(r+2);
+ region(x,y,pad);
+ for(let yy=Math.max(0,Math.floor(y-pad));yy<=Math.min(H-1,Math.ceil(y+pad));yy++)for(let xx=Math.max(0,Math.floor(x-pad));xx<=Math.min(W-1,Math.ceil(x+pad));xx++){
+  const k=yy*W+xx,dx=xx-x,dy=yy-y,along=dx*Math.cos(angle)+dy*Math.sin(angle),across=-dx*Math.sin(angle)+dy*Math.cos(angle);
+  const dist=flat?Math.hypot(along/(r*.51),across/r):Math.hypot(dx/r,dy/r);
+  if(dist>1.16)continue;
+  const kernel=Math.pow(Math.max(0,1-dist/1.16),flat?.7:.45);
+  if(key==='erase'){const factor=1-kernel*.30*(.4+p);for(let c=0;c<3;c++)pigment[c][k]*=factor;continue}
+  const contact=Math.max(.025,Math.min(1,(tooth[k]-(t.hard*.28-.35*p))*1.35));
+  const buildup=.068*(.15+p)*contact*kernel*(flat?.68:1.1);
+  for(let c=0;c<3;c++)pigment[c][k]=Math.min(3.4,pigment[c][k]+t.d[c]*buildup);
+ }
+ }
+ function stroke(x,y,xx,yy,p,key=tool,flat=side){const dist=Math.hypot(xx-x,yy-y),angle=Math.atan2(yy-y,xx-x),m=Math.max(1,Math.ceil(dist/(flat?2.2:.74)));for(let i=0;i<=m;i++){const a=i/m;point(x+(xx-x)*a,y+(yy-y)*a,p,key,flat,angle)}}
+ function snapshot(){history.push(pigment.map(v=>v.slice()));if(history.length>9)history.shift()}
+ function clear(){pigment.forEach(v=>v.fill(0));all();render()}
+ function initial(){
+  // Graphite study: a hand-drawn sphere built from overlapping directional hatch marks.
+  let cx=166,cy=193,r=76;
+  for(let y=cy-r-2;y<cy+r+32;y++)for(let x=cx-r-10;x<cx+r+45;x++){
+   const k=y*W+x,u=(x-cx)/r,v=(y-cy)/r,ds=u*u+v*v;
+   let value=.35*Math.exp(-Math.pow((x-cx-23)/68,2)-Math.pow((y-cy-r-9)/10,2));
+   if(ds<1){const z=Math.sqrt(1-ds),light=Math.max(0,-.52*u-.54*v+.66*z);value=.028+.79*Math.pow(1-light,2.3);value*=.80+.31*tooth[k];if(u>.5&&v>.15)value*=.83;}
+   for(let c=0;c<3;c++)pigment[c][k]=value*[.90,.95,1.03][c];
+  }
+  for(let t=0;t<125;t++){const a=t/125*Math.PI*2,b=a+.057;stroke(cx+Math.cos(a)*r,cy+Math.sin(a)*r,cx+Math.cos(b)*r,cy+Math.sin(b)*r,.54,'hb',false)}
+  for(let i=0;i<100;i++){const x=cx-r+random()*r*2;const y=cy-r+random()*r*2;
+   const u=(x-cx)/r,v=(y-cy)/r;if(u*u+v*v>.94)continue;
+   const norm=Math.sqrt(1-u*u-v*v),light=Math.max(0,(-.48*u-.5*v+.72*norm));
+   const shade=Math.pow(1-light,1.25);if(shade<.09)continue;
+   let len=8+random()*17,dx=len*.55,dy=len;
+   const endx=x+dx,endy=y+dy;
+   if(((endx-cx)/r)**2+((endy-cy)/r)**2<.99)stroke(x,y,endx,endy,.18+shade*.33,'6b',shade>.65)
+  }
+  for(let i=0;i<23;i++){let y=cy+r+4+i*.52,x=cx-27+random()*20;stroke(x,y,cx+52+random()*35,y-4,.23,'hb',true)}
+  // Color-pencil study: overlapping leaves, each composed of directional pencil hatching.
+  function leaf(cx,cy,angle,len,width,key){
+   const cos=Math.cos(angle),sin=Math.sin(angle),P=(u,v)=>[cx+u*cos-v*sin,cy+u*sin+v*cos];
+   let prev1=null,prev2=null;
+   for(let j=0;j<=60;j++){let t=j/60,u=(t-.5)*len,w=Math.sin(t*Math.PI)*width*(.82+.12*Math.sin(t*4.0)),a=P(u,w),b=P(u,-w);
+    if(prev1){stroke(...prev1,...a,.34,key,false);stroke(...prev2,...b,.34,key,false)}
+    prev1=a;prev2=b;
+    if(j%2===0&&j>0&&j<60){const q=P(u*.96,-w*.65),e=P(u+8,w*.82);stroke(...q,...e,.48+random()*.25,key,true)}
+   }
+   const v1=P(-len*.46,0),v2=P(len*.46,0);stroke(...v1,...v2,.65,key,false)
+  }
+  leaf(373,189,-1.02,153,34,'green');leaf(405,235,.55,137,31,'ochre');leaf(457,160,-.37,137,28,'rose');
+  stroke(373,291,438,159,.50,'green',false);stroke(374,292,470,270,.52,'ochre',false);
+  all();render();
+ }
+ function select(key){tool=key;root.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tool===key)));root.querySelector('#p-status').textContent=tools[key].name}
+ root.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.tool)));
+ function switchSide(v){side=v;root.querySelector('#p-tip').setAttribute('aria-pressed',String(!v));root.querySelector('#p-side').setAttribute('aria-pressed',String(v))}
+ root.querySelector('#p-tip').addEventListener('click',()=>switchSide(false));root.querySelector('#p-side').addEventListener('click',()=>switchSide(true));
+ root.querySelector('#p-undo').addEventListener('click',()=>{const h=history.pop();if(h){pigment=h;all();render()}});
+ root.querySelector('#p-clear').addEventListener('click',()=>{snapshot();clear()});
+ function xy(e){const box=cv.getBoundingClientRect();return [(e.clientX-box.left)*W/box.width,(e.clientY-box.top)*H/box.height]}
+ function pressure(e){const p=+root.querySelector('#p-pressure').value/100;return e.pointerType==='pen'&&e.pressure>0?Math.min(1,.25*p+.75*e.pressure):p}
+ cv.addEventListener('pointerdown',e=>{if(painting)return;cv.setPointerCapture(e.pointerId);painting=true;snapshot();last=xy(e);point(...last,pressure(e));render()});
+ cv.addEventListener('pointermove',e=>{if(!painting)return;const next=xy(e);stroke(...last,...next,pressure(e));last=next;render()});
+ function finish(){painting=false;last=null}
+ cv.addEventListener('pointerup',finish);cv.addEventListener('pointercancel',finish);cv.addEventListener('lostpointercapture',finish);
+ initial();
+})();
+</script>
+</body></html>

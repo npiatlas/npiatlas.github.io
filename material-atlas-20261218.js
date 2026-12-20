@@ -67,5 +67,17 @@ q('#combo-search').oninput=table;q('#atlas-search').onchange=e=>{const term=e.ta
 let drag=null;port.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button,input'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,l:port.scrollLeft,t:port.scrollTop};port.setPointerCapture(e.pointerId)});port.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId){port.scrollLeft=drag.l+drag.x-e.clientX;port.scrollTop=drag.t+drag.y-e.clientY}});['pointerup','pointercancel'].forEach(t=>port.addEventListener(t,()=>drag=null));
 let pinch=null;port.addEventListener('touchstart',e=>{if(e.touches.length===2)pinch={dist:Math.hypot(e.touches[0].pageX-e.touches[1].pageX,e.touches[0].pageY-e.touches[1].pageY),zoom}},{passive:true});port.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();setZoom(pinch.zoom*Math.hypot(e.touches[0].pageX-e.touches[1].pageX,e.touches[0].pageY-e.touches[1].pageY)/pinch.dist)}},{passive:false});port.addEventListener('touchend',()=>pinch=null);port.addEventListener('touchcancel',()=>pinch=null);
 function apply(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-ko][data-en]').forEach(e=>e.textContent=e.dataset[lang]);document.querySelectorAll('[data-placeholder-ko]').forEach(e=>e.placeholder=en()?e.dataset.placeholderEn:e.dataset.placeholderKo);q('#ko').setAttribute('aria-pressed',String(!en()));q('#en').setAttribute('aria-pressed',String(en()));try{localStorage.setItem('oops-lang',l)}catch{}select(...selected);table()}
+
+// The navigation rows reuse the existing taxonomy and combination table.
+document.querySelectorAll('[data-material-path]').forEach(link=>link.addEventListener('click',()=>{
+ const path=link.dataset.materialPath.split(',').map(Number);
+ q('#atlas').querySelector('details').open=true;
+ q('#atlas-search').value='';select(...path);
+ requestAnimationFrame(()=>board.querySelector('.map-leaf[aria-pressed=true],.map-node[aria-expanded=true]')?.scrollIntoView({block:'nearest',inline:'center'}));
+}));
+document.querySelectorAll('[data-combo-ko]').forEach(link=>link.addEventListener('click',()=>{
+ q('#material-combinations').open=true;
+ q('#combo-search').value=link.dataset[en()?'comboEn':'comboKo'];table();
+}));
 q('#ko').onclick=()=>apply('ko');q('#en').onclick=()=>apply('en');apply(lang);
 })();

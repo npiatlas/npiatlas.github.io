@@ -1,0 +1,51 @@
+/* MATERIA: quiet, white paper workspace. Existing content and atlas controls are retained. */
+:root{--ink:#527b36;--deep:#38602b;--text:#405b38;--muted:#6a7965;--paper:#fff;--rule:#e4e9df;--soft:#f5f8f2}
+html,body{background:#f7f8f5;color:var(--text)}
+header{max-width:1272px;margin:0 auto;padding: max(13px,env(safe-area-inset-top)) clamp(18px,4vw,48px) 10px;color:var(--deep)}
+header .lab-return,.lang button,.exit{color:var(--deep)}
+.lang span{color:#95a38c}
+main{width:min(calc(100% - 48px),1192px);margin:0 auto 34px;background:#fff;border:1px solid #e7eae5;box-shadow:0 2px 8px #344b2410,0 20px 48px #344b2406;padding:clamp(22px,4vw,48px) clamp(24px,4vw,56px) 64px}
+.brand{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:20px;align-items:center;text-align:left;margin:0 0 28px;max-width:none}
+.brand .material-mark{grid-column:1;grid-row:1/4;width:88px;margin:0;align-self:center}
+.brand h1{grid-row:1;grid-column:2;font-size:clamp(24px,3vw,36px);letter-spacing:.015em;color:var(--deep);font-weight:550;margin:0 0 4px;line-height:1.2}
+.brand p{grid-row:2;grid-column:2;font-size:13px;color:var(--deep);margin:0 0 4px}
+.brand small{grid-row:3;grid-column:2;font-size:11px;color:var(--muted)}
+.paper-navigation{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 18px;position:relative}
+.paper-nav-line{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;min-height:48px}
+.paper-nav-line+.paper-nav-line{border-top:1px solid var(--rule)}
+.paper-nav-label{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);line-height:1.35;padding-right:9px}
+.paper-nav-list{display:flex;flex-wrap:wrap;align-items:center;column-gap:clamp(13px,2vw,23px);row-gap:0;padding:5px 0}
+.paper-nav-list a{display:inline-flex;align-items:center;min-height:37px;position:relative;text-decoration:none;color:var(--deep);font-size:13px;white-space:nowrap;line-height:1.5;padding:5px 1px}
+.paper-nav-list a:hover,.paper-nav-list a:focus-visible{color:#23451c}
+.paper-nav-list a:hover:after,.paper-nav-emphasis:after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--ink);bottom:3px}
+.paper-nav-emphasis{font-weight:650}
+.paper-combo-line .paper-nav-list a{font-size:12px;color:var(--text)}
+.sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 31px;border-bottom:1px solid var(--rule)}
+.sections a{align-items:flex-start;justify-content:center;text-align:left;border-radius:0;background:white;border:0;border-left:1px solid var(--rule);padding:14px 16px;gap:5px;color:var(--deep);min-height:68px}
+.sections a:first-child{border-left:0;padding-left:0}
+.sections a:hover{background:var(--soft)}
+.sections strong{font-size:14px;font-weight:550;letter-spacing:.035em}
+.sections span{font-size:11px;color:var(--muted)}
+.material-section{border-color:var(--rule);padding:27px 0 29px}
+.material-section h2{font-size:23px;color:var(--deep);font-weight:500;letter-spacing:.015em}
+.material-section .lead,.material-section .note,.map-hint,.combo-controls{color:var(--muted)}
+.material-section summary{color:var(--deep)}.material-section details{border-color:var(--rule)}
+#media-research{border-top:0;padding-top:6px}
+#media-research .blueprint-branches{grid-template-columns:1fr 1fr;max-width:100%;border:0;padding:0;margin:20px 0 12px;gap:12px}
+#media-research .blueprint-branches a{background:#fff;border:1px solid #dce5d7;border-radius:3px;min-height:78px;justify-content:center;padding:16px 18px}
+#media-research .blueprint-branches a:hover{background:var(--soft);border-color:#97ae88}
+#media-research .blueprint-branches strong{font-size:16px;letter-spacing:.01em;font-weight:550}
+#media-research .blueprint-branches span{font-size:12px;color:var(--muted)}
+.philosophy{max-width:none;padding:26px 0 30px;background:#fff;border-top:1px solid var(--rule);border-radius:0;color:var(--text);scroll-margin-top:18px}
+.philosophy h2{font-size:23px;margin-bottom:10px;color:var(--deep)}.philosophy p{max-width:780px}
+.map-stage,.map-stage:fullscreen{background:#fff;border:1px solid var(--rule);border-radius:3px}
+.map-tools button,.map-tools input,.combo-controls input{border-radius:3px;border-color:var(--rule);color:var(--deep)}
+.map-root{background:#f5f8f2;color:var(--deep);border-color:#93ad81}
+.map-node,.map-leaf{border-color:#dae5d4;background:#fff;border-radius:3px;color:var(--deep)}
+.map-node[aria-expanded=true],.map-leaf[aria-pressed=true]{background:#f0f5ec;border-color:#95ae85}
+.material-blueprint .blueprint-branches a{background:white;border-radius:3px}
+.material-blueprint .blueprint-tree>strong{background:var(--soft);border-radius:3px}
+.material-blueprint .blueprint-branches span{color:var(--muted)}
+a,button,summary{color:var(--deep)}
+@media(max-width:720px){header{padding-left:19px;padding-right:16px}main{width:calc(100% - 20px);padding:22px 18px 42px;margin-bottom:12px}.brand{grid-template-columns:64px minmax(0,1fr);column-gap:12px;margin-bottom:22px}.brand .material-mark{width:64px}.paper-nav-line{grid-template-columns:49px minmax(0,1fr);min-height:43px}.paper-nav-list{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#dce4d7 transparent;column-gap:15px;white-space:nowrap;padding:3px 3px 6px}.paper-nav-list a{min-height:38px;font-size:13px;flex:0 0 auto}.sections{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:25px}.sections a{min-height:58px;padding:12px 10px}.sections a:nth-child(3){border-left:0;padding-left:0}.sections a:nth-child(-n+2){border-bottom:1px solid var(--rule)}.sections strong{font-size:13px}.sections span{font-size:10px}#media-research .blueprint-branches{grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}#media-research .blueprint-branches a{padding:12px 10px;min-height:84px}#media-research .blueprint-branches strong{font-size:13px}#media-research .blueprint-branches span{font-size:11px}.material-section h2,.philosophy h2{font-size:20px}.map-stage{padding:6px}}
+@media(max-width:350px){#media-research .blueprint-branches{grid-template-columns:1fr}.brand p{font-size:12px}.paper-nav-line{grid-template-columns:43px minmax(0,1fr)}}

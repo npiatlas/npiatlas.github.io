@@ -454,16 +454,14 @@ window.ARC_STANDARDS={
     ],
     "animals": [
       "1.6",
-      "4.2",
-      "4.3"
+      "4.2"
     ],
     "insects": [
       "1.6",
       "4.1"
     ],
     "birds": [
-      "1.6",
-      "4.3"
+      "1.6"
     ],
     "plants": [
       "1.6",
@@ -763,6 +761,12 @@ window.ARC_STANDARDS={
       "5.1",
       "3.1",
       "6.4"
+    ],
+    "veterinary-medicine": [
+      "4.3",
+      "4.2",
+      "1.6",
+      "3.3"
     ]
   },
   "appMap": {
@@ -1534,6 +1538,11 @@ window.ARC_STANDARDS={
       "key": "agriculture",
       "name": "AGRICULTURE",
       "description": "농업과 먹거리의 다양한 개념과 실제 사례를 탐구하고 공부한 내용을 축적합니다."
+    },
+    {
+      "key": "veterinary-medicine",
+      "name": "VETERINARY MEDICINE",
+      "description": "동물의 구조와 기능, 질병·진단·치료·예방, 복지와 사람·동물·환경의 건강을 탐구하는 수의학 도감."
     },
     {
       "key": "fisheries",

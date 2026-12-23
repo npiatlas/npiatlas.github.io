@@ -1,7 +1,7 @@
 /* ARC local crosswalks are editorial suggestions, not official OECD classifications of our projects. */
 window.ARC_STANDARDS={
   "version": "2026-12-23",
-  "source": "https://unstats.un.org/unsd/classifications/Family/Detail/1039",
+  "source": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2015/10/frascati-manual-2015_g1g57dcb/9789264239012-en.pdf#page=61",
   "ford": [
     [
       "1",
@@ -767,6 +767,93 @@ window.ARC_STANDARDS={
       "4.2",
       "1.6",
       "3.3"
+    ],
+    "computer-science": [
+      "1.2"
+    ],
+    "physics": [
+      "1.3"
+    ],
+    "chemistry": [
+      "1.4"
+    ],
+    "astronomy": [
+      "1.3"
+    ],
+    "civil-engineering": [
+      "2.1"
+    ],
+    "electrical-engineering": [
+      "2.2"
+    ],
+    "mechanical-engineering": [
+      "2.3"
+    ],
+    "chemical-engineering": [
+      "2.4"
+    ],
+    "materials-engineering": [
+      "2.5"
+    ],
+    "biomedical-engineering": [
+      "2.6"
+    ],
+    "environmental-engineering": [
+      "2.7"
+    ],
+    "environmental-biotechnology": [
+      "2.8"
+    ],
+    "industrial-biotechnology": [
+      "2.9"
+    ],
+    "nanotechnology": [
+      "2.10"
+    ],
+    "basic-medicine": [
+      "3.1"
+    ],
+    "clinical-medicine": [
+      "3.2"
+    ],
+    "health-sciences": [
+      "3.3"
+    ],
+    "medical-biotechnology": [
+      "3.4"
+    ],
+    "forestry": [
+      "4.1"
+    ],
+    "animal-science": [
+      "4.2"
+    ],
+    "agricultural-biotechnology": [
+      "4.4"
+    ],
+    "sociology": [
+      "5.4"
+    ],
+    "dentistry": [
+      "3.2"
+    ],
+    "pharmacy": [
+      "3.1"
+    ],
+    "nursing": [
+      "3.3"
+    ],
+    "nutrition": [
+      "3.3"
+    ],
+    "film": [
+      "6.4"
+    ],
+    "music": [
+      "6.4"
+    ],
+    "linguistics": [
+      "6.2"
     ]
   },
   "appMap": {
@@ -1568,6 +1655,151 @@ window.ARC_STANDARDS={
       "key": "dream",
       "name": "DREAM",
       "description": "꿈의 이야기의 다양한 개념과 실제 사례를 탐구하고 공부한 내용을 축적합니다."
+    },
+    {
+      "key": "computer-science",
+      "name": "COMPUTER SCIENCE",
+      "description": "컴퓨터·정보과학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "physics",
+      "name": "PHYSICS",
+      "description": "물리학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "chemistry",
+      "name": "CHEMISTRY",
+      "description": "화학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "astronomy",
+      "name": "ASTRONOMY",
+      "description": "천문학·우주과학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "civil-engineering",
+      "name": "CIVIL ENGINEERING",
+      "description": "토목공학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "electrical-engineering",
+      "name": "ELECTRICAL ENGINEERING",
+      "description": "전기·전자·정보공학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "mechanical-engineering",
+      "name": "MECHANICAL ENGINEERING",
+      "description": "기계공학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "chemical-engineering",
+      "name": "CHEMICAL ENGINEERING",
+      "description": "화학공학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "materials-engineering",
+      "name": "MATERIALS ENGINEERING",
+      "description": "재료공학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "biomedical-engineering",
+      "name": "BIOMEDICAL ENGINEERING",
+      "description": "의공학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "environmental-engineering",
+      "name": "ENVIRONMENTAL ENGINEERING",
+      "description": "환경공학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "environmental-biotechnology",
+      "name": "ENVIRONMENTAL BIOTECHNOLOGY",
+      "description": "환경생명공학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "industrial-biotechnology",
+      "name": "INDUSTRIAL BIOTECHNOLOGY",
+      "description": "산업생명공학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "nanotechnology",
+      "name": "NANOTECHNOLOGY",
+      "description": "나노기술의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "basic-medicine",
+      "name": "BASIC MEDICINE",
+      "description": "기초의학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "clinical-medicine",
+      "name": "CLINICAL MEDICINE",
+      "description": "임상의학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "health-sciences",
+      "name": "HEALTH SCIENCES",
+      "description": "보건과학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "medical-biotechnology",
+      "name": "MEDICAL BIOTECHNOLOGY",
+      "description": "의료생명공학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "forestry",
+      "name": "FORESTRY",
+      "description": "임학·산림과학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "animal-science",
+      "name": "ANIMAL & DAIRY SCIENCE",
+      "description": "동물·낙농과학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "agricultural-biotechnology",
+      "name": "AGRICULTURAL BIOTECHNOLOGY",
+      "description": "농업생명공학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "sociology",
+      "name": "SOCIOLOGY",
+      "description": "사회학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "dentistry",
+      "name": "DENTISTRY",
+      "description": "치의학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "pharmacy",
+      "name": "PHARMACY & PHARMACOLOGY",
+      "description": "약학·약리학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "nursing",
+      "name": "NURSING",
+      "description": "간호학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "nutrition",
+      "name": "FOOD & NUTRITION",
+      "description": "식품영양학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "film",
+      "name": "FILM & CINEMA",
+      "description": "영화·영상의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "music",
+      "name": "MUSIC",
+      "description": "음악학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
+    },
+    {
+      "key": "linguistics",
+      "name": "LINGUISTICS",
+      "description": "언어학의 기초 이론과 주요 분야, 실제 응용을 공부하고 축적하는 학문 도감."
     }
   ],
   "apps": [
@@ -2089,5 +2321,173 @@ window.ARC_STANDARDS={
       "10",
       "서비스"
     ]
+  ],
+  "canonicalFields": {
+    "1.1": [
+      "math"
+    ],
+    "1.2": [
+      "computer-science"
+    ],
+    "1.3": [
+      "physics",
+      "astronomy"
+    ],
+    "1.4": [
+      "chemistry"
+    ],
+    "1.5": [
+      "earth",
+      "environment"
+    ],
+    "1.6": [
+      "biology"
+    ],
+    "2.1": [
+      "civil-engineering"
+    ],
+    "2.2": [
+      "electrical-engineering"
+    ],
+    "2.3": [
+      "mechanical-engineering"
+    ],
+    "2.4": [
+      "chemical-engineering"
+    ],
+    "2.5": [
+      "materials-engineering"
+    ],
+    "2.6": [
+      "biomedical-engineering"
+    ],
+    "2.7": [
+      "environmental-engineering"
+    ],
+    "2.8": [
+      "environmental-biotechnology"
+    ],
+    "2.9": [
+      "industrial-biotechnology"
+    ],
+    "2.10": [
+      "nanotechnology"
+    ],
+    "3.1": [
+      "basic-medicine",
+      "pharmacy"
+    ],
+    "3.2": [
+      "clinical-medicine",
+      "dentistry"
+    ],
+    "3.3": [
+      "health-sciences",
+      "public-health",
+      "nursing",
+      "nutrition"
+    ],
+    "3.4": [
+      "medical-biotechnology"
+    ],
+    "4.1": [
+      "agriculture",
+      "forestry",
+      "fisheries"
+    ],
+    "4.2": [
+      "animal-science"
+    ],
+    "4.3": [
+      "veterinary-medicine"
+    ],
+    "4.4": [
+      "agricultural-biotechnology"
+    ],
+    "5.1": [
+      "psychology",
+      "cognito"
+    ],
+    "5.2": [
+      "economy",
+      "business"
+    ],
+    "5.3": [
+      "education"
+    ],
+    "5.4": [
+      "sociology"
+    ],
+    "5.5": [
+      "law"
+    ],
+    "5.6": [
+      "politics"
+    ],
+    "5.7": [
+      "geography",
+      "city"
+    ],
+    "5.8": [
+      "media"
+    ],
+    "6.1": [
+      "history",
+      "archaeology"
+    ],
+    "6.2": [
+      "language",
+      "linguistics",
+      "literature"
+    ],
+    "6.3": [
+      "philosophy",
+      "religion"
+    ],
+    "6.4": [
+      "art",
+      "film",
+      "music",
+      "performing-arts"
+    ]
+  },
+  "residualCodes": [
+    "1.7",
+    "2.11",
+    "3.5",
+    "4.5",
+    "5.9",
+    "6.5"
+  ],
+  "newFieldKeys": [
+    "computer-science",
+    "physics",
+    "chemistry",
+    "astronomy",
+    "civil-engineering",
+    "electrical-engineering",
+    "mechanical-engineering",
+    "chemical-engineering",
+    "materials-engineering",
+    "biomedical-engineering",
+    "environmental-engineering",
+    "environmental-biotechnology",
+    "industrial-biotechnology",
+    "nanotechnology",
+    "basic-medicine",
+    "clinical-medicine",
+    "health-sciences",
+    "medical-biotechnology",
+    "forestry",
+    "animal-science",
+    "agricultural-biotechnology",
+    "sociology",
+    "dentistry",
+    "pharmacy",
+    "nursing",
+    "nutrition",
+    "film",
+    "music",
+    "linguistics"
   ]
 };

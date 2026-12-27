@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>지식 탐색 · ARC ATLAS VITAE</title>
+<link rel="stylesheet" href="./knowledge.css">
+<script defer src="./knowledge.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./index.html?labChoice=1">ARC · ATLAS · <span>VITAE</span></a><nav aria-label="주 메뉴"><a href="./arc-guide.html">국제 지식 분류</a><a href="./study.html">학문별 자료</a><a href="./lab/index.html">LAB</a></nav></header>
+<main class="shell">
+  <section class="intro"><div><div class="kicker">KNOWLEDGE ATLAS</div><h1>지식 탐색</h1><p>분류에서 관계로. 개념을 찾고, 설명과 연결을 따라 탐구하세요.</p></div><div class="metrics" aria-label="데이터 현황"><div><strong id="nodeCount">—</strong><span>분류 항목</span></div><div><strong id="entryCount">—</strong><span>입문 노트</span></div></div></section>
+  <section class="searchbar" aria-label="지식 검색"><label for="query">개념 검색</label><div class="searchline"><input id="query" type="search" placeholder="예: 시냅스, 기억, DNA, 면역, art therapy" autocomplete="off"><button id="clearSearch" type="button">초기화</button></div><p id="status" class="status" role="status" aria-live="polite">분류 데이터를 불러오는 중입니다.</p></section>
+  <div class="layout">
+    <aside class="treepanel"><div class="paneltop"><h2>아틀라스</h2><button id="collapse" type="button">접기</button></div><div id="atlasFilters" class="atlas-filters" aria-label="분야 필터"></div><label class="check"><input type="checkbox" id="curatedOnly"> 입문 노트가 있는 항목만</label><nav id="tree" class="tree" aria-label="지식 분류"></nav></aside>
+    <section class="detailpanel" aria-label="개념 정보"><div id="crumbs" class="crumbs" aria-label="현재 위치"></div><article id="detail" aria-live="polite"></article><section class="mapsection"><div class="paneltop maphead"><div><h2>연결 지도</h2><p>선택한 개념과 상위·하위·참고 개념</p></div><div class="segments" role="group" aria-label="연결 지도 보기"><button id="flat" aria-pressed="true">2D</button><button id="space" aria-pressed="false">3D</button></div></div><div class="graphwrap"><canvas id="graph" aria-hidden="true"></canvas><div id="graphLabels"></div><div class="graphkey"><span><i class="solid"></i> 분류 관계</span><span><i class="dashed"></i> 탐색 연결</span></div></div><div class="mapcontrols"><p id="graphHint">개념을 선택하면 지도 중심이 바뀝니다.</p><div id="rotateControls" hidden><button id="rotateLeft" aria-label="왼쪽으로 회전">←</button><button id="rotateRight" aria-label="오른쪽으로 회전">→</button><button id="rotateUp" aria-label="위로 회전">↑</button><button id="rotateDown" aria-label="아래로 회전">↓</button><button id="resetView">초기 시점</button></div></div><p class="fine">연결선은 분류 또는 탐색용 연관입니다. 인과관계, 치료 효과 및 검증된 임상 온톨로지를 의미하지 않습니다.</p></section></section>
+  </div>
+  <section class="reading" aria-labelledby="reading-title"><h2 id="reading-title">학습 시작점</h2><div id="starter" class="starter"></div></section>
+  <footer>ARC ATLAS VITAE · 기존 분류 v0.8에 연결된 입문용 탐색 화면. 진단·치료 지침이 아닙니다.</footer>
+</main>
+</body></html>

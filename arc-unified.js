@@ -75,3 +75,33 @@ function lab(){if(document.documentElement.dataset.labPage!=='lab')return;const 
 function start(){entry();enhanceStudy();enhanceProjects();lab();if(document.documentElement.dataset.labPage==='study'||document.documentElement.dataset.labPage==='lab'||document.body.classList.contains('arc-guide-body')||($('#projects')&&$('#subjects')))quickNavigation(document.body,false);if(document.documentElement.dataset.labPage==='lab'&&new URLSearchParams(location.search).get('private')==='1'&&!document.body.classList.contains('symbol-only')){const b=document.getElementById('lab-private-entry');if(b)requestAnimationFrame(()=>b.click())}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
+/* ARC: an optional, compact doorway placed immediately after the existing introduction. */
+(function(){
+'use strict';
+if(document.documentElement.dataset.labPage!=='arc')return;
+const dialog=document.getElementById('projectIntro20261219');
+if(!dialog)return;
+const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node};
+function mount(){
+  if(!dialog.open||dialog.dataset.project!=='arc')return;
+  const existing=dialog.querySelector(':scope > .arc-knowledge-door');
+  if(existing)return;
+  const intro=dialog.querySelector(':scope > p:not(.project-distinction)');
+  if(!intro)return;
+  const en=dialog.querySelector('[data-lang=en]')?.getAttribute('aria-pressed')==='true';
+  const a=el('a',null,'arc-knowledge-door');
+  a.href='./knowledge.html';
+  a.setAttribute('aria-label',en?'Enter the knowledge atlas':'아크 지식 탐색으로 들어가기');
+  const scene=el('span',null,'arc-door-scene');
+  scene.setAttribute('aria-hidden','true');
+  scene.innerHTML='<span class="arc-door-floor"></span><span class="arc-door-frame"><svg class="arc-door-network" viewBox="0 0 76 124" focusable="false" aria-hidden="true"><g fill="none" stroke="#a4b7e6" stroke-width="1"><path d="M18 21L51 35L30 61L57 83L25 105M18 21L30 61L25 105M51 35L57 83 M17 79L30 61L57 83"/></g><g fill="#496cc5"><circle cx="18" cy="21" r="2.6"/><circle cx="51" cy="35" r="3"/><circle cx="30" cy="61" r="3.1"/><circle cx="57" cy="83" r="2.5"/><circle cx="25" cy="105" r="2.6"/><circle cx="17" cy="79" r="2.3"/></g></svg><span class="arc-door-leaf"><span class="arc-door-knob"></span></span></span>';
+  const copy=el('span',null,'arc-door-copy');
+  copy.append(el('span',en?'There is still so much we do not know.':'세상에는 아직 모르는 것이 많습니다.','arc-door-line'),el('span',en?'Where shall we begin?':'어디부터 알아볼까요?','arc-door-question'),el('span',en?'Enter the atlas →':'들어가기 · Enter →','arc-door-enter'));
+  a.append(scene,copy);intro.after(a);
+  a.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    event.preventDefault();if(a.classList.contains('is-entering'))return;a.classList.add('is-entering');setTimeout(()=>location.assign(a.href),220);
+  });
+}
+new MutationObserver(mount).observe(dialog,{attributes:true,childList:true,subtree:true});mount();
+})();

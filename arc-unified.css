@@ -180,3 +180,14 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 #projectIntro20261219[data-project="arc"] .arc-door-enter{display:block;font-size:13px;line-height:1.5;color:#3659a7;font-weight:600;margin-top:4px}
 @media(max-width:480px){#projectIntro20261219[data-project="arc"] .arc-knowledge-door{margin:14px 0 18px;padding:14px 10px 16px;gap:8px}}
 @media(prefers-reduced-motion:reduce){#projectIntro20261219[data-project="arc"] .arc-door-leaf,#projectIntro20261219[data-project="arc"] .arc-door-network{transition:none}}
+
+/* On first appearance, the door opens just a little by itself. */
+@keyframes arcDoorArrival{from{transform:rotateY(0deg)}to{transform:rotateY(-30deg)}}
+@keyframes arcDoorReveal{from{opacity:.2}to{opacity:.7}}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door.arc-door-awaiting .arc-door-leaf{transform:rotateY(0deg)}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door.arc-door-awaiting .arc-door-network{opacity:.2}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door.arc-door-arriving .arc-door-leaf{animation:arcDoorArrival .82s .14s cubic-bezier(.22,.7,.23,1) backwards}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door.arc-door-arriving .arc-door-network{animation:arcDoorReveal .82s .14s ease backwards}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door:is(.arc-door-awaiting,.arc-door-arriving):is(:hover,:focus-visible,:active,.is-entering) .arc-door-leaf{animation:none;transform:rotateY(-73deg)}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door:is(.arc-door-awaiting,.arc-door-arriving):is(:hover,:focus-visible,:active,.is-entering) .arc-door-network{animation:none;opacity:1}
+@media(prefers-reduced-motion:reduce){#projectIntro20261219[data-project="arc"] .arc-door-leaf,#projectIntro20261219[data-project="arc"] .arc-door-network{animation:none!important;transition:none!important}}

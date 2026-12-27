@@ -81,9 +81,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 if(document.documentElement.dataset.labPage!=='arc')return;
 const dialog=document.getElementById('projectIntro20261219');
 if(!dialog)return;
+let arrivalObserver=null;
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node};
 function mount(){
-  if(!dialog.open||dialog.dataset.project!=='arc')return;
+  if(!dialog.open||dialog.dataset.project!=='arc'){arrivalObserver?.disconnect();arrivalObserver=null;return;}
   const existing=dialog.querySelector(':scope > .arc-knowledge-door');
   if(existing)return;
   const intro=dialog.querySelector(':scope > p:not(.project-distinction)');
@@ -98,6 +99,14 @@ function mount(){
   const copy=el('span',null,'arc-door-copy');
   copy.append(el('span',en?'There is still so much we do not know.':'세상에는 아직 모르는 것이 많습니다.','arc-door-line'),el('span',en?'Where shall we begin?':'어디부터 알아볼까요?','arc-door-question'),el('span',en?'Enter the atlas →':'들어가기 · Enter →','arc-door-enter'));
   a.append(scene,copy);intro.after(a);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const reveal=()=>{a.classList.remove('arc-door-awaiting');a.classList.add('arc-door-arriving')};
+    if(typeof IntersectionObserver==='function'){
+      a.classList.add('arc-door-awaiting');arrivalObserver?.disconnect();
+      arrivalObserver=new IntersectionObserver(items=>{if(items.some(item=>item.isIntersecting)){arrivalObserver?.disconnect();arrivalObserver=null;reveal()}},{root:dialog,threshold:.25});
+      arrivalObserver.observe(scene);
+    }else reveal();
+  }
   a.addEventListener('click',event=>{
     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     event.preventDefault();if(a.classList.contains('is-entering'))return;a.classList.add('is-entering');setTimeout(()=>location.assign(a.href),220);

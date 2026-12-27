@@ -158,3 +158,36 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open]>.arc-quick-tools .arc-side-panel{bottom:calc(145px + env(safe-area-inset-bottom))!important}
 @media(min-width:1350px){html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open]>.arc-quick-tools .arc-side-panel{top:76px!important;bottom:auto!important;width:clamp(126px,calc((100vw - 1060px)/2 - 20px),170px)!important;max-height:calc(100dvh - 221px)!important;border:none!important;border-left:1px solid #e8e3ee!important;border-radius:0!important;box-shadow:none!important;padding:6px 4px 6px 9px!important}html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open]>.arc-quick-tools .arc-side-group a{min-height:30px!important;padding:4px 1px!important}}
 @media(max-width:600px){html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open]>.arc-quick-tools .arc-side-group a{min-height:44px!important}html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open]>.arc-quick-tools .arc-quick-bar{gap:4px!important}html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open]>.arc-quick-tools button{min-width:70px!important}}
+/* ARC knowledge doorway — scoped to ARC's existing introduction; no logo or copy changes. */
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door{
+ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:17px 12px 20px;
+ margin:17px 0 20px; border:1px solid #dfe6f2; border-radius:14px; background:#fbfcff; text-align:center;
+ text-decoration:none!important; color:#293854; font:inherit; cursor:pointer; overflow:hidden;
+}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door:is(:hover,:focus-visible,:active,.is-entering){border-color:#9aafdf;background:#f5f8ff}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door:focus-visible{outline:2px solid #496cc5;outline-offset:3px}
+#projectIntro20261219[data-project="arc"] .arc-door-scene{position:relative;display:block;width:156px;height:141px;perspective:520px;pointer-events:none}
+#projectIntro20261219[data-project="arc"] .arc-door-floor{position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:#ced7e5}
+#projectIntro20261219[data-project="arc"] .arc-door-frame{position:absolute;left:41px;top:10px;width:76px;height:128px;border:1px solid #496cc5;background:#edf2ff;perspective:360px;border-radius:2px 2px 0 0}
+#projectIntro20261219[data-project="arc"] .arc-door-network{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.7;transition:opacity .22s ease}
+#projectIntro20261219[data-project="arc"] .arc-door-leaf{position:absolute;inset:0;display:block;border:1px solid #496cc5;border-radius:2px 2px 0 0;box-sizing:border-box;background:#fff;transform-origin:left center;transform:rotateY(-30deg);transition:transform .25s cubic-bezier(.2,.7,.2,1);box-shadow:1px 1px 5px #496cc50c}
+#projectIntro20261219[data-project="arc"] .arc-door-knob{position:absolute;right:9px;top:62px;width:5px;height:5px;border-radius:50%;background:#496cc5}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door:is(:hover,:focus-visible,:active,.is-entering) .arc-door-leaf{transform:rotateY(-73deg)}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door:is(:hover,:focus-visible,:active,.is-entering) .arc-door-network{opacity:1}
+#projectIntro20261219[data-project="arc"] .arc-door-copy{display:grid;gap:4px;max-width:100%;pointer-events:none}
+#projectIntro20261219[data-project="arc"] .arc-door-line{font-size:14px;font-weight:500;line-height:1.5;color:#273957}
+#projectIntro20261219[data-project="arc"] .arc-door-question{font-size:12px;color:#616e83;line-height:1.5}
+#projectIntro20261219[data-project="arc"] .arc-door-enter{display:block;font-size:13px;line-height:1.5;color:#3659a7;font-weight:600;margin-top:4px}
+@media(max-width:480px){#projectIntro20261219[data-project="arc"] .arc-knowledge-door{margin:14px 0 18px;padding:14px 10px 16px;gap:8px}}
+@media(prefers-reduced-motion:reduce){#projectIntro20261219[data-project="arc"] .arc-door-leaf,#projectIntro20261219[data-project="arc"] .arc-door-network{transition:none}}
+
+/* On first appearance, the door opens just a little by itself. */
+@keyframes arcDoorArrival{from{transform:rotateY(0deg)}to{transform:rotateY(-30deg)}}
+@keyframes arcDoorReveal{from{opacity:.2}to{opacity:.7}}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door.arc-door-awaiting .arc-door-leaf{transform:rotateY(0deg)}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door.arc-door-awaiting .arc-door-network{opacity:.2}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door.arc-door-arriving .arc-door-leaf{animation:arcDoorArrival .82s .14s cubic-bezier(.22,.7,.23,1) backwards}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door.arc-door-arriving .arc-door-network{animation:arcDoorReveal .82s .14s ease backwards}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door:is(.arc-door-awaiting,.arc-door-arriving):is(:hover,:focus-visible,:active,.is-entering) .arc-door-leaf{animation:none;transform:rotateY(-73deg)}
+#projectIntro20261219[data-project="arc"] .arc-knowledge-door:is(.arc-door-awaiting,.arc-door-arriving):is(:hover,:focus-visible,:active,.is-entering) .arc-door-network{animation:none;opacity:1}
+@media(prefers-reduced-motion:reduce){#projectIntro20261219[data-project="arc"] .arc-door-leaf,#projectIntro20261219[data-project="arc"] .arc-door-network{animation:none!important;transition:none!important}}

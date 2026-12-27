@@ -67,3 +67,14 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 #oopsChoice:has(.founder-closed) .entry-work-preview p{margin-block:4px!important;line-height:1.45!important}
 #oopsChoice:has(.founder-closed) .oops-choice-options{row-gap:12px!important}
 @media(max-width:899px),(pointer:coarse){html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice.has-founder-letter[data-theme="white"][open]:has(.founder-closed) .choice-layout{gap:10px!important;padding-top:clamp(36px,6vh,58px)!important;padding-bottom:12px!important}}
+
+/* A small, self-deprecating smile in the founder's opening line. */
+#oopsChoice .founder-witty-face{display:inline-block;width:1.6em;height:1.5em;max-width:none;vertical-align:-.35em;overflow:visible}
+#oopsChoice .founder-witty-head,#oopsChoice .founder-witty-eyes,#oopsChoice .founder-witty-sweat{transform-box:fill-box;transform-origin:center}
+#oopsChoice .founder-animate .founder-witty-head{animation:founder-witty-wiggle 4.8s 1.4s 2 both}
+#oopsChoice .founder-animate .founder-witty-eyes{animation:founder-witty-blink 4.8s 1.4s 2 both}
+#oopsChoice .founder-animate .founder-witty-sweat{animation:founder-witty-drop 4.8s 1.4s 2 both}
+@keyframes founder-witty-wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-9deg)}82%{transform:rotate(7deg)}92%{transform:rotate(0)}}
+@keyframes founder-witty-blink{0%,68%,76%,100%{transform:scaleY(1)}72%{transform:scaleY(.15)}}
+@keyframes founder-witty-drop{0%,58%,100%{opacity:1;transform:translateY(0)}75%{opacity:.7;transform:translateY(4px)}84%{opacity:0;transform:translateY(5px)}85%{opacity:0;transform:translateY(0)}96%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#oopsChoice .founder-witty-face,#oopsChoice .founder-witty-face *{animation:none!important;transform:none!important}}

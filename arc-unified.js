@@ -91,8 +91,8 @@ function mount(){
   if(!intro)return;
   const en=dialog.querySelector('[data-lang=en]')?.getAttribute('aria-pressed')==='true';
   const a=el('a',null,'arc-knowledge-door');
-  a.href='./knowledge.html';
-  a.setAttribute('aria-label',en?'Enter the knowledge atlas':'아크 지식 탐색으로 들어가기');
+  a.href=en?'./research.html?lang=en':'./research.html';
+  a.setAttribute('aria-label',en?'Enter ARC research':'아크 리서치로 들어가기');
   const scene=el('span',null,'arc-door-scene');
   scene.setAttribute('aria-hidden','true');
   scene.innerHTML='<span class="arc-door-floor"></span><span class="arc-door-frame"><svg class="arc-door-network" viewBox="0 0 76 124" focusable="false" aria-hidden="true"><g fill="none" stroke="#a4b7e6" stroke-width="1"><path d="M18 21L51 35L30 61L57 83L25 105M18 21L30 61L25 105M51 35L57 83 M17 79L30 61L57 83"/></g><g fill="#496cc5"><circle cx="18" cy="21" r="2.6"/><circle cx="51" cy="35" r="3"/><circle cx="30" cy="61" r="3.1"/><circle cx="57" cy="83" r="2.5"/><circle cx="25" cy="105" r="2.6"/><circle cx="17" cy="79" r="2.3"/></g></svg><span class="arc-door-leaf"><span class="arc-door-knob"></span></span></span>';

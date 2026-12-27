@@ -4,9 +4,10 @@ const dialog=document.getElementById('oopsChoice'), layout=dialog?.querySelector
 if(!layout||!document.documentElement.classList.contains('arc-choice-entry')||new URLSearchParams(location.search).has('projectsPreview')||document.documentElement.matches('.arc-gallery-study,.arc-refined-study'))return;
 const slot=document.createElement('section');slot.className='founder-letter-slot';slot.setAttribute('aria-label','이곳을 만든 사람이 건네는 편지');
 const star='<svg class="founder-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M19 3L20 35M4 12L35 29M7 33L33 5M4 24L37 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const smile='<svg class="founder-witty-face" viewBox="0 0 30 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="founder-witty-head"><circle cx="12" cy="14" r="10.5"/><g class="founder-witty-eyes"><path d="M8 10.5v2m8-2v2"/></g><path d="M7.5 16.5q4.5 6 9 0"/></g><path class="founder-witty-sweat" d="M25 3c-1.2 2-3 4.1-3 5.7a3 3 0 0 0 6 0C28 7.1 26.2 5 25 3Z" fill="#a9d9ed" stroke-width="1"/></svg>';
 const copy={
 ko:{title:'이곳을 만든 사람이 건네는 편지',close:'다 읽었어요',reopen:'편지 다시 읽기',sign:'이곳을 만들어가는 사람으로부터.',paragraphs:[
-'한 사람의 지적 허영심에서 시작되었으나, 조금씩 쓸모 있는 공간이 되어가는 중입니다.',
+'한 사람의 지적 허영심에서 시작되었으나, 조금씩 쓸모 있는 공간이 되어가는 중입니다.&nbsp;'+smile,
 '역설적이게도, 이곳은 화면 너머의 경험을 지향하는 공간입니다.',
 '디지털의 가능성과 한계를 탐구하는 동시에 우리가 직접 보고, 듣고, 만지고, 느끼는 경험의 가치를 중요하게 생각합니다.',
 '이곳을 둘러보다 문득 붓을 들어보고 싶어지거나, 가까운 박물관에 가보고 싶어졌으면 좋겠습니다.',
@@ -15,7 +16,7 @@ ko:{title:'이곳을 만든 사람이 건네는 편지',close:'다 읽었어요'
 '이곳에 오래 머무르는 것보다 이곳에서 발견한 무언가를 가지고 각자의 삶으로 돌아가는 일이 더 중요하다고 생각합니다.',
 '화면에서의 발견이 <span class="founder-highlight">화면 너머의 경험</span>으로 이어지기를.']},
 en:{title:'A letter from the person who made this place',close:'Finished reading',reopen:'Read the letter again',sign:'From the person still making this place.',paragraphs:[
-'What began with one person’s intellectual vanity is gradually becoming a place of genuine usefulness.',
+'What began with one person’s intellectual vanity is gradually becoming a place of genuine usefulness.&nbsp;'+smile,
 'Paradoxically, this is a place for experiences beyond the screen.',
 'We explore the possibilities and limits of the digital world, while valuing what we can see, hear, touch and feel firsthand.',
 'May a moment here inspire you to pick up a brush or visit a nearby museum.',

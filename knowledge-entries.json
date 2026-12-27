@@ -2,15 +2,230 @@
   "version": "2026-12-28",
   "notes": "교과서·전문기관 자료를 기반으로 작성한 입문용 요약. 연결선은 탐색을 위한 편집상 연관이며 인과관계·치료 효과·검증된 온톨로지를 의미하지 않는다.",
   "entries": {
-    "A01.1.1.1": {"en":"DNA structure","field":"생물학","summary":"DNA는 뉴클레오타이드가 연결된 두 가닥이 상보적 염기쌍을 이루는 이중나선 구조이다. 염기 서열에는 유전 정보가 저장된다.","question":"DNA의 상보적인 염기쌍은 복제와 어떤 관계가 있을까?","source":{"label":"OpenStax Biology 2e · 14.2","url":"https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"},"related":[{"id":"A01.1.1.2","label":"구조와 복제"},{"id":"A01.1.5","label":"유전 정보의 조절"}]},
-    "A01.1.3.1": {"en":"Phospholipid","field":"화학 · 생물학","summary":"인지질은 친수성 머리와 소수성 부분을 함께 가진 지질로, 물이 있는 환경에서 이중층을 형성해 세포막의 주요 골격이 된다.","question":"인지질의 극성 차이가 막 형성에 왜 중요할까?","source":{"label":"OpenStax Biology 2e · 5.1","url":"https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"},"related":[{"id":"A01.1.3.5","label":"막의 선택적 물질 이동"},{"id":"A01.6.1.1","label":"막과 전기화학적 기울기"}]},
-    "A01.1.4": {"field":"화학 · 생물학","summary":"대사는 세포 내 물질의 합성과 분해가 연결된 화학 반응들의 총체다. 여러 대사 경로는 에너지 전달과 생체 분자의 변환을 조절한다.","question":"해당과정과 산화적 인산화에서 에너지는 어떤 형태로 전달될까?","source":{"label":"OpenStax Biology 2e · Chapter 7","url":"https://openstax.org/books/biology-2e/pages/7-chapter-summary"},"related":[{"id":"A01.1.4.1","label":"포도당의 분해"},{"id":"A01.1.4.3","label":"ATP 생성 경로"}]},
-    "A01.6.1.1": {"en":"Membrane potential","field":"화학 · 생리학","summary":"막전위는 세포막 안팎의 전위차로, 이온의 농도 차이와 막의 선택적 투과성에 영향을 받는다.","question":"이온 농도 차이와 막 투과성이 막전위를 어떻게 함께 결정할까?","source":{"label":"OpenStax Biology 2e · 35.2","url":"https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"},"related":[{"id":"A01.6.1.2","label":"신경 신호와 전압 변화"},{"id":"A01.1.3.1","label":"세포막의 분자 구조"}]},
-    "A01.6.1.3": {"en":"Synapse","field":"생물학 · 신경과학","summary":"시냅스는 뉴런이 다른 세포에 신호를 전달하는 접점이다. 화학 시냅스에서는 신경전달물질이, 전기 시냅스에서는 이온의 직접적 이동이 중요한 역할을 한다.","question":"화학 시냅스와 전기 시냅스에서 신호 전달 방식은 어떻게 다를까?","source":{"label":"OpenStax Biology 2e · 35.2","url":"https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"},"related":[{"id":"A01.6.1.4","label":"화학적 신호 전달"},{"id":"A01.8.3.5","label":"신호 전달의 변화"}]},
-    "A01.8.3": {"field":"심리학 · 인지과학","summary":"기억은 정보를 부호화하고 일정 시간 유지한 뒤 다시 인출하는 과정과 관련된다. 지식·사건·기술을 기억하는 여러 방식이 있다.","question":"사실을 아는 기억과 직접 경험한 사건을 기억하는 것은 어떻게 다를까?","source":{"label":"OpenStax Psychology 2e · 8.1","url":"https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions"},"related":[{"id":"A01.8.3.5","label":"신경생물학적 관점"},{"id":"A05.7.1","label":"기억을 다루는 재활 영역"}]},
-    "A01.8.3.5": {"en":"Synaptic plasticity","field":"신경과학 · 심리학","summary":"시냅스 가소성은 활동과 경험에 따라 시냅스의 전달 효율이 달라지는 현상이다. 학습과 기억을 설명하는 신경생물학적 기전 중 하나로 연구된다.","question":"신경 활동에 따른 전달 효율 변화와 학습을 어떻게 연결해 연구할 수 있을까?","source":{"label":"OpenStax Psychology 2e · 8.2","url":"https://openstax.org/books/psychology-2e/pages/8-2-parts-of-the-brain-involved-with-memory"},"related":[{"id":"A01.6.1.3","label":"신경세포 사이의 접점"},{"id":"A01.8.3","label":"기억의 신경 기전"}]},
-    "A01.7.1": {"field":"의학 · 생물학","summary":"선천면역은 병원체와 손상에 비교적 신속하게 대응하는 방어 체계다. 물리적 장벽, 식세포, 보체 등 여러 구성 요소가 관여한다.","question":"선천면역의 초기 반응은 적응면역의 활성화와 어떻게 연결될까?","source":{"label":"OpenStax Biology 2e · 42.1","url":"https://openstax.org/books/biology-2e/pages/42-1-innate-immune-response"},"related":[{"id":"A01.7.2","label":"면역 체계의 상호작용"},{"id":"A01.7.3","label":"초기 방어 반응"}]},
-    "A01.7.2": {"field":"의학 · 생물학","summary":"적응면역은 특정 항원을 인식하는 림프구를 통해 반응한다. B세포와 T세포는 서로 다른 역할을 하며 면역기억 형성에 관여한다.","question":"B세포와 T세포의 역할은 어떻게 구별될까?","source":{"label":"OpenStax Biology 2e · 42.2","url":"https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"},"related":[{"id":"A01.7.2.5","label":"과거 노출에 대한 반응"},{"id":"A01.7.1","label":"초기 방어와의 상호작용"}]},
-    "A04.1.7.1": {"en":"Art therapy","field":"심리학 · 예술 · 임상","summary":"미술치료는 전문적인 치료 관계 안에서 미술 활동과 창작 과정, 심리학적 이해를 활용하는 실천 분야이다. 일반적 미술 활동과 구분되며 목표·대상·윤리·근거를 별도로 검토해야 한다.","question":"같은 미술 활동도 치료적 맥락에서 어떤 점이 달라지는가?","source":{"label":"American Art Therapy Association · About Art Therapy","url":"https://arttherapy.org/about-art-therapy/"},"related":[{"id":"A04.1.7","label":"예술 기반 치료의 분류"},{"id":"A03.8","label":"평가와 치료 계획의 탐구"}]}
+    "A01.1.1.1": {
+      "en": "DNA structure",
+      "field": "생물학",
+      "summary": "DNA는 뉴클레오타이드가 연결된 두 가닥이 상보적 염기쌍을 이루는 이중나선 구조이다. 염기 서열에는 유전 정보가 저장된다.",
+      "question": "DNA의 상보적인 염기쌍은 복제와 어떤 관계가 있을까?",
+      "source": {
+        "label": "OpenStax Biology 2e · 14.2",
+        "url": "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing",
+        "access": "무료 열람",
+        "license": "CC BY-NC-SA 4.0 (도서 본문)",
+        "licenseUrl": "https://openstax.org/books/biology-2e/pages/preface"
+      },
+      "related": [
+        {
+          "id": "A01.1.1.2",
+          "label": "구조와 복제"
+        },
+        {
+          "id": "A01.1.5",
+          "label": "유전 정보의 조절"
+        }
+      ]
+    },
+    "A01.1.3.1": {
+      "en": "Phospholipid",
+      "field": "화학 · 생물학",
+      "summary": "인지질은 친수성 머리와 소수성 부분을 함께 가진 지질로, 물이 있는 환경에서 이중층을 형성해 세포막의 주요 골격이 된다.",
+      "question": "인지질의 극성 차이가 막 형성에 왜 중요할까?",
+      "source": {
+        "label": "OpenStax Biology 2e · 5.1",
+        "url": "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure",
+        "access": "무료 열람",
+        "license": "CC BY-NC-SA 4.0 (도서 본문)",
+        "licenseUrl": "https://openstax.org/books/biology-2e/pages/preface"
+      },
+      "related": [
+        {
+          "id": "A01.1.3.5",
+          "label": "막의 선택적 물질 이동"
+        },
+        {
+          "id": "A01.6.1.1",
+          "label": "막과 전기화학적 기울기"
+        }
+      ]
+    },
+    "A01.1.4": {
+      "field": "화학 · 생물학",
+      "summary": "대사는 세포 내 물질의 합성과 분해가 연결된 화학 반응들의 총체다. 여러 대사 경로는 에너지 전달과 생체 분자의 변환을 조절한다.",
+      "question": "해당과정과 산화적 인산화에서 에너지는 어떤 형태로 전달될까?",
+      "source": {
+        "label": "OpenStax Biology 2e · Chapter 7",
+        "url": "https://openstax.org/books/biology-2e/pages/7-chapter-summary",
+        "access": "무료 열람",
+        "license": "CC BY-NC-SA 4.0 (도서 본문)",
+        "licenseUrl": "https://openstax.org/books/biology-2e/pages/preface"
+      },
+      "related": [
+        {
+          "id": "A01.1.4.1",
+          "label": "포도당의 분해"
+        },
+        {
+          "id": "A01.1.4.3",
+          "label": "ATP 생성 경로"
+        }
+      ]
+    },
+    "A01.6.1.1": {
+      "en": "Membrane potential",
+      "field": "화학 · 생리학",
+      "summary": "막전위는 세포막 안팎의 전위차로, 이온의 농도 차이와 막의 선택적 투과성에 영향을 받는다.",
+      "question": "이온 농도 차이와 막 투과성이 막전위를 어떻게 함께 결정할까?",
+      "source": {
+        "label": "OpenStax Biology 2e · 35.2",
+        "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate",
+        "access": "무료 열람",
+        "license": "CC BY-NC-SA 4.0 (도서 본문)",
+        "licenseUrl": "https://openstax.org/books/biology-2e/pages/preface"
+      },
+      "related": [
+        {
+          "id": "A01.6.1.2",
+          "label": "신경 신호와 전압 변화"
+        },
+        {
+          "id": "A01.1.3.1",
+          "label": "세포막의 분자 구조"
+        }
+      ]
+    },
+    "A01.6.1.3": {
+      "en": "Synapse",
+      "field": "생물학 · 신경과학",
+      "summary": "시냅스는 뉴런이 다른 세포에 신호를 전달하는 접점이다. 화학 시냅스에서는 신경전달물질이, 전기 시냅스에서는 이온의 직접적 이동이 중요한 역할을 한다.",
+      "question": "화학 시냅스와 전기 시냅스에서 신호 전달 방식은 어떻게 다를까?",
+      "source": {
+        "label": "OpenStax Biology 2e · 35.2",
+        "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate",
+        "access": "무료 열람",
+        "license": "CC BY-NC-SA 4.0 (도서 본문)",
+        "licenseUrl": "https://openstax.org/books/biology-2e/pages/preface"
+      },
+      "related": [
+        {
+          "id": "A01.6.1.4",
+          "label": "화학적 신호 전달"
+        },
+        {
+          "id": "A01.8.3.5",
+          "label": "신호 전달의 변화"
+        }
+      ]
+    },
+    "A01.8.3": {
+      "field": "심리학 · 인지과학",
+      "summary": "기억은 정보를 부호화하고 일정 시간 유지한 뒤 다시 인출하는 과정과 관련된다. 지식·사건·기술을 기억하는 여러 방식이 있다.",
+      "question": "사실을 아는 기억과 직접 경험한 사건을 기억하는 것은 어떻게 다를까?",
+      "source": {
+        "label": "OpenStax Psychology 2e · 8.1",
+        "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions",
+        "access": "무료 열람",
+        "license": "CC BY-NC-SA 4.0 (도서 본문)",
+        "licenseUrl": "https://openstax.org/books/psychology-2e/pages/preface"
+      },
+      "related": [
+        {
+          "id": "A01.8.3.5",
+          "label": "신경생물학적 관점"
+        },
+        {
+          "id": "A05.7.1",
+          "label": "기억을 다루는 재활 영역"
+        }
+      ]
+    },
+    "A01.8.3.5": {
+      "en": "Synaptic plasticity",
+      "field": "신경과학 · 심리학",
+      "summary": "시냅스 가소성은 활동과 경험에 따라 시냅스의 전달 효율이 달라지는 현상이다. 학습과 기억을 설명하는 신경생물학적 기전 중 하나로 연구된다.",
+      "question": "신경 활동에 따른 전달 효율 변화와 학습을 어떻게 연결해 연구할 수 있을까?",
+      "source": {
+        "label": "OpenStax Psychology 2e · 8.2",
+        "url": "https://openstax.org/books/psychology-2e/pages/8-2-parts-of-the-brain-involved-with-memory",
+        "access": "무료 열람",
+        "license": "CC BY-NC-SA 4.0 (도서 본문)",
+        "licenseUrl": "https://openstax.org/books/psychology-2e/pages/preface"
+      },
+      "related": [
+        {
+          "id": "A01.6.1.3",
+          "label": "신경세포 사이의 접점"
+        },
+        {
+          "id": "A01.8.3",
+          "label": "기억의 신경 기전"
+        }
+      ]
+    },
+    "A01.7.1": {
+      "field": "의학 · 생물학",
+      "summary": "선천면역은 병원체와 손상에 비교적 신속하게 대응하는 방어 체계다. 물리적 장벽, 식세포, 보체 등 여러 구성 요소가 관여한다.",
+      "question": "선천면역의 초기 반응은 적응면역의 활성화와 어떻게 연결될까?",
+      "source": {
+        "label": "OpenStax Biology 2e · 42.1",
+        "url": "https://openstax.org/books/biology-2e/pages/42-1-innate-immune-response",
+        "access": "무료 열람",
+        "license": "CC BY-NC-SA 4.0 (도서 본문)",
+        "licenseUrl": "https://openstax.org/books/biology-2e/pages/preface"
+      },
+      "related": [
+        {
+          "id": "A01.7.2",
+          "label": "면역 체계의 상호작용"
+        },
+        {
+          "id": "A01.7.3",
+          "label": "초기 방어 반응"
+        }
+      ]
+    },
+    "A01.7.2": {
+      "field": "의학 · 생물학",
+      "summary": "적응면역은 특정 항원을 인식하는 림프구를 통해 반응한다. B세포와 T세포는 서로 다른 역할을 하며 면역기억 형성에 관여한다.",
+      "question": "B세포와 T세포의 역할은 어떻게 구별될까?",
+      "source": {
+        "label": "OpenStax Biology 2e · 42.2",
+        "url": "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response",
+        "access": "무료 열람",
+        "license": "CC BY-NC-SA 4.0 (도서 본문)",
+        "licenseUrl": "https://openstax.org/books/biology-2e/pages/preface"
+      },
+      "related": [
+        {
+          "id": "A01.7.2.5",
+          "label": "과거 노출에 대한 반응"
+        },
+        {
+          "id": "A01.7.1",
+          "label": "초기 방어와의 상호작용"
+        }
+      ]
+    },
+    "A04.1.7.1": {
+      "en": "Art therapy",
+      "field": "심리학 · 예술 · 임상",
+      "summary": "미술치료는 전문적인 치료 관계 안에서 미술 활동과 창작 과정, 심리학적 이해를 활용하는 실천 분야이다. 일반적 미술 활동과 구분되며 목표·대상·윤리·근거를 별도로 검토해야 한다.",
+      "question": "같은 미술 활동도 치료적 맥락에서 어떤 점이 달라지는가?",
+      "source": {
+        "label": "American Art Therapy Association · About Art Therapy",
+        "url": "https://arttherapy.org/about-art-therapy/",
+        "access": "공개 열람",
+        "license": "재사용 허락 미확인 · 링크만 제공"
+      },
+      "related": [
+        {
+          "id": "A04.1.7",
+          "label": "예술 기반 치료의 분류"
+        },
+        {
+          "id": "A03.8",
+          "label": "평가와 치료 계획의 탐구"
+        }
+      ]
+    }
   }
 }

@@ -1,7 +1,0 @@
-# 2026-12-28 · Visual learning and reference archive
-
-- Preserve the existing 8-category / 48-phenomenon guide, its eight illustrations, original IDs, and six interactive experiments.
-- Connect the eight illustrated guide entries to the appropriate demo. The brightness contrast entry uses identical #808080 targets on black/white backgrounds; chromatic contrast uses the existing adjustable color experiment. Add a direct link for Poggendorff from the existing contents. No new phenomenon IDs or duplicated category.
-- Add three independent educational demos: Delboeuf (two ring radii), Café wall (row offset and mortar thickness), Necker cube (two interpretations of the same wireframe). Include reset, explicit reveal, Korean/English labels, optional fullscreen, and no automatic flashing or animation. Nine interactive modules cover ten catalog entries (brightness/chromatic contrast share a module); the other 38 entries remain in preparation. No clinical or psychophysical validation claimed.
-- Connect visual learning under COGNITO to the existing field guide and vision science. Add creator-selected Chef Nick (@chefnick) and 창용쌤의 수업서랍 to the LAB reference archive exactly once each; link Chef Nick from the food atlas as a content/creative reference, not an academic source.
-- Verification: static inline-JS syntax, 48 unique IDs and link targets, reference deduplication, and JavaScript logic for the three new demos with a simulated DOM. Browser rendering and perceptual effect validation remain pending.

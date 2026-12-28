@@ -156,13 +156,6 @@ html[data-lab-page=lab] .fragment-disassembled svg .fragment-piece{animation:non
 html[data-lab-page=lab] .fragment-disassembled svg .fragment-core{opacity:0}
 @media(prefers-reduced-motion:reduce){html[data-lab-page=lab] .fragment-disassembled svg .fragment-piece{transition:none}}
 
-/* Visible primary project marks above the organization diagram. */
-html[data-lab-page=lab] #lab-primary-projects{width:min(100%,1100px);margin:16px auto 22px;padding:0 clamp(12px,3vw,24px);box-sizing:border-box}
-html[data-lab-page=lab] #lab-primary-projects .lab-gallery-focus-group{margin:0}
-html[data-lab-page=lab] #lab-primary-projects .lab-gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-html[data-lab-page=lab] #lab-primary-projects .lab-gallery-mark{min-height:116px}
-@media(max-width:650px){html[data-lab-page=lab] #lab-primary-projects .lab-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html[data-lab-page=lab] #lab-primary-projects .lab-gallery-mark{min-height:104px}}
-
 /* Primary nodes and rows retain their established project colors. */
 html[data-lab-page=lab] #lab-organization .tree-node[data-org-node=cognito] .hit{stroke:#7050AE}
 html[data-lab-page=lab] #lab-organization .tree-node[data-org-node=seem] .hit{stroke:#468b86}

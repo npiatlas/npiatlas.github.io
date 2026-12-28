@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PAGES = (
     "index.html", "lab/index.html", "lab.html", "research.html",
     "cognitive-science.html", "perception-science.html", "vision-science.html",
-    "preview.html", "imagine-preview.html", "seem-guide.html",
+    "preview.html", "imagine-preview.html", "seem-guide.html", "vision-experiments.html",
     "future.html", "essays.html", "essay-admin.html",
     "about-chaewon.html", "app-map.html",
 )

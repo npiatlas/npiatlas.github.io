@@ -54,11 +54,11 @@ function quickNavigation(host,entryMode=false){
  else section(T('주요 탐색','Explore'),[[T('ARC 진입 화면','ARC home'),home],[T('국제 분류','Classification'),guide+'?view=standards'],[T('삶의 기회','Local opportunities'),guide+'?view=life'],[T('시각적 학습','Visual learning'),guide+'?view=grammar']]);
  section(T('개인','Personal'),[[T('개인 공간','Private room'),document.documentElement.dataset.labPage==='lab'?'#lab-private-entry':base+'lab/index.html?private=1']]);section(T('삶의 기본','Everyday essentials'),foundationLinks.map(([ko,eng,id])=>[T(ko,eng),(!entryMode&&location.pathname.endsWith('arc-guide.html')&&new URLSearchParams(location.search).get('view')==='life'?'':guide+'?view=life')+'#life-'+id]));
  const toggle=E('button',T('목차','Menu'),'arc-quick-toggle'),top=E('button',T('↑ 맨 위','↑ Top'),'arc-quick-top');toggle.type=top.type='button';toggle.setAttribute('aria-controls',panel.id);top.setAttribute('aria-label',T('맨 위로 이동','Go to top'));
- const wide=matchMedia('(min-width:1350px)');let open=entryMode&&wide.matches;
+ const wide=matchMedia('(min-width:1350px)');let open=false;
  function setOpen(v){open=v;panel.hidden=!v;toggle.setAttribute('aria-expanded',String(v));toggle.textContent=v?T('목차 닫기','Close menu'):T('목차','Menu')}
  setOpen(open);toggle.onclick=()=>setOpen(!open);top.onclick=()=>{topNow(host);if(!wide.matches)setOpen(false)};
  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();setOpen(false);toggle.focus()}});
- panel.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const href=a.getAttribute('href');if(href?.startsWith('#')){const target=document.getElementById(href.slice(1));if(target){e.preventDefault();if(target.id==='lab-private-entry'){setOpen(false);target.click();return}target.scrollIntoView({block:'start',behavior:'instant'});if(!wide.matches)setOpen(false)}}});
+ panel.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const href=a.getAttribute('href');if(href?.startsWith('#')){const target=document.getElementById(href.slice(1));if(target){e.preventDefault();if(target.id==='lab-private-entry'){setOpen(false);target.click();return}target.scrollIntoView({block:'start',behavior:'instant'});setOpen(false)}}});
  const resize=()=>{if(!wide.matches)setOpen(false)};if(wide.addEventListener)wide.addEventListener('change',resize);else wide.addListener?.(resize);
  bar.append(toggle,top);shell.append(panel,bar);host.append(shell);
  // The original entry language control may switch labels without navigation.

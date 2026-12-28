@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko" data-lab-page="seem-app">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8f7"><title>SEEM · COGNITO Visual</title>
+<link rel="stylesheet" href="./seem-app.css?v=1">
+<script src="./seem-app-data.js?v=1" defer></script><script src="./seem-app.js?v=1" defer></script>
+</head>
+<body>
+<header class="app-header">
+ <a class="brand" href="./seem-app.html" aria-label="SEEM">
+  <svg class="brand-mark" viewBox="0 0 90 72" aria-hidden="true"><g fill="#468b86"><path transform="translate(25 57) rotate(-30)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/><path transform="translate(65 57) rotate(-150)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/><path transform="translate(45 14) rotate(90)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/></g></svg>
+  <span><strong>SEEM</strong><small>COGNITO Visual</small></span>
+ </a>
+ <nav class="main-nav" aria-label="Navigation">
+  <button type="button" class="nav-item" data-view="lab" aria-current="page" data-ko="체험" data-en="Experiments">체험</button>
+  <button type="button" class="nav-item" data-view="atlas" data-ko="도감" data-en="Atlas">도감</button>
+  <button type="button" class="nav-item" data-view="saved" data-ko="저장" data-en="Saved">저장</button>
+ </nav>
+ <div class="header-tools"><button id="language" type="button" aria-label="Switch language">EN</button><a href="./study.html?field=seem" class="back" aria-label="SEEM research">LAB</a></div>
+</header>
+<main class="app-main">
+ <section id="lab-view" class="view lab-view" aria-labelledby="lab-title">
+  <div class="page-top"><div><p class="eyebrow" data-ko="시지각 · 착시" data-en="Visual perception · Illusions">시지각 · 착시</p><h1 id="lab-title" data-ko="보이는 것과 실제" data-en="Appearance and reality">보이는 것과 실제</h1></div><span class="dev-note" data-ko="개발 미리보기" data-en="Development preview">개발 미리보기</span></div>
+  <div class="workbench">
+   <aside class="experiment-sidebar"><h2 data-ko="직접 체험" data-en="Explore">직접 체험</h2><div id="experiment-nav" class="experiment-nav"></div></aside>
+   <article id="experiment-panel" class="experiment-panel" aria-labelledby="experiment-title">
+    <div class="experiment-heading"><div><p id="experiment-category" class="eyebrow"></p><h2 id="experiment-title"></h2><p id="experiment-description" class="muted"></p></div><button id="save-experiment" class="save-btn" type="button" aria-pressed="false" aria-label="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span id="save-label"></span></button></div>
+    <div id="stimulus" class="stimulus" role="img" aria-label=""></div>
+    <p id="stimulus-note" class="stimulus-note"></p>
+    <div id="controls" class="controls"></div>
+    <div class="action-row"><button id="reveal" type="button" class="primary" data-ko="실제 값 확인" data-en="Reveal actual values">실제 값 확인</button><button id="reset" type="button" class="secondary" data-ko="초기화" data-en="Reset">초기화</button></div>
+    <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+    <div class="explanation"><h3 data-ko="무엇을 관찰할까?" data-en="What to observe?">무엇을 관찰할까?</h3><p id="principle"></p><p id="limit" class="muted"></p></div>
+    <details class="lesson"><summary data-ko="수업 활용 · 활동 초안" data-en="Classroom ideas · Draft">수업 활용 · 활동 초안</summary><div id="lesson-content"></div></details>
+    <div class="related-links"><a id="legacy-link" href="./seem-guide.html#contents" data-ko="기존 체험 보기" data-en="Open earlier experiment">기존 체험 보기</a><a href="./vision-science.html" data-ko="시지각 과학" data-en="Vision science">시지각 과학</a><a id="imagine-link" href="./imagine-preview.html?v=exploration-20261213#color-lab" data-ko="IMAGINE · 색과 창작" data-en="IMAGINE · color & creation">IMAGINE · 색과 창작</a></div>
+   </article>
+  </div>
+ </section>
+ <section id="atlas-view" class="view" aria-labelledby="atlas-title" hidden>
+  <div class="page-top"><div><p class="eyebrow">SEEM</p><h1 id="atlas-title" data-ko="시지각 도감" data-en="Visual perception atlas">시지각 도감</h1><p class="muted" data-ko="48개 원본 현상을 탐색하고, 구현된 체험을 열어 보세요." data-en="Explore the original 48 entries and open available experiences.">48개 원본 현상을 탐색하고, 구현된 체험을 열어 보세요.</p></div></div>
+  <div class="atlas-toolbar"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="현상 이름 검색" aria-label="현상 이름 검색"></label><select id="category" aria-label="분류"></select></div>
+  <p id="atlas-count" class="count" aria-live="polite"></p><div id="atlas-list" class="atlas-list"></div>
+ </section>
+ <section id="saved-view" class="view" aria-labelledby="saved-title" hidden>
+  <div class="page-top"><div><p class="eyebrow">SEEM</p><h1 id="saved-title" data-ko="저장한 현상" data-en="Saved phenomena">저장한 현상</h1><p class="muted" data-ko="저장 목록은 이 브라우저에만 보관됩니다." data-en="Saved entries are kept only in this browser.">저장 목록은 이 브라우저에만 보관됩니다.</p></div></div>
+  <div id="saved-list" class="atlas-list"></div>
+ </section>
+</main>
+<footer class="app-footer"><span>SEEM · COGNITO Visual</span><a href="./seem-guide.html#contents" data-ko="기존 48개 도감" data-en="Original 48-entry guide">기존 48개 도감</a><a href="./study.html?field=cognito" data-ko="COGNITO" data-en="COGNITO">COGNITO</a><span data-ko="학습용 체험 · 진단용 아님" data-en="Educational experience · not a diagnostic tool">학습용 체험 · 진단용 아님</span></footer>
+<noscript>이 앱의 체험 기능을 이용하려면 JavaScript가 필요합니다. / JavaScript is required to use the experiments.</noscript>
+</body>
+</html>

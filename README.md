@@ -20,7 +20,12 @@ An independent project exploring knowledge structures, relationships and human e
 
 | Area | Active source |
 | --- | --- |
-| ARC entry and experience | `index.html` |
+| ARC entry and experience | `index.html`, `arc-unified.js`, `assets/css/learning/entry.css` |
+| Learning entrances and design sketches | `learning-sketch.html` |
+| Critical inquiry and first principles | `civic-thinking.html`, `foundations-learning.html`, `assets/css/learning/inquiry.css` |
+| Subject learning | `math-learning.html`, `hanja-learning.html`, `finance-learning.html` |
+| Full classification map | `classification-map.html`, `arc-standards-data.js` |
+| Learning page styles | `assets/css/learning/base.css`, `components.css`, `overview.css` and the page-specific styles in the same directory |
 | LAB entry | `lab/index.html` |
 | Shared visual conventions | `lab-design.css` |
 | SEEM overview | `cognitive-science.html`, `cognitive-science.css`, `cognitive-science.js` |
@@ -32,7 +37,7 @@ An independent project exploring knowledge structures, relationships and human e
 | Writing | `essays.html`, `essay-admin.html`, `essay-common.js`, `essay-public.js`, `essay-admin.js`, `essay-style.css` |
 | Research and data | `research.html`, `taxonomy.json`, `concepts.json` |
 
-Historical-looking root files (such as `ARC_20261209.html`, `index 2.html`, `index-.html`, `index-14.html`, `index-2.html` and `imagine-test.html`) remain in place until internal references and external entry points are verified. This is an inventory, not a declaration that these files are unused.
+Historical-looking root files (such as `ARC_20261209.html`, `index 2.html`, `index-.html`, `index-14.html`, `index-2.html` and `imagine-test.html`) remain in place until internal references and external entry points are verified. This is an inventory, not a declaration that these files are unused. Dated `entry-preview-*.html` files are also candidates for a future archive review; do not delete until internal dependencies and published routes have been checked. The latest learning stylesheet extraction removes duplicated inline styles without removing existing public routes.
 
 Maintenance workflow: show design previews for approval before changing visual behavior; keep source-only refactoring separate from design changes; preserve existing assets and entry URLs; check source integrity, automated checks and deployment separately from browser verification. Do not consolidate CSS or JavaScript merely on the basis of similar selectors or function names.
 

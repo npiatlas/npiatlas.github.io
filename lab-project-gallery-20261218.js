@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const main=document.querySelector('main');if(!main||!window.LAB_PROJECT_GALLERY)return;
-const primaryIds=window.LAB_PROJECT_PRIORITIES?.primary||['cognito','seem','arc','material'];
+const primaryIds=window.LAB_PROJECT_PRIORITIES?.primary||['seem','cognito','arc','material'];
 const nextIds=window.LAB_PROJECT_PRIORITIES?.next||['dot','knot'];
 const longIds=window.LAB_PROJECT_PRIORITIES?.long||['imagine','island'];
 const groups=[

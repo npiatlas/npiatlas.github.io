@@ -66,7 +66,7 @@ function quickNavigation(host,entryMode=false){
 }
 function entry(){const d=$('#oopsChoice');const grid=$('.oops-choice-options',d||document);const st=$('.study-entry',grid||document);if(!document.documentElement.classList.contains('arc-choice-entry')||document.documentElement.matches('.arc-gallery-study,.arc-refined-study')||!grid||!st)return;const en=d.dataset.entryLang==='en';const navs=[...st.querySelectorAll('a.study-field')];const dir=st.querySelector('.study-directory-link');if(!navs.length)return;const typed=navs.map(a=>{const u=new URL(a.href,location.href), app=u.searchParams.has('project');return {a,app,key:u.searchParams.get(app?'project':'field')}});
 // Promote the existing learning project marks to the entrance, without duplicating them in the subject grid.
-const promoted=['cognito','seem'].map(key=>typed.find(x=>!x.app&&x.key===key)).filter(Boolean);
+const promoted=['seem','cognito'].map(key=>typed.find(x=>!x.app&&x.key===key)).filter(Boolean);
 if(promoted.length){const primary=E('div',null,'arc-entry-primary-learning');for(const {a,key} of promoted){a.style.setProperty('--study-color',key==='cognito'?'#7050AE':'#468b86');primary.append(a)}const lab=grid.querySelector(':scope > .lab-here-link');if(lab)lab.after(primary);else grid.prepend(primary)}
 // Keep the four active projects adjacent and put the editorial project after them.
 const material=grid.querySelector(':scope > .material-live'),essays=grid.querySelector(':scope > .essays-live');

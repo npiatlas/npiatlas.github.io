@@ -16,43 +16,52 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Apple SD Got
 .stage:focus-visible{outline:1px solid var(--iris);outline-offset:-4px}
 .words{width:min(94%,850px);text-align:center;font-size:clamp(17px,3.1vw,36px);font-weight:400;line-height:1.5;letter-spacing:-.045em;word-break:keep-all;overflow-wrap:anywhere;margin:0;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transition:top .45s ease}
 .words strong{color:var(--iris);font-weight:600}
-.stage.with-dolls .words{top:23%;font-size:clamp(16px,2.4vw,28px)}
+.stage.with-dolls .words{top:20%;font-size:clamp(16px,2.4vw,28px)}
 .stage .words.final{font-weight:500}
 .stage .words.quiet{font-size:clamp(15px,2.3vw,28px)}
-.dolls{position:absolute;top:63%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:flex-end;justify-content:center;gap:clamp(7px,2.2vw,28px);width:min(90%,550px);height:clamp(68px,44vh,142px);pointer-events:none}
-.dolls[hidden]{display:none}
-.doll{position:relative;isolation:isolate;height:var(--size);aspect-ratio:.65;flex:none;transform-origin:50% 90%;--cream:#fff4e6;--line:#fdfafa}
-.doll:nth-child(1){--size:92%;--dress:#8b85c4;--dark:#6860a5;--petal:#f5d4be}
-.doll:nth-child(2){--size:78%;--dress:#8bb3a6;--dark:#557f71;--petal:#f6e4b8}
-.doll:nth-child(3){--size:64%;--dress:#d698a6;--dark:#b06c83;--petal:#f5dfb6}
-.doll:nth-child(4){--size:49%;--dress:#a2b8d6;--dark:#6686ad;--petal:#f6e3b7}
-.doll-body{position:absolute;bottom:0;left:3%;width:94%;height:67%;background:var(--dress);border:1px solid var(--dark);border-radius:45% 45% 39% 39% / 48% 48% 36% 36%;z-index:1;box-shadow:inset -4px -3px 0 #00000007}
-.doll-head{position:absolute;top:0;left:18%;width:64%;height:48%;border-radius:49% 49% 43% 43%;background:var(--dress);border:1px solid var(--dark);z-index:2}
-.face{position:absolute;left:17%;top:16%;width:66%;height:66%;border-radius:50%;background:var(--cream);border:1px solid #cbaa9a4d;overflow:hidden}
-.face::before{content:"";position:absolute;top:-18%;left:7%;width:86%;height:35%;background:#91776a;border-radius:0 0 50% 50%;transform:rotate(-9deg)}
-.eyes{position:absolute;top:48%;left:28%;width:44%;height:8%;display:flex;justify-content:space-between}
-.eyes::before,.eyes::after{content:"";aspect-ratio:1;width:17%;border-radius:50%;background:#69586e}
-.mouth{position:absolute;left:42%;top:66%;width:16%;height:9%;border-bottom:1px solid #ad6b79;border-radius:0 0 50% 50%}
+.dolls{position:absolute;top:61%;left:50%;transform:translate(-50%,-50%);width:min(86%,520px);height:clamp(90px,48vh,152px);pointer-events:none;isolation:isolate}
+.dolls[hidden],.shell[hidden]{display:none}
+.shell{position:absolute;left:50%;top:50%;width:auto;height:var(--size);aspect-ratio:.67;transform:translate(-50%,-50%);transform-origin:center;--cream:#fff5e9}
+.shell:nth-child(1){--size:100%;--dress:#8d87c6;--dark:#6e64a7;--petal:#f6dbbf;z-index:5}
+.shell:nth-child(2){--size:83%;--dress:#93b7aa;--dark:#60877a;--petal:#f8e7bf;z-index:4}
+.shell:nth-child(3){--size:66%;--dress:#d39aa8;--dark:#a97085;--petal:#f7dfc0;z-index:3}
+.shell:nth-child(4){--size:52%;--dress:#a5bbd7;--dark:#708bb3;--petal:#f7e1bd;z-index:2}
+.shell:nth-child(5){--size:41%;--dress:#9b92c8;--dark:#6e64a7;--petal:#f7deb6;z-index:1}
+.part{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity}
+.part.top{clip-path:inset(0 0 48% 0)}
+.part.bottom{clip-path:inset(52% 0 0 0)}
+.doll-body{position:absolute;bottom:0;left:3%;width:94%;height:70%;background:var(--dress);border:1px solid var(--dark);border-radius:48% 48% 40% 40% / 48% 48% 36% 36%;z-index:1;box-shadow:inset -4px -3px 0 #00000007}
+.doll-head{position:absolute;top:0;left:16%;width:68%;height:49%;border-radius:50% 50% 44% 44%;background:var(--dress);border:1px solid var(--dark);z-index:2}
+.face{position:absolute;left:15%;top:14%;width:70%;height:69%;border-radius:50%;background:var(--cream);border:1px solid #cbaa9a4d;overflow:hidden}
+.face::before{content:"";position:absolute;top:-16%;left:4%;width:92%;height:36%;background:#977a6c;border-radius:0 0 50% 50%;transform:rotate(-8deg)}
+.eye{position:absolute;top:48%;width:9%;aspect-ratio:1;border-radius:50%;background:#65556b}
+.eye.left{left:30%}.eye.right{right:30%}
+.brow{position:absolute;top:36%;width:16%;height:1px;background:#8b6676;border-radius:1px}
+.brow.left{left:24%;transform:rotate(-8deg)}.brow.right{right:24%;transform:rotate(8deg)}
+.mouth{position:absolute;left:40%;top:65%;width:20%;height:12%;border-bottom:1.5px solid #a36e7d;border-radius:0 0 50% 50%}
+.cheek{position:absolute;top:62%;width:15%;height:9%;border-radius:50%;background:#e8abb16e}
+.cheek.left{left:17%}.cheek.right{right:17%}
 .knot{position:absolute;bottom:-5%;left:40%;width:20%;height:20%;background:var(--dark);border-radius:50%;z-index:3}
-.apron{position:absolute;left:22%;top:24%;width:56%;height:57%;border:1px solid #ffffffb8;border-radius:50%;background:color-mix(in srgb,var(--dress) 76%,white)}
-.flower{position:absolute;top:46%;left:45%;width:10%;aspect-ratio:1;border-radius:50%;background:var(--petal);box-shadow:0 -.7em 0 -.05em var(--petal),0 .7em 0 -.05em var(--petal),.7em 0 0 -.05em var(--petal),-.7em 0 0 -.05em var(--petal);font-size:clamp(5px,1.1vw,10px)}
-.flag{position:absolute;bottom:32%;width:2px;height:39%;background:#87939f;border-radius:2px;z-index:4;transform-origin:50% 96%;transition:transform .35s ease}
-.flag::after{content:"";position:absolute;top:0;width:clamp(9px,1.9vw,21px);height:40%;border-radius:1px;border:1px solid #7486ac}
-.flag.blue{left:9%;transform:rotate(-100deg)}
-.flag.blue::after{right:0;background:#7189c4}
-.flag.white{right:9%;transform:rotate(100deg)}
-.flag.white::after{left:0;background:white;border-color:#a0a9b7}
-.dolls.blue-up .flag.blue,.dolls.white-up .flag.white,.dolls.both-up .flag{transform:rotate(0deg)}
-.dolls.spinning .mouth{border:1px solid #ae7582;border-radius:50%;height:15%;width:15%}
-.dolls.tired .eyes{transform:scaleY(.25)}
-@media(max-width:500px){.words{width:94%;font-size:clamp(16px,4.6vw,22px);line-height:1.45}.stage.with-dolls .words{top:20%;font-size:clamp(14px,4vw,19px)}.dolls{top:65%;height:clamp(73px,48vh,114px);gap:10px}.stage .words.quiet{font-size:15px}}
+.apron{position:absolute;left:22%;top:28%;width:56%;height:57%;border:1px solid #ffffffb8;border-radius:50%;background:color-mix(in srgb,var(--dress) 76%,white)}
+.flower{position:absolute;top:46%;left:45%;width:10%;aspect-ratio:1;border-radius:50%;background:var(--petal);box-shadow:0 -.65em 0 -.05em var(--petal),0 .65em 0 -.05em var(--petal),.65em 0 0 -.05em var(--petal),-.65em 0 0 -.05em var(--petal);font-size:clamp(4px,1vw,9px)}
+.seam{position:absolute;top:52%;left:7%;width:86%;height:1px;background:var(--dark);opacity:.35;z-index:5}
+.shell.skeptic .brow.left{transform:rotate(18deg)}.shell.skeptic .brow.right{transform:rotate(-18deg)}
+.shell.skeptic .mouth{border-bottom:0;border-top:1.5px solid #a36e7d;border-radius:50% 50% 0 0;top:69%}
+.shell.skeptic .eye{height:2px;border-radius:1px}
+.shell.split .doll-head,.shell.split .doll-body{background:linear-gradient(90deg,#93b7aa 50%,#d39aa8 50%)}
+.shell.split .face{background:linear-gradient(90deg,#fff5e9 50%,#f4e0e4 50%)}
+.shell.split .brow.right{transform:rotate(-24deg)}
+.shell.split .eye.right{height:2px}
+.shell.split .mouth{transform:rotate(-15deg);border-radius:0 0 0 60%}
+.dolls.tired .eye{height:1px!important}
+@media(max-width:500px){.words{width:94%;font-size:clamp(16px,4.6vw,22px);line-height:1.45}.stage.with-dolls .words{top:17%;font-size:clamp(14px,4vw,19px)}.dolls{top:63%;height:clamp(82px,50vh,115px)}.stage .words.quiet{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.stage *{animation:none!important;transition:none!important}}
 </style>
 <script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embedded');</script>
 </head>
 <body>
 <a class="back" href="./index.html">ARC ATLAS VITAE</a>
-<main class="stage" id="stage" role="button" tabindex="0" aria-label="그러나. 서로 대조되는 문장과 마트료시카의 깃발 놀이. 클릭 또는 Enter로 재생을 일시 정지하거나 다시 시작합니다." aria-pressed="false">
+<main class="stage" id="stage" role="button" tabindex="0" aria-label="그러나. 서로 대조되는 문장과 변덕스러운 표정의 마트료시카. 클릭 또는 Enter로 재생을 일시 정지하거나 다시 시작합니다." aria-pressed="false">
 <p class="words" id="words" aria-hidden="true">단순하게 살자.</p>
 <div class="dolls" id="dolls" aria-hidden="true" hidden></div>
 </main>
@@ -62,54 +71,54 @@ const stage=document.getElementById('stage'),words=document.getElementById('word
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const pairs=[
  ['단순하게 살자.','<strong>그러나</strong> 복잡한 것도 끌린다.'],
- ['실용적으로 살자.','<strong>그러나</strong> 창의적인 삶도 꿈꾼다.'],
- ['한 가지만 하자.','<strong>그러나</strong> 하고 싶은 게 너무 많다.']
+ ['실용적으로 살자.','<strong>그러나</strong> 쓸모없는 상상도 즐겁다.'],
+ ['아무것도 하기 싫다.','<strong>그러나</strong> 아무것도 안 하면 불안하다.']
 ];
 const scenes=[];
 for(const pair of pairs){
- [1800,1000,650].forEach((ms)=>{scenes.push({html:pair[0],ms},{html:pair[1],ms});});
+ [1800,1050,650].forEach(ms=>{scenes.push({html:pair[0],ms},{html:pair[1],ms});});
 }
 scenes.push(
- {html:'',dolls:'enter',ms:1550},
- {html:pairs[0][0],dolls:'blue-up',ms:1350},
- {html:pairs[0][1],dolls:'white-up',ms:1350},
- {html:pairs[0][0],dolls:'blue-up',ms:950},
- {html:pairs[0][1],dolls:'white-up',ms:950},
- {html:pairs[1][0],dolls:'blue-up',ms:1150},
- {html:pairs[1][1],dolls:'white-up',ms:1150},
- {html:'청기 올려.',dolls:'blue-up',ms:750},
- {html:'백기 올려.',dolls:'white-up',ms:750},
- {html:'청기 올려.',dolls:'blue-up',ms:600},
- {html:'백기 올려.',dolls:'white-up',ms:600},
- {html:'<strong>그러나</strong>…',dolls:'spin',ms:2300},
- {html:'',dolls:'tired',ms:1000},
- {html:'',ms:900},
+ {html:'',layer:0,enter:true,ms:1250},
+ {html:'아, 이렇게 살자.',layer:0,ms:1400},
+ {html:'아니, 저렇게 살자.',layer:1,from:0,ms:1450},
+ {html:'아, 이거다.',layer:2,from:1,ms:1250},
+ {html:'아니, 저거다.',layer:3,from:2,ms:1100},
+ {html:'아. 저. 아. 저…',layer:4,from:3,ms:1400},
+ {html:'아니… 아…',layer:4,spin:true,ms:2400},
+ {html:'',layer:4,tired:true,ms:1000},
+ {html:'',ms:850},
  {html:'아, 엄청 단순하게 살자.',className:'final',ms:2800},
- {html:pairs[0][1],className:'quiet',ms:2500},
+ {html:pairs[0][1],className:'quiet',ms:2300},
  {html:pairs[1][0],className:'quiet',ms:1800},
  {html:pairs[1][1],className:'quiet',ms:2500},
  {html:'',ms:850}
 );
-for(let i=0;i<4;i++){const d=document.createElement('div');d.className='doll';d.innerHTML='<span class="doll-body"><span class="apron"><span class="flower"></span></span></span><span class="doll-head"><span class="face"><i class="eyes"></i><i class="mouth"></i></span><i class="knot"></i></span><i class="flag blue"></i><i class="flag white"></i>';dolls.append(d);}
+const painting='<span class="doll-body"><span class="apron"><span class="flower"></span></span></span><span class="doll-head"><span class="face"><i class="brow left"></i><i class="brow right"></i><i class="eye left"></i><i class="eye right"></i><i class="cheek left"></i><i class="cheek right"></i><i class="mouth"></i></span><i class="knot"></i></span><i class="seam"></i>';
+for(let i=0;i<5;i++){const d=document.createElement('div');d.className='shell '+(i===4?'split':i%2?'skeptic':'smile');d.innerHTML='<span class="part top">'+painting+'</span><span class="part bottom">'+painting+'</span>';dolls.append(d);}
+const shells=Array.from(dolls.children);
 let index=0,timer=null,paused=false,animations=[],remaining=scenes[0].ms,deadline=0;
 function animate(el,frames,options){if(reduced.matches)return;animations.push(el.animate(frames,options));}
 function render(){
  animations.forEach(a=>a.cancel());animations=[];
- const current=scenes[index],mode=current.dolls;
+ const current=scenes[index],hasDoll=Number.isInteger(current.layer);
  words.className='words '+(current.className||'');words.innerHTML=current.html;
- stage.classList.toggle('with-dolls',!!mode);dolls.hidden=!mode;dolls.className='dolls '+(mode||'');
+ stage.classList.toggle('with-dolls',hasDoll);dolls.hidden=!hasDoll;dolls.className='dolls'+(current.tired?' tired':'');
  animate(words,[{opacity:0},{opacity:1}],{duration:Math.min(current.ms*.35,380),easing:'ease-out',fill:'both'});
- if(!mode)return;
- const children=Array.from(dolls.children);
- if(mode==='enter'){
-  children.forEach((d,i)=>animate(d,[{opacity:0,transform:'translate(-70px,0) rotate(-8deg)'},{opacity:1,transform:'translate(-28px,-9px) rotate(6deg)'},{transform:'translate(-12px,0) rotate(-4deg)'},{transform:'translate(0,0) rotate(0)'}],{duration:720,delay:i*160,easing:'ease-out',fill:'both'}));
- }else if(mode==='spin'){
-  dolls.classList.add('both-up','spinning');
-  children.forEach((d,i)=>animate(d,[{transform:'rotate(0deg)'},{transform:'rotate(360deg) scale(.93)'},{transform:'rotate(720deg) scale(.9)'},{transform:'rotate(710deg) translateY(4px)'}],{duration:2050,delay:i*70,easing:'cubic-bezier(.35,.1,.4,1)',fill:'forwards'}));
- }else if(mode==='tired'){
-  children.forEach((d,i)=>animate(d,[{transform:'rotate(0deg)'},{transform:'rotate('+((i%2?-1:1)*(10+i*4))+'deg) translateY(5px)',opacity:.6}],{duration:450,fill:'forwards'}));
- }else{
-  children.forEach((d,i)=>animate(d,[{transform:'translateY(0)'},{transform:'translateY(-5px) rotate('+(mode==='blue-up'?-4:4)+'deg)'},{transform:'translateY(0)'}],{duration:330,delay:i*65,easing:'ease-in-out'}));
+ if(!hasDoll)return;
+ shells.forEach((s,i)=>{s.hidden=i!==current.layer&&i!==current.from;});
+ const active=shells[current.layer];
+ if(current.enter)animate(active,[{opacity:0,transform:'translate(-100%,-50%) rotate(-10deg)'},{opacity:1,transform:'translate(-64%,-58%) rotate(7deg)'},{transform:'translate(-50%,-50%) rotate(0deg)'}],{duration:950,easing:'ease-out',fill:'both'});
+ if(Number.isInteger(current.from)){
+  const previous=shells[current.from],top=previous.querySelector('.top'),bottom=previous.querySelector('.bottom');
+  if(reduced.matches){previous.hidden=true;return;}
+  animate(top,[{opacity:1,transform:'translate(0,0)'},{opacity:1,transform:'translate(-28px,-24px) rotate(-12deg)'},{opacity:0,transform:'translate(-75px,-38px) rotate(-28deg)'}],{duration:Math.min(950,current.ms-80),easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+  animate(bottom,[{opacity:1,transform:'translate(0,0)'},{opacity:1,transform:'translate(29px,15px) rotate(12deg)'},{opacity:0,transform:'translate(75px,29px) rotate(26deg)'}],{duration:Math.min(950,current.ms-80),easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+  animate(active,[{opacity:0},{opacity:1}],{duration:550,delay:100,fill:'both'});
+ } else if(current.spin){
+  animate(active,[{transform:'translate(-50%,-50%) rotate(0deg)'},{transform:'translate(-50%,-50%) rotate(360deg)'},{transform:'translate(-50%,-50%) rotate(720deg)'},{transform:'translate(-50%,-50%) rotate(705deg)'}],{duration:2220,easing:'cubic-bezier(.3,.05,.4,1)',fill:'forwards'});
+ } else if(current.tired){
+  animate(active,[{transform:'translate(-50%,-50%) rotate(-15deg)'},{transform:'translate(-50%,-34%) rotate(-38deg)',opacity:.65}],{duration:600,fill:'forwards'});
  }
 }
 function schedule(ms){remaining=ms;deadline=performance.now()+ms;timer=setTimeout(advance,ms);}

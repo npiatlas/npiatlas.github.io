@@ -6,82 +6,116 @@
 <meta name="color-scheme" content="light">
 <title>그러나 · ARC ATLAS VITAE</title>
 <style>
-:root{color-scheme:light;--ink:#667583;--violet:#7264cf;--teal:#487d76;--rose:#b26273;--blue:#5579a9}
+:root{color-scheme:light;--ink:#667583;--iris:#7264cf}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:#fff;color:var(--ink)}
 body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif}
 .back{position:absolute;top:22px;left:26px;color:#67646f;font-size:12px;letter-spacing:.055em;text-decoration:none;z-index:2}
 .embedded .back{display:none}
 .stage{position:relative;display:grid;place-items:center;width:100%;height:100%;overflow:hidden;isolation:isolate;cursor:pointer;outline:none;touch-action:manipulation}
-.stage:focus-visible{outline:1px solid var(--violet);outline-offset:-4px}
-.words{width:min(90%,850px);text-align:center;font-size:clamp(17px,3.1vw,36px);font-weight:400;line-height:1.65;letter-spacing:-.045em;word-break:keep-all;overflow-wrap:anywhere;margin:0;position:relative}
-.words strong{color:var(--violet);font-weight:600}
-.words small{font:inherit;font-size:.8em}
-.echoes{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(0px,.6vw,5px);font-size:clamp(17px,3.5vw,40px);line-height:1.2}
-.echo-row{display:flex;justify-content:center;align-items:baseline;gap:clamp(8px,2.1vw,28px);white-space:nowrap}
-.echo-row span{display:inline-block;font-weight:500}
-.echo-row:nth-child(even){opacity:.86}
-.final{font-weight:500}
-.quiet{font-size:clamp(15px,2.3vw,28px)}
-@media(max-width:500px){.words{width:94%;font-size:clamp(16px,4.6vw,22px);line-height:1.55}.echoes{font-size:clamp(16px,5vw,22px)}.echo-row{gap:8px}.quiet{font-size:15px}}
+.stage:focus-visible{outline:1px solid var(--iris);outline-offset:-4px}
+.words{width:min(94%,850px);text-align:center;font-size:clamp(17px,3.1vw,36px);font-weight:400;line-height:1.5;letter-spacing:-.045em;word-break:keep-all;overflow-wrap:anywhere;margin:0;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transition:top .45s ease}
+.words strong{color:var(--iris);font-weight:600}
+.stage.with-dolls .words{top:23%;font-size:clamp(16px,2.4vw,28px)}
+.stage .words.final{font-weight:500}
+.stage .words.quiet{font-size:clamp(15px,2.3vw,28px)}
+.dolls{position:absolute;top:63%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:flex-end;justify-content:center;gap:clamp(7px,2.2vw,28px);width:min(90%,550px);height:clamp(68px,44vh,142px);pointer-events:none}
+.dolls[hidden]{display:none}
+.doll{position:relative;isolation:isolate;height:var(--size);aspect-ratio:.65;flex:none;transform-origin:50% 90%;--cream:#fff4e6;--line:#fdfafa}
+.doll:nth-child(1){--size:92%;--dress:#8b85c4;--dark:#6860a5;--petal:#f5d4be}
+.doll:nth-child(2){--size:78%;--dress:#8bb3a6;--dark:#557f71;--petal:#f6e4b8}
+.doll:nth-child(3){--size:64%;--dress:#d698a6;--dark:#b06c83;--petal:#f5dfb6}
+.doll:nth-child(4){--size:49%;--dress:#a2b8d6;--dark:#6686ad;--petal:#f6e3b7}
+.doll-body{position:absolute;bottom:0;left:3%;width:94%;height:67%;background:var(--dress);border:1px solid var(--dark);border-radius:45% 45% 39% 39% / 48% 48% 36% 36%;z-index:1;box-shadow:inset -4px -3px 0 #00000007}
+.doll-head{position:absolute;top:0;left:18%;width:64%;height:48%;border-radius:49% 49% 43% 43%;background:var(--dress);border:1px solid var(--dark);z-index:2}
+.face{position:absolute;left:17%;top:16%;width:66%;height:66%;border-radius:50%;background:var(--cream);border:1px solid #cbaa9a4d;overflow:hidden}
+.face::before{content:"";position:absolute;top:-18%;left:7%;width:86%;height:35%;background:#91776a;border-radius:0 0 50% 50%;transform:rotate(-9deg)}
+.eyes{position:absolute;top:48%;left:28%;width:44%;height:8%;display:flex;justify-content:space-between}
+.eyes::before,.eyes::after{content:"";aspect-ratio:1;width:17%;border-radius:50%;background:#69586e}
+.mouth{position:absolute;left:42%;top:66%;width:16%;height:9%;border-bottom:1px solid #ad6b79;border-radius:0 0 50% 50%}
+.knot{position:absolute;bottom:-5%;left:40%;width:20%;height:20%;background:var(--dark);border-radius:50%;z-index:3}
+.apron{position:absolute;left:22%;top:24%;width:56%;height:57%;border:1px solid #ffffffb8;border-radius:50%;background:color-mix(in srgb,var(--dress) 76%,white)}
+.flower{position:absolute;top:46%;left:45%;width:10%;aspect-ratio:1;border-radius:50%;background:var(--petal);box-shadow:0 -.7em 0 -.05em var(--petal),0 .7em 0 -.05em var(--petal),.7em 0 0 -.05em var(--petal),-.7em 0 0 -.05em var(--petal);font-size:clamp(5px,1.1vw,10px)}
+.flag{position:absolute;bottom:32%;width:2px;height:39%;background:#87939f;border-radius:2px;z-index:4;transform-origin:50% 96%;transition:transform .35s ease}
+.flag::after{content:"";position:absolute;top:0;width:clamp(9px,1.9vw,21px);height:40%;border-radius:1px;border:1px solid #7486ac}
+.flag.blue{left:9%;transform:rotate(-100deg)}
+.flag.blue::after{right:0;background:#7189c4}
+.flag.white{right:9%;transform:rotate(100deg)}
+.flag.white::after{left:0;background:white;border-color:#a0a9b7}
+.dolls.blue-up .flag.blue,.dolls.white-up .flag.white,.dolls.both-up .flag{transform:rotate(0deg)}
+.dolls.spinning .mouth{border:1px solid #ae7582;border-radius:50%;height:15%;width:15%}
+.dolls.tired .eyes{transform:scaleY(.25)}
+@media(max-width:500px){.words{width:94%;font-size:clamp(16px,4.6vw,22px);line-height:1.45}.stage.with-dolls .words{top:20%;font-size:clamp(14px,4vw,19px)}.dolls{top:65%;height:clamp(73px,48vh,114px);gap:10px}.stage .words.quiet{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.stage *{animation:none!important;transition:none!important}}
 </style>
 <script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embedded');</script>
 </head>
 <body>
 <a class="back" href="./index.html">ARC ATLAS VITAE</a>
-<main class="stage" id="stage" role="button" tabindex="0" aria-label="그러나. 반복되는 생각에 관한 타이포그래피 작품. 클릭 또는 Enter로 재생을 일시 정지하거나 다시 시작합니다." aria-pressed="false">
-<p class="words" id="words" aria-hidden="true">단순하게 살기로 했다.</p>
+<main class="stage" id="stage" role="button" tabindex="0" aria-label="그러나. 서로 대조되는 문장과 마트료시카의 깃발 놀이. 클릭 또는 Enter로 재생을 일시 정지하거나 다시 시작합니다." aria-pressed="false">
+<p class="words" id="words" aria-hidden="true">단순하게 살자.</p>
+<div class="dolls" id="dolls" aria-hidden="true" hidden></div>
 </main>
 <script>
 'use strict';
-const stage=document.getElementById('stage'),words=document.getElementById('words');
+const stage=document.getElementById('stage'),words=document.getElementById('words'),dolls=document.getElementById('dolls');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const colors=['#7264cf','#487d76','#b26273','#5579a9'];
-const scenes=[
- {html:'단순하게 살기로 했다.',ms:3000},
- {html:'<strong>그러나</strong> 무엇을 덜어낼지<br>잘 모르겠다.',ms:3600},
- {html:'그래서 하나씩 생각해 보기로 했다.',ms:3300},
- {html:'<strong>그러나</strong> 생각할수록<br>더 복잡해진다.',ms:3600},
- {html:'그럼 생각을 좀 줄여 보면 되겠다.',ms:3300},
- {html:'<strong>그러나</strong> 어디까지 줄여야 할까?',ms:3200},
- {echo:[1],ms:950},
- {echo:[3],ms:850},
- {echo:[3,5,3],ms:900},
- {echo:[3,5,7,5,3],ms:1050},
- {burst:true,ms:800},
- {html:'',ms:1150},
- {html:'아, 그냥 살자.',className:'final',ms:3300},
- {html:'<strong>그러나</strong>… 어떻게?',className:'quiet',ms:3000},
- {html:'',ms:1000}
+const pairs=[
+ ['단순하게 살자.','<strong>그러나</strong> 복잡한 것도 끌린다.'],
+ ['실용적으로 살자.','<strong>그러나</strong> 창의적인 삶도 꿈꾼다.'],
+ ['한 가지만 하자.','<strong>그러나</strong> 하고 싶은 게 너무 많다.']
 ];
+const scenes=[];
+for(const pair of pairs){
+ [1800,1000,650].forEach((ms)=>{scenes.push({html:pair[0],ms},{html:pair[1],ms});});
+}
+scenes.push(
+ {html:'',dolls:'enter',ms:1550},
+ {html:pairs[0][0],dolls:'blue-up',ms:1350},
+ {html:pairs[0][1],dolls:'white-up',ms:1350},
+ {html:pairs[0][0],dolls:'blue-up',ms:950},
+ {html:pairs[0][1],dolls:'white-up',ms:950},
+ {html:pairs[1][0],dolls:'blue-up',ms:1150},
+ {html:pairs[1][1],dolls:'white-up',ms:1150},
+ {html:'청기 올려.',dolls:'blue-up',ms:750},
+ {html:'백기 올려.',dolls:'white-up',ms:750},
+ {html:'청기 올려.',dolls:'blue-up',ms:600},
+ {html:'백기 올려.',dolls:'white-up',ms:600},
+ {html:'<strong>그러나</strong>…',dolls:'spin',ms:2300},
+ {html:'',dolls:'tired',ms:1000},
+ {html:'',ms:900},
+ {html:'아, 엄청 단순하게 살자.',className:'final',ms:2800},
+ {html:pairs[0][1],className:'quiet',ms:2500},
+ {html:pairs[1][0],className:'quiet',ms:1800},
+ {html:pairs[1][1],className:'quiet',ms:2500},
+ {html:'',ms:850}
+);
+for(let i=0;i<4;i++){const d=document.createElement('div');d.className='doll';d.innerHTML='<span class="doll-body"><span class="apron"><span class="flower"></span></span></span><span class="doll-head"><span class="face"><i class="eyes"></i><i class="mouth"></i></span><i class="knot"></i></span><i class="flag blue"></i><i class="flag white"></i>';dolls.append(d);}
 let index=0,timer=null,paused=false,animations=[],remaining=scenes[0].ms,deadline=0;
 function animate(el,frames,options){if(reduced.matches)return;animations.push(el.animate(frames,options));}
 function render(){
  animations.forEach(a=>a.cancel());animations=[];
- const current=scenes[index];
- if(current.burst){
-  [...words.querySelectorAll('.echo-row span')].forEach((el,i)=>{
-   const angle=i*2.39996,dist=80+((i*37)%130);
-   animate(el,[{opacity:1,transform:'translate(0,0) scale(1)'},{opacity:0,transform:'translate('+Math.round(Math.cos(angle)*dist)+'px,'+Math.round(Math.sin(angle)*dist)+'px) scale(.75)'}],{duration:720,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
-  });
-  return;
+ const current=scenes[index],mode=current.dolls;
+ words.className='words '+(current.className||'');words.innerHTML=current.html;
+ stage.classList.toggle('with-dolls',!!mode);dolls.hidden=!mode;dolls.className='dolls '+(mode||'');
+ animate(words,[{opacity:0},{opacity:1}],{duration:Math.min(current.ms*.35,380),easing:'ease-out',fill:'both'});
+ if(!mode)return;
+ const children=Array.from(dolls.children);
+ if(mode==='enter'){
+  children.forEach((d,i)=>animate(d,[{opacity:0,transform:'translate(-70px,0) rotate(-8deg)'},{opacity:1,transform:'translate(-28px,-9px) rotate(6deg)'},{transform:'translate(-12px,0) rotate(-4deg)'},{transform:'translate(0,0) rotate(0)'}],{duration:720,delay:i*160,easing:'ease-out',fill:'both'}));
+ }else if(mode==='spin'){
+  dolls.classList.add('both-up','spinning');
+  children.forEach((d,i)=>animate(d,[{transform:'rotate(0deg)'},{transform:'rotate(360deg) scale(.93)'},{transform:'rotate(720deg) scale(.9)'},{transform:'rotate(710deg) translateY(4px)'}],{duration:2050,delay:i*70,easing:'cubic-bezier(.35,.1,.4,1)',fill:'forwards'}));
+ }else if(mode==='tired'){
+  children.forEach((d,i)=>animate(d,[{transform:'rotate(0deg)'},{transform:'rotate('+((i%2?-1:1)*(10+i*4))+'deg) translateY(5px)',opacity:.6}],{duration:450,fill:'forwards'}));
+ }else{
+  children.forEach((d,i)=>animate(d,[{transform:'translateY(0)'},{transform:'translateY(-5px) rotate('+(mode==='blue-up'?-4:4)+'deg)'},{transform:'translateY(0)'}],{duration:330,delay:i*65,easing:'ease-in-out'}));
  }
- words.className='words '+(current.className||'');words.replaceChildren();
- if(current.echo){
-  words.classList.add('echoes');
-  let n=0;current.echo.forEach(count=>{
-   const row=document.createElement('span');row.className='echo-row';
-   for(let i=0;i<count;i++){const word=document.createElement('span');word.textContent='그러나';word.style.color=colors[n%colors.length];word.style.fontSize=(count===1?1.5:count===3?1.02:count===5?.84:.66)+'em';n++;row.appendChild(word);}
-   words.appendChild(row);
-  });
- }else{words.innerHTML=current.html;}
- animate(words,[{opacity:0},{opacity:1}],{duration:current.echo?200:550,easing:'ease-out',fill:'both'});
 }
 function schedule(ms){remaining=ms;deadline=performance.now()+ms;timer=setTimeout(advance,ms);}
 function advance(){index=(index+1)%scenes.length;render();if(!paused&&!reduced.matches)schedule(scenes[index].ms);}
 function toggle(){
- if(reduced.matches){index=(index+1)%scenes.length;if(scenes[index].burst)index=(index+1)%scenes.length;render();return;}
+ if(reduced.matches){index=(index+1)%scenes.length;render();return;}
  paused=!paused;stage.setAttribute('aria-pressed',String(paused));
  if(paused){clearTimeout(timer);remaining=Math.max(0,deadline-performance.now());animations.forEach(a=>a.pause());}
  else{animations.forEach(a=>a.play());schedule(remaining);}

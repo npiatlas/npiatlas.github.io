@@ -1,70 +1,93 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><title>그러나 · ARC ATLAS VITAE</title>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>그러나 · ARC ATLAS VITAE</title>
 <style>
-:root{--paper:#f5f4ef;--ink:#272d30;--muted:#686b69;--purple:#64557f;--line:#d9d8d0}*{box-sizing:border-box}html{background:var(--paper);color:var(--ink)}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;line-height:1.65}button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}button:focus-visible,a:focus-visible{outline:2px solid var(--purple);outline-offset:5px}header{max-width:1140px;margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px clamp(20px,5vw,58px);font-size:13px;color:var(--muted)}header a{letter-spacing:.055em}main{max-width:880px;margin:auto;padding:clamp(36px,8vh,88px) clamp(22px,6vw,70px) 65px}.title{margin:0;font-family:Georgia,"Noto Serif KR",serif;font-weight:400;letter-spacing:-.07em;font-size:clamp(45px,10vw,92px);line-height:1.15}.english{font-family:Georgia,serif;font-style:italic;letter-spacing:.02em;color:var(--purple);font-size:clamp(20px,4vw,32px);margin:6px 0 36px}.topics{display:flex;flex-wrap:wrap;gap:10px 24px;padding:0 0 19px;border-bottom:1px solid var(--line)}.topic{border:0;background:none;color:var(--muted);padding:7px 0;position:relative}.topic[aria-pressed=true]{color:var(--ink);font-weight:600}.topic[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--purple)}.piece{min-height:260px;padding:clamp(30px,5vw,56px) 0 26px}ol{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:clamp(26px,5vw,43px) minmax(0,1fr);gap:12px;align-items:baseline;margin:0 0 20px;opacity:.76;animation:enter .35s ease both}li:last-child{opacity:1}li .index{color:var(--muted);font-family:Georgia,serif;font-size:13px;letter-spacing:.06em;font-variant-numeric:tabular-nums}li .sentence{font-size:clamp(19px,3.3vw,32px);line-height:1.65;letter-spacing:-.045em;word-break:keep-all;overflow-wrap:anywhere}li:last-child .sentence{color:var(--purple)}li:first-child .sentence{color:var(--ink)}@keyframes enter{from{transform:translateY(8px);opacity:0}to{transform:translateY(0)}}.actions{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.next{border:0;background:#302c36;color:white;border-radius:5px;padding:12px 22px;min-width:122px}.next:hover{background:#4b405b}.quiet{border:1px solid var(--line);background:transparent;border-radius:5px;padding:11px 17px}.quiet:hover{border-color:var(--purple)}.quiet:disabled,.next:disabled{cursor:default;opacity:.45}.close-note{margin:20px 0 0;font-size:15px;color:var(--purple)}[hidden]{display:none!important}footer{margin-top:56px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:17px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;scroll-behavior:auto!important}}@media(max-width:440px){header{gap:12px}header a{letter-spacing:0}.english{margin-bottom:25px}.topics{gap:8px 18px}.piece{min-height:205px}.actions{gap:8px}.next,.quiet{padding:10px 14px}.next{min-width:108px}}
-
-.workhead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.workhead .english{margin-bottom:0}.dolls{position:relative;flex:0 0 auto;width:clamp(76px,19vw,150px);height:clamp(90px,24vw,185px);isolation:isolate}.doll{position:absolute;left:50%;bottom:0;transform:translateX(-50%);border:1.5px solid #85769f;border-radius:48% 48% 36% 36% / 36% 36% 34% 34%;width:var(--w);height:var(--h);background:rgba(112,91,150,.025);animation:dollIn .3s ease both}.doll::before{content:"";position:absolute;left:50%;top:12%;width:27%;aspect-ratio:1;border-radius:50%;border:1px solid #85769f;transform:translateX(-50%);opacity:.65}@keyframes dollIn{from{opacity:0;transform:translateX(-50%) scale(.8)}to{opacity:1;transform:translateX(-50%) scale(1)}}.piece{overflow:clip}.piece.burst li{animation:scatter .65s ease-in both;animation-delay:var(--delay)}.dolls.burst .doll{animation:dollScatter .65s ease-in both;animation-delay:var(--delay)}@keyframes scatter{to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.7)}}@keyframes dollScatter{to{opacity:0;transform:translate(calc(-50% + var(--dx)),var(--dy)) rotate(var(--rot)) scale(1.25)}}.piece.finale li .sentence{font-size:clamp(24px,5vw,43px)}.piece.finale li:first-child .sentence{font-weight:600}.piece.finale li:last-child .sentence{font-weight:400;color:var(--purple)}@media(prefers-reduced-motion:reduce){.piece.burst li,.dolls.burst .doll,.doll{animation:none!important}}
-
-/* Gallery edition: an in-place, widescreen interaction, not a navigation link. */
-html.embedded{background:#fff;color:#24262b;height:100%;overflow:hidden}
-html.embedded body{height:100%;overflow:hidden;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Apple SD Gothic Neo",Arial,sans-serif}
-html.embedded body>header,html.embedded footer,html.embedded .english{display:none}
-html.embedded main{height:100%;max-width:none;margin:0;padding:clamp(12px,4vw,34px);display:grid;grid-template-columns:minmax(0,1fr) 32%;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"title art" "topics art" "piece art" "buttons art";gap:clamp(4px,1.5vw,14px) clamp(10px,4vw,30px);overflow:hidden}
-html.embedded .workhead{display:contents}
-html.embedded .workhead>div:first-child{grid-area:title}
-html.embedded .title{font-family:inherit;font-size:clamp(20px,5.4vw,42px);font-weight:650;line-height:1.15;letter-spacing:-.06em}
-html.embedded .topics{grid-area:topics;border:0;padding:0;gap:clamp(8px,2.5vw,20px);flex-wrap:nowrap}
-html.embedded .topic{font-size:clamp(11px,2.3vw,14px);padding:2px 0}
-html.embedded .piece{grid-area:piece;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:0;overflow:hidden}
-html.embedded .piece li{display:none;grid-template-columns:minmax(0,1fr);gap:0;margin:0;opacity:1}
-html.embedded .piece li:last-child,html.embedded .piece.finale li{display:grid}
-html.embedded .piece.finale li+li{margin-top:7px}
-html.embedded .piece li .index{display:none}
-html.embedded .piece li .sentence{font-size:clamp(15px,3.6vw,28px);line-height:1.45;font-weight:500;letter-spacing:-.045em;word-break:keep-all;overflow-wrap:anywhere;color:#24262b}
-html.embedded .piece.finale li .sentence{font-size:clamp(14px,3.1vw,25px);line-height:1.4}
-html.embedded .piece.finale li:last-child .sentence{color:#63577f}
-html.embedded .close-note{font-size:clamp(11px,2.2vw,14px);line-height:1.4;margin:4px 0 0}
-html.embedded .actions{grid-area:buttons;display:flex;gap:6px;padding:0;border:0;flex-wrap:nowrap;align-self:end}
-html.embedded .actions button{font-size:clamp(11px,2.3vw,14px);padding:5px 10px;min-height:32px;min-width:0;white-space:nowrap;border-radius:4px}
-html.embedded .next{background:#222329}
-html.embedded .art-area{grid-area:art;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;overflow:hidden}
-html.embedded .dolls{width:75%;max-width:118px;height:auto;aspect-ratio:4/5;max-height:55%;flex:0 0 auto}
-.echo{display:none}
-html.embedded .echo{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:baseline;gap:0 4px;max-width:100%;min-height:20px;max-height:28%;overflow:hidden;color:#77658e;font-weight:650;line-height:1.1;word-break:keep-all}
-html.embedded .echo span{font-size:clamp(9px,var(--echo),23px);opacity:var(--alpha);animation:enter .25s ease both}
-html.embedded .art-area.burst .echo span{animation:dollScatter .55s ease-in both}
-html:not(.embedded) .art-area{display:contents}
-.doll{border-radius:47% 47% 39% 39% / 30% 30% 46% 46%;background:linear-gradient(180deg,rgba(181,163,205,.085),rgba(181,163,205,.02));}
-.doll::before{top:13%;width:31%;border-radius:50%;background:#fff9;box-shadow:0 0 0 2px #f8f6ff88}
-.doll::after{content:"";position:absolute;left:50%;bottom:14%;width:31%;height:16%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,#a48bb9 0 16%,transparent 20%),radial-gradient(ellipse at 0 50%,#b4a1c9 0 15%,transparent 21%),radial-gradient(ellipse at 100% 50%,#b4a1c9 0 15%,transparent 21%),radial-gradient(ellipse at 50% 100%,#a48bb9 0 16%,transparent 20%),radial-gradient(circle,#79688e 0 9%,transparent 12%);opacity:.65}
-@media(max-width:350px){html.embedded main{padding:10px;grid-template-columns:minmax(0,1fr) 27%;column-gap:8px}html.embedded .actions button{padding:4px 5px;min-height:30px}html.embedded .piece li .sentence{font-size:14px}}
-@media(prefers-reduced-motion:reduce){html.embedded .echo span{animation:none!important}}
-</style><script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embedded');</script></head>
-<body><header><a href="./index.html">ARC ATLAS VITAE</a><a href="./projects.html?project=interactive">창작 공간</a></header><main><div class="workhead"><div><h1 class="title">그러나</h1><p class="english" lang="en">However.</p></div><div class="art-area"><div class="dolls" id="dolls" aria-hidden="true"></div><div class="echo" id="echo" aria-hidden="true"></div></div></div>
-<nav class="topics" aria-label="생각의 출발점"><button class="topic" data-topic="experience" aria-pressed="true">경험</button><button class="topic" data-topic="kindness" aria-pressed="false">친절</button><button class="topic" data-topic="life" aria-pressed="false">삶</button></nav>
-<div class="piece"><ol id="lines" aria-live="polite" aria-relevant="additions"><li><span class="index" aria-hidden="true">01</span><span class="sentence">결국 경험이다.</span></li></ol><p class="close-note" id="note" role="status" hidden></p></div>
-<div class="actions"><button class="next" id="next">그러나</button><button class="quiet" id="stop">여기까지</button><button class="quiet" id="reset">처음부터</button></div>
-<footer><span>2026 · 인터랙티브 언어 작품</span><span>ARC ATLAS VITAE · LAB</span></footer></main>
+:root{color-scheme:light;--ink:#26272c;--violet:#7662aa;--teal:#487d76;--rose:#b26273;--blue:#5579a9}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#fff;color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif}
+.back{position:absolute;top:22px;left:26px;color:#67646f;font-size:12px;letter-spacing:.055em;text-decoration:none;z-index:2}
+.embedded .back{display:none}
+.stage{position:relative;display:grid;place-items:center;width:100%;height:100%;overflow:hidden;isolation:isolate;cursor:pointer;outline:none;touch-action:manipulation}
+.stage:focus-visible{outline:1px solid var(--violet);outline-offset:-4px}
+.words{width:min(90%,850px);text-align:center;font-size:clamp(17px,3.1vw,36px);font-weight:400;line-height:1.65;letter-spacing:-.045em;word-break:keep-all;overflow-wrap:anywhere;margin:0;position:relative}
+.words strong{color:var(--violet);font-weight:600}
+.words small{font:inherit;font-size:.8em}
+.echoes{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(0px,.6vw,5px);font-size:clamp(17px,3.5vw,40px);line-height:1.2}
+.echo-row{display:flex;justify-content:center;align-items:baseline;gap:clamp(8px,2.1vw,28px);white-space:nowrap}
+.echo-row span{display:inline-block;font-weight:500}
+.echo-row:nth-child(even){opacity:.86}
+.final{font-weight:500}
+.quiet{font-size:clamp(15px,2.3vw,28px)}
+@media(max-width:500px){.words{width:94%;font-size:clamp(16px,4.6vw,22px);line-height:1.55}.echoes{font-size:clamp(16px,5vw,22px)}.echo-row{gap:8px}.quiet{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.stage *{animation:none!important;transition:none!important}}
+</style>
+<script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embedded');</script>
+</head>
+<body>
+<a class="back" href="./index.html">ARC ATLAS VITAE</a>
+<main class="stage" id="stage" role="button" tabindex="0" aria-label="그러나. 반복되는 생각에 관한 타이포그래피 작품. 클릭 또는 Enter로 재생을 일시 정지하거나 다시 시작합니다." aria-pressed="false">
+<p class="words" id="words" aria-hidden="true">결국 경험이다.</p>
+</main>
 <script>
 'use strict';
-const works={
- experience:['결국 경험이다.','그러나 발달심리학이 중요하지 않다는 뜻은 아니다.','그렇다고 발달심리학을 공부했다고 아이를 키워 본 것은 아니다.','다만 아이 한 명을 키웠다고 모든 아이를 이해한 것은 아니다.','물론 경험하지 않고도 배울 수 있는 것은 있다.','그러나 배운 것을 안다고 착각할 수도 있다.','그렇다고 모든 것을 직접 경험해야 하는 것은 아니다.','결국 경험이다.','…라고 결론 내렸지만, 반드시 경험만이 답이라는 것은 아니다.'],
- kindness:['친절한 사람이 좋다.','그러나 요청하지 않은 친절은 때로 개입이 된다.','그렇다고 도움을 먼저 건네면 안 된다는 뜻은 아니다.','다만 상대가 원하는지는 살펴야 한다.','물론 매번 물어보는 것 역시 번거로울 수 있다.','그렇다고 내 감각만 믿고 행동해도 되는 것은 아니다.','결국 적절한 거리.','그러나 적절한 거리는 사람마다 다르다.'],
- life:['한 가지만 붙잡고 살아도 좋다.','그러나 세상에는 재미있는 것이 너무 많다.','그렇다고 모든 재미있는 것을 다 해야 하는 것은 아니다.','다만 해 보기 전에는 정말 재미있는지 알 수 없다.','물론 하지 않아도 충분히 행복할 수 있다.','그렇다고 새로운 경험을 두려워할 필요는 없다.','그래도 하나만 붙잡고 살아도 좋다.','그러나 내일 생각이 바뀔 수도 있다.']
-};
-const lines=document.getElementById('lines'),note=document.getElementById('note'),next=document.getElementById('next'),stop=document.getElementById('stop'),reset=document.getElementById('reset');
-let topic='experience',count=1,paused=false,phase='stack',timers=[];
-const dolls=document.getElementById('dolls'),echo=document.getElementById('echo'),art=document.querySelector('.art-area'),piece=document.querySelector('.piece'),reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-function later(fn,ms){timers.push(setTimeout(fn,reduced.matches?0:ms));}
-function cancelTimers(){timers.forEach(clearTimeout);timers=[];}
-function addSentence(sentence,number){const li=document.createElement('li'),index=document.createElement('span'),body=document.createElement('span');index.className='index';index.setAttribute('aria-hidden','true');index.textContent=String(number).padStart(2,'0');body.className='sentence';body.textContent=sentence;li.append(index,body);lines.append(li);}
-function addDoll(){const n=dolls.children.length;const d=document.createElement('span');d.className='doll';d.style.setProperty('--w',(100-n*9)+'%');d.style.setProperty('--h',(100-n*9)+'%');dolls.append(d);if(n>0){const e=document.createElement('span');e.textContent='그러나';e.style.setProperty('--echo',(10+n*1.8)+'px');e.style.setProperty('--alpha',String(Math.min(1,.25+n*.1)));e.style.setProperty('--dx',((n%2?-1:1)*25*n)+'px');e.style.setProperty('--dy',(-12*n)+'px');e.style.setProperty('--rot',((n%2?-1:1)*8*n)+'deg');echo.append(e);}}
-function controls(){next.disabled=paused||phase==='burst';stop.disabled=paused||phase!=='stack';next.textContent=phase==='final'?'다시 그러나':'그러나';}
-function begin(key){cancelTimers();topic=key;count=1;paused=false;phase='stack';piece.classList.remove('burst','finale');dolls.classList.remove('burst');art.classList.remove('burst');echo.replaceChildren();dolls.replaceChildren();lines.replaceChildren();addSentence(works[topic][0],1);addDoll();note.hidden=true;note.textContent='';document.querySelectorAll('.topic').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.topic===topic)));controls();}
-function scatter(group){Array.from(group.children).forEach((e,i)=>{let sign=i%2?-1:1;e.style.setProperty('--dx',(sign*(65+i*24))+'px');e.style.setProperty('--dy',(-22-i*8)+'px');e.style.setProperty('--rot',(sign*(9+i*5))+'deg');e.style.setProperty('--delay',(i*20)+'ms');});}
-function burst(){phase='burst';controls();scatter(lines);scatter(dolls);piece.classList.add('burst');dolls.classList.add('burst');art.classList.add('burst');later(()=>{piece.classList.remove('burst');piece.classList.add('finale');dolls.classList.remove('burst');art.classList.remove('burst');echo.replaceChildren();dolls.replaceChildren();lines.replaceChildren();addSentence('결국 심플한 것이 최고다.',1);addDoll();later(()=>{addSentence('그러나 복잡한 것이 중요하지 않다는 것은 아니다.',2);addDoll();phase='final';controls();},750);},850);}
-document.querySelectorAll('.topic').forEach(button=>button.addEventListener('click',()=>begin(button.dataset.topic)));
-next.addEventListener('click',()=>{if(paused||phase==='burst')return;if(phase==='final'){begin(topic);return;}if(count>=works[topic].length){burst();return;}addSentence(works[topic][count],++count);addDoll();controls();});
-stop.addEventListener('click',()=>{if(paused||phase!=='stack')return;paused=true;note.textContent='여기까지. …물론 생각은 언제든 바뀔 수 있다.';note.hidden=false;controls();});
-reset.addEventListener('click',()=>begin(topic));begin(topic);
-</script></body></html>
+const stage=document.getElementById('stage'),words=document.getElementById('words');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const colors=['#7662aa','#487d76','#b26273','#5579a9'];
+const scenes=[
+ {html:'결국 경험이다.',ms:3000},
+ {html:'<strong>그러나</strong> 발달심리학이<br>중요하지 않다는 것은 아니다.',ms:3600},
+ {html:'<strong>그러나</strong> 책을 읽었다고<br>아이를 키워 본 것은 아니다.',ms:3500},
+ {html:'<strong>그러나</strong> 아이를 키웠다고<br>모든 아이를 이해한 것은 아니다.',ms:3600},
+ {echo:[1],ms:950},
+ {echo:[3],ms:850},
+ {echo:[3,5,3],ms:900},
+ {echo:[3,5,7,5,3],ms:1050},
+ {burst:true,ms:800},
+ {html:'',ms:1150},
+ {html:'결국 심플한 것이 최고다.',className:'final',ms:3300},
+ {html:'<strong>그러나</strong> 복잡한 것이<br>중요하지 않다는 것은 아니다.',className:'quiet',ms:3900},
+ {html:'',ms:1000}
+];
+let index=0,timer=null,paused=false,animations=[],remaining=scenes[0].ms,deadline=0;
+function animate(el,frames,options){if(reduced.matches)return;animations.push(el.animate(frames,options));}
+function render(){
+ animations.forEach(a=>a.cancel());animations=[];
+ const current=scenes[index];
+ if(current.burst){
+  [...words.querySelectorAll('.echo-row span')].forEach((el,i)=>{
+   const angle=i*2.39996,dist=80+((i*37)%130);
+   animate(el,[{opacity:1,transform:'translate(0,0) scale(1)'},{opacity:0,transform:'translate('+Math.round(Math.cos(angle)*dist)+'px,'+Math.round(Math.sin(angle)*dist)+'px) scale(.75)'}],{duration:720,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+  });
+  return;
+ }
+ words.className='words '+(current.className||'');words.replaceChildren();
+ if(current.echo){
+  words.classList.add('echoes');
+  let n=0;current.echo.forEach(count=>{
+   const row=document.createElement('span');row.className='echo-row';
+   for(let i=0;i<count;i++){const word=document.createElement('span');word.textContent='그러나';word.style.color=colors[n%colors.length];word.style.fontSize=(count===1?1.5:count===3?1.02:count===5?.84:.66)+'em';n++;row.appendChild(word);}
+   words.appendChild(row);
+  });
+ }else{words.innerHTML=current.html;}
+ animate(words,[{opacity:0},{opacity:1}],{duration:current.echo?200:550,easing:'ease-out',fill:'both'});
+}
+function schedule(ms){remaining=ms;deadline=performance.now()+ms;timer=setTimeout(advance,ms);}
+function advance(){index=(index+1)%scenes.length;render();if(!paused&&!reduced.matches)schedule(scenes[index].ms);}
+function toggle(){
+ if(reduced.matches){index=(index+1)%scenes.length;if(scenes[index].burst)index=(index+1)%scenes.length;render();return;}
+ paused=!paused;stage.setAttribute('aria-pressed',String(paused));
+ if(paused){clearTimeout(timer);remaining=Math.max(0,deadline-performance.now());animations.forEach(a=>a.pause());}
+ else{animations.forEach(a=>a.play());schedule(remaining);}
+}
+stage.addEventListener('click',toggle);
+stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+reduced.addEventListener?.('change',()=>{clearTimeout(timer);index=0;paused=false;stage.setAttribute('aria-pressed','false');render();if(!reduced.matches)schedule(scenes[index].ms);});
+render();if(!reduced.matches)schedule(scenes[index].ms);
+</script>
+</body>
+</html>

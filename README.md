@@ -9,6 +9,7 @@ An independent project exploring knowledge structures, relationships and human e
 - `index.html` — main entry and ARC experience.
 - `lab/index.html` — LAB.
 - `research.html` — ARC research and methodology.
+- `academic.html` — ARC academic learning and research pathways (draft).
 - `cognitive-science.html` — SEEM cognitive science overview.
 - `preview.html` — perception experiments.
 - `imagine-preview.html` — color experiments.
@@ -36,6 +37,8 @@ An independent project exploring knowledge structures, relationships and human e
 | Future models | `future.html` |
 | Writing | `essays.html`, `essay-admin.html`, `essay-common.js`, `essay-public.js`, `essay-admin.js`, `essay-style.css` |
 | Research and data | `research.html`, `taxonomy.json`, `concepts.json` |
+| Academic pathways | `academic.html`, `academic.css`, `academic.js`, `academic-data.json` |
+| Knowledge navigator | `knowledge.html`, `knowledge.js`, `knowledge.css`, `knowledge-entries.json` |
 
 Historical-looking root files (such as `ARC_20261209.html`, `index 2.html`, `index-.html`, `index-14.html`, `index-2.html` and `imagine-test.html`) remain in place until internal references and external entry points are verified. This is an inventory, not a declaration that these files are unused. Dated `entry-preview-*.html` files are also candidates for a future archive review; do not delete until internal dependencies and published routes have been checked. The latest learning stylesheet extraction removes duplicated inline styles without removing existing public routes.
 

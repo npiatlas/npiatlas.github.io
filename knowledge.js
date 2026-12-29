@@ -38,6 +38,11 @@ function renderDetail(){const n=S.nodes.get(S.selected),e=entry(n.id),c=$('crumb
  if(n.children?.length){d.append(el('h3','하위 개념 ('+n.children.length+')','subheading'),detailLinks(n.children))}
  const l=linked(n.id);if(l.length)d.append(el('h3','함께 탐색할 개념','subheading'),detailLinks(l,true));
  const english=e?.en||n.en;const parentEnglish=chain(n.id).slice(0,-1).reverse().find(x=>x.en)?.en;const term=english||parentEnglish||n.ko;
+ const topic=n.root==='A01'?(n.id.startsWith('A01.8')||n.id.startsWith('A01.6.1')?'cognition':'biology'):n.root==='A03'?(n.id.startsWith('A03.11')?'statistics':'medicine'):n.root==='A04'?(n.id.startsWith('A04.1.7')?'art-therapy':'evidence'):n.root==='A05'||n.root==='A06'?'lifespan':n.root==='A07'?'bioethics':'medicine';
+ const academic=el('section',null,'academic-depth');academic.append(el('h3','학술 심화 탐구'));
+ if(e?.academic){const dl=el('dl');for(const [label,value] of [['핵심 원리',e.academic.concept],['탐구 방법',e.academic.method],['해석의 한계',e.academic.limitation]]){dl.append(el('dt',label),el('dd',value))}academic.append(dl,el('p',e.academic.status))}
+ else academic.append(el('p','이 항목의 개별 심화 해설은 아직 작성되지 않았습니다. 관련 학술 탐구 경로에서 선수 학습, 연구 질문, 공개 참고 자료와 과제를 확인할 수 있습니다.'));
+ const academyLink=el('a','관련 학술 탐구 경로 열기','academic-entry-link');academyLink.href='./academic.html?course='+encodeURIComponent(e?.academic?.course||topic);academyLink.target='_top';academic.append(academyLink);d.append(academic);
  const refs=el('section');refs.append(el('h3','관련 문헌 찾기','subheading'),el('p',(english?'검색어: ':'영문 명칭이 없는 항목의 검색 기준: ')+term,'fine'));const links=el('div',null,'research-links');
  for(const [label,base,query] of [['PubMed 검색','https://pubmed.ncbi.nlm.nih.gov/',term],['무료 원문 검색','https://pubmed.ncbi.nlm.nih.gov/','('+term+') AND free full text[Filter]'],['PMC 원문','https://pmc.ncbi.nlm.nih.gov/search/',term]]){const a=el('a',label);const u=new URL(base);u.searchParams.set('term',query);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';links.append(a)}
  const kci=el('a','KCI 국내 무료 원문');kci.href='https://www.kci.go.kr/kciportal/po/search/poArtiTextSear.kci';kci.target='_blank';kci.rel='noopener noreferrer';links.append(kci);

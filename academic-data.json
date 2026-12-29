@@ -1,0 +1,991 @@
+{
+  "version": "2026-12-29",
+  "kind": "ARC 자체 편집 학습 경로 · 검토용",
+  "groups": [
+    "학문의 기초",
+    "자연·생명",
+    "의학·건강",
+    "공학·기술",
+    "사회·제도",
+    "인문·예술"
+  ],
+  "levels": [
+    "기초",
+    "전공",
+    "연구"
+  ],
+  "courses": [
+    {
+      "id": "inquiry",
+      "group": "학문의 기초",
+      "level": "기초",
+      "title": "학술적 질문과 논증",
+      "en": "Academic inquiry & argumentation",
+      "question": "어떤 주장을 지식으로 받아들일 수 있는가?",
+      "prerequisites": [
+        "없음"
+      ],
+      "topics": [
+        "개념의 정의와 범위",
+        "연역·귀납·가설적 추론",
+        "반례와 대안 설명",
+        "연구윤리와 인용"
+      ],
+      "objectives": [
+        "주장·근거·추론을 분리하고 전제를 명시한다.",
+        "관찰 사실과 가치판단을 구분하고 반대 논증을 검토한다."
+      ],
+      "practice": "한 사회적 통념을 고른 뒤 전제, 주장, 반례, 출처와 결론의 조건을 한 페이지에 정리한다.",
+      "criterion": "반론이 원래 주장과 실제로 관련되는가? 인용한 자료가 결론을 뒷받침하는 범위를 명시했는가?",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy · Scientific Method",
+          "url": "https://plato.stanford.edu/entries/scientific-method/",
+          "type": "학술 참고문헌"
+        }
+      ],
+      "links": [
+        {
+          "label": "비판적 탐구",
+          "url": "./civic-thinking.html"
+        },
+        {
+          "label": "철학",
+          "url": "./study.html?field=philosophy"
+        }
+      ],
+      "related": [
+        "statistics",
+        "history",
+        "evidence"
+      ]
+    },
+    {
+      "id": "mathematics",
+      "group": "학문의 기초",
+      "level": "기초",
+      "title": "선형대수와 수학적 모델링",
+      "en": "Linear algebra & mathematical modeling",
+      "question": "복잡한 대상을 좌표와 변환으로 어떻게 표현하는가?",
+      "prerequisites": [
+        "함수·방정식",
+        "벡터의 기본"
+      ],
+      "topics": [
+        "연립방정식과 행렬",
+        "벡터공간·기저·차원",
+        "직교투영과 최소제곱",
+        "고유값·고유벡터"
+      ],
+      "objectives": [
+        "기저 변화와 선형변환을 구분하고 표현한다.",
+        "최소제곱을 관측값과 모형의 오차에 연결한다."
+      ],
+      "practice": "두 변수의 작은 관측 자료를 행렬로 표현하고 선형모형의 예측 오차를 손계산 또는 코드로 비교한다.",
+      "criterion": "계산 결과의 기하학적 의미와 모형의 가정을 함께 설명했는가?",
+      "sources": [
+        {
+          "title": "MIT OCW · 18.06SC Linear Algebra (2011)",
+          "url": "https://live.ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/syllabus/",
+          "type": "공개 강의 계획"
+        }
+      ],
+      "links": [
+        {
+          "label": "수학 아틀라스",
+          "url": "./math-learning.html"
+        },
+        {
+          "label": "데이터",
+          "url": "./study.html?field=data"
+        }
+      ],
+      "related": [
+        "statistics",
+        "physics",
+        "computing"
+      ]
+    },
+    {
+      "id": "statistics",
+      "group": "학문의 기초",
+      "level": "전공",
+      "title": "확률·통계와 추론",
+      "en": "Probability, statistics & inference",
+      "question": "표본에서 모집단에 관한 불확실한 결론을 어떻게 도출하는가?",
+      "prerequisites": [
+        "함수와 집합",
+        "기초 대수"
+      ],
+      "topics": [
+        "조건부 확률·베이즈 정리",
+        "확률분포·표집",
+        "추정·신뢰구간",
+        "가설 검정과 회귀"
+      ],
+      "objectives": [
+        "확률적 가정과 추정 불확실성을 분리한다.",
+        "효과 크기와 표본 크기, 유의확률을 구별한다."
+      ],
+      "practice": "가상의 동일 모집단에서 표본 크기를 달리해 평균과 신뢰구간을 반복 계산하고 구간 폭이 변하는 이유를 설명한다.",
+      "criterion": "유의확률을 귀무가설이 참일 확률로 해석하지 않고, 모형 가정 및 표집 한계를 적었는가?",
+      "sources": [
+        {
+          "title": "MIT OCW · 18.05 Introduction to Probability and Statistics (2022)",
+          "url": "https://live.ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+          "type": "공개 학부 강의"
+        }
+      ],
+      "links": [
+        {
+          "label": "수학",
+          "url": "./study.html?field=math"
+        },
+        {
+          "label": "데이터",
+          "url": "./study.html?field=data"
+        },
+        {
+          "label": "측정의 품질",
+          "url": "./knowledge.html?node=A03.11"
+        }
+      ],
+      "related": [
+        "mathematics",
+        "evidence",
+        "society"
+      ]
+    },
+    {
+      "id": "physics",
+      "group": "자연·생명",
+      "level": "전공",
+      "title": "물리학과 화학의 원리",
+      "en": "Physical & chemical principles",
+      "question": "물질과 운동을 지배하는 법칙은 어디까지 적용되는가?",
+      "prerequisites": [
+        "기초 수학",
+        "단위·차원"
+      ],
+      "topics": [
+        "운동량·에너지 보존",
+        "전자 구조와 결합",
+        "열역학·평형",
+        "반응속도와 촉매"
+      ],
+      "objectives": [
+        "물리 모형에서 계와 경계조건을 정의한다.",
+        "평형 조건과 반응에 걸리는 시간을 구분한다."
+      ],
+      "practice": "마찰이 없는 계와 마찰이 있는 계를 비교하는 에너지 수지를 세우고, 화학에서 에너지 변화와 반응속도가 다른 개념임을 도식화한다.",
+      "criterion": "물리량의 단위와 이상화 조건, 현실에서 모형이 빗나가는 이유를 명시했는가?",
+      "sources": [
+        {
+          "title": "MIT OCW · Classical Mechanics (2016)",
+          "url": "https://www.ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+          "type": "공개 강의"
+        },
+        {
+          "title": "MIT OCW · Principles of Chemical Science (2008)",
+          "url": "https://www.ocw.mit.edu/courses/5-111-principles-of-chemical-science-fall-2008/",
+          "type": "공개 강의"
+        }
+      ],
+      "links": [
+        {
+          "label": "물리학",
+          "url": "./study.html?field=physics"
+        },
+        {
+          "label": "화학",
+          "url": "./study.html?field=chemistry"
+        }
+      ],
+      "related": [
+        "mathematics",
+        "biology",
+        "engineering"
+      ]
+    },
+    {
+      "id": "biology",
+      "group": "자연·생명",
+      "level": "전공",
+      "title": "분자·세포생물학",
+      "en": "Molecular & cellular biology",
+      "question": "분자 수준의 구조와 반응이 생명의 기능을 어떻게 만들어내는가?",
+      "prerequisites": [
+        "화학 결합과 에너지",
+        "세포의 기본 구조"
+      ],
+      "topics": [
+        "DNA와 유전자 발현",
+        "막의 구조와 물질 이동",
+        "대사와 에너지 전달",
+        "신호전달·세포주기·분화"
+      ],
+      "objectives": [
+        "분자 구조, 세포 기능, 생리적 결과를 서로 다른 설명 층위로 구분한다.",
+        "변인을 조작하는 실험과 관찰 실험을 구별한다."
+      ],
+      "practice": "한 막 단백질의 기능을 교과서에서 찾아 막전위 또는 대사와 연관된 인과 가설을 제안하고, 대조군이 있는 검증 계획을 글로 설계한다.",
+      "criterion": "구조와 기능을 혼동하지 않았는가? 가설을 반박할 수 있는 관찰을 명시했는가?",
+      "sources": [
+        {
+          "title": "OpenStax · Biology 2e (2018)",
+          "url": "https://openstax.org/books/biology-2e/pages/preface",
+          "type": "공개 교재"
+        },
+        {
+          "title": "OpenStax · Regulation of Gene Expression",
+          "url": "https://openstax.org/books/biology-2e/pages/16-1-regulation-of-gene-expression",
+          "type": "교재 단원"
+        }
+      ],
+      "links": [
+        {
+          "label": "분자생명",
+          "url": "./knowledge.html?node=A01.1"
+        },
+        {
+          "label": "세포생물학",
+          "url": "./knowledge.html?node=A01.2"
+        },
+        {
+          "label": "생명과학",
+          "url": "./study.html?field=biology"
+        }
+      ],
+      "related": [
+        "physics",
+        "medicine",
+        "cognition"
+      ]
+    },
+    {
+      "id": "ecology",
+      "group": "자연·생명",
+      "level": "전공",
+      "title": "생태학·지구 시스템",
+      "en": "Ecology & Earth systems",
+      "question": "생물권과 물리적 환경은 어떤 흐름과 되먹임으로 연결되는가?",
+      "prerequisites": [
+        "기초 생물학",
+        "비율·그래프"
+      ],
+      "topics": [
+        "개체군과 종간 상호작용",
+        "물질 순환과 에너지 흐름",
+        "생태계 변화와 피드백",
+        "공간·시간 규모와 인간 활동"
+      ],
+      "objectives": [
+        "개체, 개체군, 군집, 생태계 수준의 변수를 구분한다.",
+        "경계 설정에 따라 물질수지가 달라지는 이유를 설명한다."
+      ],
+      "practice": "도시의 가로수 한 그루를 중심으로 햇빛, 물, 탄소, 토양생물과 인간 활동의 연결도를 만들고 관측값과 추정값을 구분한다.",
+      "criterion": "시스템 경계와 측정 가능한 변수를 표시했는가? 단일 관측을 전체 생태계에 과잉 일반화하지 않았는가?",
+      "sources": [
+        {
+          "title": "MIT OCW · Ecology I: The Earth System (2009)",
+          "url": "https://www.ocw.mit.edu/courses/1-018j-ecology-i-the-earth-system-fall-2009/",
+          "type": "공개 학부 강의"
+        }
+      ],
+      "links": [
+        {
+          "label": "진화·생태",
+          "url": "./knowledge.html?node=A01.10"
+        },
+        {
+          "label": "환경",
+          "url": "./study.html?field=environment"
+        },
+        {
+          "label": "농업",
+          "url": "./study.html?field=agriculture"
+        }
+      ],
+      "related": [
+        "biology",
+        "engineering",
+        "society"
+      ]
+    },
+    {
+      "id": "medicine",
+      "group": "의학·건강",
+      "level": "전공",
+      "title": "기초의학·병태생리·병리학",
+      "en": "Basic medicine & pathophysiology",
+      "question": "정상 기능에서 질병의 기전과 관찰 가능한 변화까지 어떻게 연결하는가?",
+      "prerequisites": [
+        "분자·세포생물학",
+        "기초 생리학"
+      ],
+      "topics": [
+        "항상성과 기관계",
+        "염증·면역·세포 손상",
+        "조직 형태와 기능 변화",
+        "진단적 측정과 질병 경과"
+      ],
+      "objectives": [
+        "원인, 기전, 형태 변화, 증상, 검사 지표를 구분한다.",
+        "동일 증상에 복수의 기전이 가능함을 설명한다."
+      ],
+      "practice": "교과서에서 한 생리 기전을 선택해 정상 상태와 변화 상태를 비교하는 개념 지도를 작성한다. 가상의 사례로만 다룬다.",
+      "criterion": "기전 가설과 관찰값을 구별했는가? 지도에서 임상 진단이나 치료 권고를 도출하지 않았는가?",
+      "sources": [
+        {
+          "title": "OpenStax · Biology 2e, 기관계와 면역 단원",
+          "url": "https://openstax.org/books/biology-2e/pages/preface",
+          "type": "기초 생명과학 참고 교재"
+        },
+        {
+          "title": "PubMed · 의생명 문헌 검색",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/",
+          "type": "문헌 데이터베이스"
+        }
+      ],
+      "links": [
+        {
+          "label": "생리학·항상성",
+          "url": "./knowledge.html?node=A01.6"
+        },
+        {
+          "label": "질병",
+          "url": "./knowledge.html?node=A02"
+        },
+        {
+          "label": "병리학",
+          "url": "./knowledge.html?node=A03.3"
+        }
+      ],
+      "related": [
+        "biology",
+        "evidence",
+        "cognition"
+      ]
+    },
+    {
+      "id": "evidence",
+      "group": "의학·건강",
+      "level": "연구",
+      "title": "근거 평가와 문헌고찰",
+      "en": "Evidence appraisal & literature review",
+      "question": "한 연구의 결과가 실제로 무엇을 말할 수 있는가?",
+      "prerequisites": [
+        "확률·통계",
+        "학술적 질문과 논증"
+      ],
+      "topics": [
+        "질문과 검색 전략",
+        "연구설계·교란·선택 편향",
+        "효과 추정치와 불확실성",
+        "문헌 선별·보고·연구윤리"
+      ],
+      "objectives": [
+        "자료 유형에 맞는 평가 기준을 선택한다.",
+        "보고의 충실성과 연구 결과의 신뢰성을 구별한다."
+      ],
+      "practice": "한 가지 비임상적 연구 질문으로 검색식을 작성하고, 찾은 논문 2편을 연구설계·표본·결과·한계·원문 위치로 비교한다.",
+      "criterion": "검색일과 포함 기준을 남겼는가? PRISMA 보고 체크리스트만으로 근거 수준을 판정하지 않았는가?",
+      "sources": [
+        {
+          "title": "PRISMA 2020 · 체계적 문헌고찰 보고 지침",
+          "url": "https://www.prisma-statement.org/prisma-2020",
+          "type": "보고 지침"
+        },
+        {
+          "title": "PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/",
+          "type": "무료 원문 저장소"
+        }
+      ],
+      "links": [
+        {
+          "label": "치료 평가·안전성",
+          "url": "./knowledge.html?node=A04.10"
+        },
+        {
+          "label": "측정의 품질",
+          "url": "./knowledge.html?node=A03.11"
+        }
+      ],
+      "related": [
+        "statistics",
+        "medicine",
+        "art-therapy"
+      ]
+    },
+    {
+      "id": "cognition",
+      "group": "의학·건강",
+      "level": "전공",
+      "title": "인지과학과 심리학",
+      "en": "Cognitive science & psychology",
+      "question": "지각·기억·행동을 실험과 이론으로 어떻게 설명하는가?",
+      "prerequisites": [
+        "기초 생물학",
+        "연구설계 입문"
+      ],
+      "topics": [
+        "신경계와 감각 변환",
+        "지각·주의·기억",
+        "학습과 의사결정",
+        "심리측정·실험설계"
+      ],
+      "objectives": [
+        "신경 수준과 행동 수준의 설명을 분리하고 연결한다.",
+        "반응시간이나 정확도의 변화에 대한 경쟁 가설을 제안한다."
+      ],
+      "practice": "SEEM의 지각 체험 하나를 선택하여 자극 조건, 측정 변수, 대조 조건을 정하고 예상 결과의 경쟁 설명 두 가지를 제시한다. 실제 참가자 수집은 하지 않는다.",
+      "criterion": "착시 체험을 진단검사로 오해하지 않고, 과제의 신뢰도와 타당도 요구를 구별했는가?",
+      "sources": [
+        {
+          "title": "OpenStax · Psychology 2e (2020)",
+          "url": "https://openstax.org/books/psychology-2e/pages/preface",
+          "type": "공개 교재"
+        }
+      ],
+      "links": [
+        {
+          "label": "뇌·인지·행동",
+          "url": "./knowledge.html?node=A01.8"
+        },
+        {
+          "label": "인지과학",
+          "url": "./cognitive-science.html"
+        },
+        {
+          "label": "시지각 체험",
+          "url": "./perception-science.html"
+        }
+      ],
+      "related": [
+        "biology",
+        "statistics",
+        "art-therapy"
+      ]
+    },
+    {
+      "id": "art-therapy",
+      "group": "의학·건강",
+      "level": "연구",
+      "title": "예술 기반 중재 연구",
+      "en": "Research on arts-based interventions",
+      "question": "창작 활동과 치료 관계의 요소를 어떤 방법으로 연구할 수 있는가?",
+      "prerequisites": [
+        "심리학·연구설계",
+        "윤리와 근거 평가"
+      ],
+      "topics": [
+        "치료와 일반 창작 활동의 구분",
+        "조작적 정의·중재 충실도",
+        "질적 자료와 양적 결과",
+        "비교군·맥락·연구윤리"
+      ],
+      "objectives": [
+        "중재 내용, 연구 참여자, 결과 측정 및 비교 조건을 구별한다.",
+        "질적 주제와 양적 효과가 답하는 질문을 구분한다."
+      ],
+      "practice": "공개 문헌 한 편에서 연구 대상, 활동, 치료 관계, 평가 지표를 추출하고 다른 집단에 일반화할 때의 한계를 기록한다.",
+      "criterion": "치료 효과를 자료 없이 단정하지 않고, 기법 자체와 치료 맥락을 분리해 기술했는가?",
+      "sources": [
+        {
+          "title": "American Art Therapy Association · About Art Therapy",
+          "url": "https://arttherapy.org/about-art-therapy/",
+          "type": "전문기관 분야 소개"
+        },
+        {
+          "title": "PRISMA 2020",
+          "url": "https://www.prisma-statement.org/prisma-2020",
+          "type": "문헌고찰 보고 지침"
+        }
+      ],
+      "links": [
+        {
+          "label": "미술치료",
+          "url": "./knowledge.html?node=A04.1.7.1"
+        },
+        {
+          "label": "인지·심리 회복",
+          "url": "./knowledge.html?node=A05.7"
+        },
+        {
+          "label": "MATERIA",
+          "url": "./material.html"
+        }
+      ],
+      "related": [
+        "cognition",
+        "evidence",
+        "arts"
+      ]
+    },
+    {
+      "id": "lifespan",
+      "group": "의학·건강",
+      "level": "전공",
+      "title": "재활·노화와 기능의 생애과학",
+      "en": "Rehabilitation, ageing & functioning",
+      "question": "질병 유무와 별개로 삶의 기능과 참여를 어떻게 이해하는가?",
+      "prerequisites": [
+        "기초 생리학",
+        "사회학 입문"
+      ],
+      "topics": [
+        "신체 기능과 일상 활동",
+        "환경과 사회 참여",
+        "노화의 개인차와 종단 연구",
+        "기능 변화의 측정"
+      ],
+      "objectives": [
+        "질병 분류와 기능 분류의 목적을 구별한다.",
+        "신체 상태, 환경 및 참여의 상호관계를 설명한다."
+      ],
+      "practice": "가상의 두 노인 사례에서 같은 신체 조건이라도 환경 차이로 활동과 참여가 달라지는 이유를 비교하고 측정 계획을 세운다.",
+      "criterion": "연령만으로 기능 수준을 추정하지 않고 환경·과제 조건과 당사자의 목표를 구분했는가?",
+      "sources": [
+        {
+          "title": "WHO · International Classification of Functioning, Disability and Health (ICF)",
+          "url": "https://www.who.int/Standards/Classifications/International-Classification-of-Functioning-Disability-and-Health",
+          "type": "국제 분류 안내"
+        },
+        {
+          "title": "WHO · Healthy ageing and functional ability (2020)",
+          "url": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability",
+          "type": "전문기관 참고자료"
+        }
+      ],
+      "links": [
+        {
+          "label": "회복 아틀라스",
+          "url": "./knowledge.html?node=A05"
+        },
+        {
+          "label": "노화 아틀라스",
+          "url": "./knowledge.html?node=A06"
+        },
+        {
+          "label": "보건학",
+          "url": "./study.html?field=public-health"
+        }
+      ],
+      "related": [
+        "medicine",
+        "cognition",
+        "society"
+      ]
+    },
+    {
+      "id": "bioethics",
+      "group": "의학·건강",
+      "level": "연구",
+      "title": "생명윤리·죽음학·돌봄",
+      "en": "Bioethics, death & care",
+      "question": "삶의 마지막을 이해할 때 생물학적 설명과 윤리적 판단은 어떻게 구별되는가?",
+      "prerequisites": [
+        "학술적 논증",
+        "기초 생명과학"
+      ],
+      "topics": [
+        "생물학적 죽음의 개념",
+        "자율성·존엄·가치의 충돌",
+        "돌봄과 삶의 질",
+        "사별·문화·제도"
+      ],
+      "objectives": [
+        "의학적 사실과 윤리적·법적 판단의 층위를 분리한다.",
+        "다양한 돌봄 맥락의 이해관계와 해석 한계를 검토한다."
+      ],
+      "practice": "공개된 철학적 논의와 WHO의 돌봄 개요를 읽고 동일 개념에 대한 생물학·윤리·사회적 질문이 어떻게 다른지 비교한다.",
+      "criterion": "개념에 대한 논증을 실제 개인의 의료·법적 의사결정 지침으로 일반화하지 않았는가?",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy · The Definition of Death",
+          "url": "https://plato.stanford.edu/entries/death-definition/",
+          "type": "학술 참고문헌"
+        },
+        {
+          "title": "WHO · Palliative care (2020)",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/palliative-care",
+          "type": "전문기관 개요"
+        }
+      ],
+      "links": [
+        {
+          "label": "죽음 아틀라스",
+          "url": "./knowledge.html?node=A07"
+        },
+        {
+          "label": "윤리·의사결정",
+          "url": "./knowledge.html?node=A07.4"
+        },
+        {
+          "label": "철학",
+          "url": "./study.html?field=philosophy"
+        }
+      ],
+      "related": [
+        "medicine",
+        "lifespan",
+        "inquiry"
+      ]
+    },
+    {
+      "id": "computing",
+      "group": "공학·기술",
+      "level": "전공",
+      "title": "컴퓨터과학과 알고리즘",
+      "en": "Computer science & algorithms",
+      "question": "정보를 어떻게 표현하고 문제를 반복 가능한 절차로 해결하는가?",
+      "prerequisites": [
+        "논리적 추론",
+        "기초 수학"
+      ],
+      "topics": [
+        "자료형·제어 흐름·함수",
+        "자료구조와 탐색",
+        "계산 비용과 경계 사례",
+        "테스트·데이터 재현성"
+      ],
+      "objectives": [
+        "문제 정의와 구현을 구별하고 입력·출력을 설계한다.",
+        "실행 시간과 정확성의 요구 조건을 테스트한다."
+      ],
+      "practice": "작은 분류 트리에서 한글과 영문 개념을 찾는 함수와 테스트를 작성하고, 중복·빈 검색·없는 항목의 동작을 검증한다.",
+      "criterion": "알고리즘 설명, 테스트 케이스, 실패 조건, 결과를 다시 실행할 방법이 있는가?",
+      "sources": [
+        {
+          "title": "MIT OCW · Introductory Programming",
+          "url": "https://www.ocw.mit.edu/collections/introductory-programming/",
+          "type": "공개 강의 목록"
+        }
+      ],
+      "links": [
+        {
+          "label": "컴퓨터과학",
+          "url": "./study.html?field=computer-science"
+        },
+        {
+          "label": "지식 탐색",
+          "url": "./knowledge.html"
+        }
+      ],
+      "related": [
+        "mathematics",
+        "engineering",
+        "statistics"
+      ]
+    },
+    {
+      "id": "engineering",
+      "group": "공학·기술",
+      "level": "전공",
+      "title": "공학적 설계와 시스템",
+      "en": "Engineering design & systems",
+      "question": "원리를 실제 작동하는 시스템으로 바꿀 때 어떤 제약이 생기는가?",
+      "prerequisites": [
+        "물리 원리",
+        "기초 수학·컴퓨팅"
+      ],
+      "topics": [
+        "요구사항과 제약",
+        "모델링·물질/에너지 수지",
+        "설계 대안과 실패 모드",
+        "검증·사용성과 안전"
+      ],
+      "objectives": [
+        "요구사항을 검증 가능한 기준으로 변환한다.",
+        "재료·기능·환경·사용성 사이의 상충을 평가한다."
+      ],
+      "practice": "비의료용 고령친화 학습 도구를 설계하여 글자 크기, 조작 단계, 전력, 비용, 오류 복구에 대한 요구사항과 시험 계획을 표로 만든다.",
+      "criterion": "선택한 설계의 근거와 포기한 대안, 실패 시 위험을 명시했는가?",
+      "sources": [
+        {
+          "title": "MIT OCW · Classical Mechanics",
+          "url": "https://www.ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+          "type": "기초 물리 공개 강의"
+        },
+        {
+          "title": "MIT OCW · Introductory Programming",
+          "url": "https://www.ocw.mit.edu/collections/introductory-programming/",
+          "type": "기초 컴퓨팅 공개 강의"
+        }
+      ],
+      "links": [
+        {
+          "label": "기계공학",
+          "url": "./study.html?field=mechanical-engineering"
+        },
+        {
+          "label": "재료공학",
+          "url": "./study.html?field=materials-engineering"
+        },
+        {
+          "label": "디자인",
+          "url": "./study.html?field=design"
+        }
+      ],
+      "related": [
+        "physics",
+        "computing",
+        "arts"
+      ]
+    },
+    {
+      "id": "economics",
+      "group": "사회·제도",
+      "level": "전공",
+      "title": "경제학과 정책 분석",
+      "en": "Economics & policy analysis",
+      "question": "개인의 선택과 사회 제도가 시장·분배에 어떤 영향을 미치는가?",
+      "prerequisites": [
+        "비율·함수·그래프"
+      ],
+      "topics": [
+        "기회비용·선택·한계분석",
+        "수요·공급과 시장구조",
+        "외부효과와 공공재",
+        "거시 지표·정책과 인과 추론"
+      ],
+      "objectives": [
+        "경제적 효율성과 분배적 형평성을 구분한다.",
+        "정책을 설명할 때 지표 변화와 인과 효과를 구별한다."
+      ],
+      "practice": "가상의 교통 혼잡 완화 정책을 두 가지로 설정하고 비용·편익, 외부효과, 분배 효과, 필요한 검증 자료를 비교한다.",
+      "criterion": "모형의 가정과 이해관계자별 영향을 별도로 명시했는가?",
+      "sources": [
+        {
+          "title": "OpenStax · Principles of Economics 3e (2022)",
+          "url": "https://openstax.org/books/principles-economics-3e/pages/preface",
+          "type": "공개 교재"
+        }
+      ],
+      "links": [
+        {
+          "label": "경제학",
+          "url": "./study.html?field=economy"
+        },
+        {
+          "label": "금융 기초",
+          "url": "./finance-learning.html"
+        },
+        {
+          "label": "행정",
+          "url": "./study.html?field=administration"
+        }
+      ],
+      "related": [
+        "statistics",
+        "society",
+        "institutions"
+      ]
+    },
+    {
+      "id": "society",
+      "group": "사회·제도",
+      "level": "전공",
+      "title": "사회학·인구와 제도",
+      "en": "Sociology, population & institutions",
+      "question": "개인의 경험은 집단·제도·인구구조와 어떻게 연결되는가?",
+      "prerequisites": [
+        "학술적 논증",
+        "기초 통계"
+      ],
+      "topics": [
+        "사회구조와 행위",
+        "불평등·계층·가족",
+        "인구 변화와 사회 정책",
+        "설문·면담·비교 연구"
+      ],
+      "objectives": [
+        "개인 수준 설명과 구조적 설명을 구별한다.",
+        "질적 사례와 모집단 통계의 연구 질문을 비교한다."
+      ],
+      "practice": "고령친화 사회의 이동 문제를 예로 개인·가족·지역사회·국가 층위의 설명과 자료 요구를 정리한다.",
+      "criterion": "특정 사례를 전체 인구로 일반화하지 않았는가? 서로 다른 수준의 자료를 연결하는 논리가 있는가?",
+      "sources": [
+        {
+          "title": "OpenStax · Introduction to Sociology 3e (2021)",
+          "url": "https://openstax.org/books/introduction-sociology-3e/pages/preface",
+          "type": "공개 교재"
+        }
+      ],
+      "links": [
+        {
+          "label": "사회학",
+          "url": "./study.html?field=sociology"
+        },
+        {
+          "label": "인구구조 변화",
+          "url": "./knowledge.html?node=A06.9.5"
+        },
+        {
+          "label": "사회·직업 복귀",
+          "url": "./knowledge.html?node=A05.9"
+        }
+      ],
+      "related": [
+        "economics",
+        "institutions",
+        "history"
+      ]
+    },
+    {
+      "id": "institutions",
+      "group": "사회·제도",
+      "level": "전공",
+      "title": "정치학·헌법·공공 제도",
+      "en": "Political science, constitutional law & public institutions",
+      "question": "권력은 어떻게 정당화되고 제한되며 통제되는가?",
+      "prerequisites": [
+        "학술적 논증",
+        "사회 제도의 기본"
+      ],
+      "topics": [
+        "국가·정당성·정치체제",
+        "권력 분립과 상호 견제",
+        "헌법의 기본권과 기관",
+        "정책 결정·집행·평가"
+      ],
+      "objectives": [
+        "정치적 주장, 제도의 규범, 실제 운영 양상을 구별한다.",
+        "헌법 원문에 근거하여 국가기관의 역할을 확인한다."
+      ],
+      "practice": "대한민국헌법에서 입법·행정·사법에 관한 조문을 읽고 각 기관의 권한과 견제 관계를 화살표로 표현한다. 해석이 필요한 부분은 별도로 표시한다.",
+      "criterion": "기사의 의견을 조문 자체로 인용하지 않았는가? 조문·판례·정치적 평가의 차이를 설명했는가?",
+      "sources": [
+        {
+          "title": "국가법령정보센터 · 대한민국헌법",
+          "url": "https://www.law.go.kr/법령/대한민국헌법",
+          "type": "국내 법령 원문"
+        },
+        {
+          "title": "OpenStax · Introduction to Political Science 참고문헌",
+          "url": "https://openstax.org/books/introduction-political-science/pages/1-suggested-readings",
+          "type": "교과 참고문헌"
+        }
+      ],
+      "links": [
+        {
+          "label": "정치학",
+          "url": "./study.html?field=politics"
+        },
+        {
+          "label": "법학",
+          "url": "./study.html?field=law"
+        },
+        {
+          "label": "사회와 제도 읽기",
+          "url": "./civic-thinking.html"
+        }
+      ],
+      "related": [
+        "inquiry",
+        "economics",
+        "society"
+      ]
+    },
+    {
+      "id": "history",
+      "group": "인문·예술",
+      "level": "전공",
+      "title": "역사학·문화·사료 비판",
+      "en": "History, culture & source criticism",
+      "question": "남겨진 자료로 과거에 관한 논증을 어떻게 구성하는가?",
+      "prerequisites": [
+        "학술적 독해와 글쓰기"
+      ],
+      "topics": [
+        "1차 사료와 2차 문헌",
+        "저자·시기·생산 맥락",
+        "사료의 선택과 침묵",
+        "비교사·문화사·역사서술"
+      ],
+      "objectives": [
+        "사료가 보여주는 것과 사료로부터 추론하는 것을 구별한다.",
+        "서로 다른 사료의 편향 및 맥락을 비교한다."
+      ],
+      "practice": "공개 기록물이나 역사적 자료 두 개를 선택하여 작성자·목적·대상·한계를 기록하고 상반된 역사 해석의 근거를 비교한다.",
+      "criterion": "현재의 기준을 과거 자료에 자동 적용하지 않았는가? 서로 다른 사료로 주장을 교차 검토했는가?",
+      "sources": [
+        {
+          "title": "MIT OCW · Theories and Methods in the Study of History (2022)",
+          "url": "https://ocw.mit.edu/courses/21h-390-theories-and-methods-in-the-study-of-history-fall-2022/pages/syllabus/",
+          "type": "공개 강의 계획"
+        }
+      ],
+      "links": [
+        {
+          "label": "역사학",
+          "url": "./study.html?field=history"
+        },
+        {
+          "label": "인류학",
+          "url": "./study.html?field=anthropology"
+        },
+        {
+          "label": "고전 읽기",
+          "url": "./classics-reading.html"
+        }
+      ],
+      "related": [
+        "inquiry",
+        "society",
+        "arts"
+      ]
+    },
+    {
+      "id": "arts",
+      "group": "인문·예술",
+      "level": "전공",
+      "title": "미학·예술·시각문화",
+      "en": "Aesthetics, art & visual culture",
+      "question": "예술 경험과 작품의 의미는 어떻게 기술하고 논증할 수 있는가?",
+      "prerequisites": [
+        "학술적 독해",
+        "기초 시각 표현"
+      ],
+      "topics": [
+        "미적 경험과 판단",
+        "형식·매체와 맥락",
+        "관찰과 해석의 차이",
+        "작품 분석·비평·저작권"
+      ],
+      "objectives": [
+        "작품의 관찰 가능한 형식과 개인적 해석을 구분한다.",
+        "매체·제작 맥락·관람자 경험을 비교한다."
+      ],
+      "practice": "공개 도메인 또는 직접 만든 작품 하나를 선택해 구성, 색, 재료, 맥락, 두 가지 가능한 해석을 기록하고 해석의 근거를 설명한다.",
+      "criterion": "하나의 미적 판단을 객관적 사실로 단정하지 않았는가? 이미지 재사용 권리와 출처를 확인했는가?",
+      "sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy · The Concept of the Aesthetic",
+          "url": "https://plato.stanford.edu/entries/aesthetic-concept/",
+          "type": "학술 참고문헌"
+        }
+      ],
+      "links": [
+        {
+          "label": "예술",
+          "url": "./study.html?field=art"
+        },
+        {
+          "label": "시각과 색채",
+          "url": "./color-science.html"
+        },
+        {
+          "label": "매체 연구",
+          "url": "./material.html"
+        }
+      ],
+      "related": [
+        "history",
+        "cognition",
+        "art-therapy"
+      ]
+    }
+  ]
+}

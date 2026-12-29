@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="ARC ATLAS VITAE의 대학 학습·연구 탐구 경로.">
+<title>학술 탐구 · ARC ATLAS VITAE</title>
+<link rel="stylesheet" href="./academic.css">
+<script defer src="./academic.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./index.html?labChoice=1">ARC · ATLAS · <span>VITAE</span></a>
+  <nav aria-label="주 메뉴"><a href="./research.html#knowledge">지식 탐색</a><a href="./classification-map.html">국제 분류</a><a href="./study.html">학문별 자료</a><a href="./lab/index.html">LAB</a></nav>
+</header>
+<main class="shell">
+  <section class="intro">
+    <div>
+      <p class="eyebrow">ACADEMIC ATLAS</p>
+      <h1>학술 탐구</h1>
+      <p class="lede">학문의 토대에서 전공의 핵심 질문으로, 개념 이해에서 독립적인 연구로.</p>
+    </div>
+    <div class="counter"><span id="courseCount">—</span><small>학습 경로</small></div>
+  </section>
+  <section class="levels" aria-label="학습 깊이">
+    <div><span>Foundation</span><h2>기초</h2><p>개념·논증·수학적 언어</p></div>
+    <div><span>Discipline</span><h2>전공</h2><p>원리·모형·방법·검증</p></div>
+    <div><span>Research</span><h2>연구</h2><p>질문·근거·한계·재현</p></div>
+  </section>
+  <div class="layout">
+    <aside class="directory" aria-labelledby="directory-title">
+      <div class="aside-head"><h2 id="directory-title">학습 경로</h2><span id="progressCount"></span></div>
+      <label for="search">학문·개념 검색</label>
+      <input id="search" type="search" placeholder="예: 세포, 헌법, statistics" autocomplete="off">
+      <div class="filters">
+        <div><label for="group">분야</label><select id="group"><option value="">전체 분야</option></select></div>
+        <div><label for="level">단계</label><select id="level"><option value="">전체 단계</option></select></div>
+      </div>
+      <p id="resultCount" role="status" class="muted">경로를 불러오는 중입니다.</p>
+      <nav id="courseList" aria-label="학습 경로 목록"></nav>
+      <button type="button" class="quiet" id="clear">검색 및 필터 초기화</button>
+    </aside>
+    <div class="content">
+      <article id="course" aria-labelledby="courseTitle">
+        <p>학습 경로를 불러오는 중입니다.</p>
+      </article>
+      <section class="research" id="notebook" aria-labelledby="notebookTitle" hidden>
+        <header><div><p class="eyebrow">RESEARCH NOTE</p><h2 id="notebookTitle">나의 탐구 기록</h2></div><button id="download" type="button">기록 내보내기</button></header>
+        <p class="muted">선택한 경로별로 저장됩니다. 이 브라우저에만 보관되며, 개인 식별 정보나 실제 환자 정보는 입력하지 마세요.</p>
+        <form id="noteForm">
+          <div class="note-grid">
+            <div class="full"><label for="question">연구 질문</label><textarea id="question" rows="2" placeholder="무엇을 알고 싶은가?"></textarea></div>
+            <div><label for="method">방법과 검증 기준</label><textarea id="method" rows="4" placeholder="어떤 자료, 비교 조건, 기준을 쓸 것인가?"></textarea></div>
+            <div><label for="citation">자료의 출처</label><textarea id="citation" rows="4" placeholder="저자·연도·제목·DOI/URL·페이지"></textarea></div>
+            <div><label for="claim">관찰·결과와 해석</label><textarea id="claim" rows="4" placeholder="자료에서 직접 확인한 것과 해석을 구분"></textarea></div>
+            <div><label for="limitation">대안 설명과 한계</label><textarea id="limitation" rows="4" placeholder="편향, 불확실성, 반례, 일반화의 범위"></textarea></div>
+          </div>
+          <p class="save-status" id="saveStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+  <details class="standard"><summary>학술 편집 원칙 · 출처와 검토 상태</summary>
+    <div>
+      <p>이 페이지는 ARC가 독립적으로 편집한 탐구 경로입니다. 서울대학교 교육과정의 기초·전공 및 연구역량 구분을 참고했지만, 서울대의 정규 교과목이나 학점·학위 과정이 아니며 대학의 검토를 받은 자료도 아닙니다. 개별 경로는 강의 전체가 아니라 학습 안내와 자체 과제입니다.</p>
+      <ul><li>주장에는 원자료를 연결하고, 직접 관찰과 해석을 구분합니다.</li><li>연구 설계에 맞춰 근거를 평가하고 결과의 적용 범위와 한계를 기록합니다.</li><li>보고 지침을 근거 수준 판정으로 대체하지 않습니다. 진단·치료 지침을 제공하지 않습니다.</li><li>공개 열람과 재사용은 별개입니다. 연결한 강의·교재·문헌의 원문이나 도표를 복제하지 않았으며, 재사용 전 개별 라이선스를 확인합니다.</li></ul>
+      <p class="reference-links"><a href="https://snu.ac.kr/academics/undergraduate/curriculum" target="_blank" rel="noopener noreferrer">서울대학교 교과과정</a> <a href="https://www.prisma-statement.org/prisma-2020" target="_blank" rel="noopener noreferrer">PRISMA 2020</a> <a href="./arc-guide.html?view=standards">ARC 국제 분류</a></p>
+      <p class="muted">편집일: 2026-12-29 · 개별 학습 경로는 학술 검토 전 초안입니다.</p>
+    </div>
+  </details>
+  <footer>ARC ATLAS VITAE · 이해하는 문턱을 낮추고 싶다.</footer>
+</main>
+</body>
+</html>

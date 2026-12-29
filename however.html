@@ -69,31 +69,25 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Apple SD Got
 'use strict';
 const stage=document.getElementById('stage'),words=document.getElementById('words'),dolls=document.getElementById('dolls');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const pairs=[
- ['단순하게 살자.','<strong>그러나</strong> 복잡한 것도 끌린다.'],
- ['실용적으로 살자.','<strong>그러나</strong> 쓸모없는 상상도 즐겁다.'],
- ['아무것도 하기 싫다.','<strong>그러나</strong> 아무것도 안 하면 불안하다.']
-];
-const scenes=[];
-for(const pair of pairs){
- [1800,1050,650].forEach(ms=>{scenes.push({html:pair[0],ms},{html:pair[1],ms});});
-}
-scenes.push(
- {html:'',layer:0,enter:true,ms:1250},
- {html:'아, 이렇게 살자.',layer:0,ms:1400},
- {html:'아니, 저렇게 살자.',layer:1,from:0,ms:1450},
- {html:'아, 이거다.',layer:2,from:1,ms:1250},
- {html:'아니, 저거다.',layer:3,from:2,ms:1100},
- {html:'아. 저. 아. 저…',layer:4,from:3,ms:1400},
- {html:'아니… 아…',layer:4,spin:true,ms:2400},
- {html:'',layer:4,tired:true,ms:1000},
+const scenes=[
+ {html:'단순하게 살자.',ms:2600},
+ {html:'<strong>그러나</strong> 복잡한 것도 매력적이다.',ms:2600},
+ {html:'<strong>그러나</strong> 단순한 것이 편하다.',ms:2300},
+ {html:'<strong>그러나</strong> 편안함만 추구하면 무료해진다.',ms:2400},
+ {html:'<strong>그러나</strong> 자극이 많으면 피곤하다.',ms:2300},
+ {html:'<strong>그러나</strong> 평온함이 지속되면 또 심심하다.',ms:2400},
+ {html:'<strong>그러나</strong> 심심할 때 좋은 상상이 떠오르기도 한다.',layer:0,enter:true,ms:2600},
+ {html:'<strong>그러나</strong> 상상만으로 살 수는 없다.',layer:1,from:0,ms:2100},
+ {html:'<strong>그러나</strong> 실용성만 좇는 삶은 답답하다.',layer:2,from:1,ms:2100},
+ {html:'<strong>그러나</strong> 마냥 상상만 할 수도 없다.',layer:3,from:2,ms:1800},
+ {html:'<strong>그러나</strong>…',layer:4,from:3,ms:1200},
+ {html:'<strong>그러나</strong>……',layer:4,spin:true,ms:2400},
+ {html:'<strong>그러나</strong>………',layer:4,tired:true,ms:1100},
  {html:'',ms:850},
  {html:'아, 엄청 단순하게 살자.',className:'final',ms:2800},
- {html:pairs[0][1],className:'quiet',ms:2300},
- {html:pairs[1][0],className:'quiet',ms:1800},
- {html:pairs[1][1],className:'quiet',ms:2500},
- {html:'',ms:850}
-);
+ {html:'<strong>그러나</strong> 복잡한 것도 끌린다.',className:'quiet',ms:2500},
+ {html:'',ms:800}
+];
 const painting='<span class="doll-body"><span class="apron"><span class="flower"></span></span></span><span class="doll-head"><span class="face"><i class="brow left"></i><i class="brow right"></i><i class="eye left"></i><i class="eye right"></i><i class="cheek left"></i><i class="cheek right"></i><i class="mouth"></i></span><i class="knot"></i></span><i class="seam"></i>';
 for(let i=0;i<5;i++){const d=document.createElement('div');d.className='shell '+(i===4?'split':i%2?'skeptic':'smile');d.innerHTML='<span class="part top">'+painting+'</span><span class="part bottom">'+painting+'</span>';dolls.append(d);}
 const shells=Array.from(dolls.children);

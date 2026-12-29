@@ -31,7 +31,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Apple SD Got
 <body>
 <a class="back" href="./index.html">ARC ATLAS VITAE</a>
 <main class="stage" id="stage" role="button" tabindex="0" aria-label="그러나. 반복되는 생각에 관한 타이포그래피 작품. 클릭 또는 Enter로 재생을 일시 정지하거나 다시 시작합니다." aria-pressed="false">
-<p class="words" id="words" aria-hidden="true">결국 경험이다.</p>
+<p class="words" id="words" aria-hidden="true">단순하게 살기로 했다.</p>
 </main>
 <script>
 'use strict';
@@ -39,18 +39,20 @@ const stage=document.getElementById('stage'),words=document.getElementById('word
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const colors=['#7264cf','#487d76','#b26273','#5579a9'];
 const scenes=[
- {html:'결국 경험이다.',ms:3000},
- {html:'<strong>그러나</strong> 발달심리학이<br>중요하지 않다는 것은 아니다.',ms:3600},
- {html:'<strong>그러나</strong> 책을 읽었다고<br>아이를 키워 본 것은 아니다.',ms:3500},
- {html:'<strong>그러나</strong> 아이를 키웠다고<br>모든 아이를 이해한 것은 아니다.',ms:3600},
+ {html:'단순하게 살기로 했다.',ms:3000},
+ {html:'<strong>그러나</strong> 무엇을 덜어낼지<br>잘 모르겠다.',ms:3600},
+ {html:'그래서 하나씩 생각해 보기로 했다.',ms:3300},
+ {html:'<strong>그러나</strong> 생각할수록<br>더 복잡해진다.',ms:3600},
+ {html:'그럼 생각을 좀 줄여 보면 되겠다.',ms:3300},
+ {html:'<strong>그러나</strong> 어디까지 줄여야 할까?',ms:3200},
  {echo:[1],ms:950},
  {echo:[3],ms:850},
  {echo:[3,5,3],ms:900},
  {echo:[3,5,7,5,3],ms:1050},
  {burst:true,ms:800},
  {html:'',ms:1150},
- {html:'결국 심플한 것이 최고다.',className:'final',ms:3300},
- {html:'<strong>그러나</strong> 복잡한 것이<br>중요하지 않다는 것은 아니다.',className:'quiet',ms:3900},
+ {html:'아, 그냥 살자.',className:'final',ms:3300},
+ {html:'<strong>그러나</strong>… 어떻게?',className:'quiet',ms:3000},
  {html:'',ms:1000}
 ];
 let index=0,timer=null,paused=false,animations=[],remaining=scenes[0].ms,deadline=0;

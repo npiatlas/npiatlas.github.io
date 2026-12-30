@@ -4036,4 +4036,76 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
  html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice[open] #entryMobileHeader>button.entry-track{width:38px!important;}
  html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice[open] #entryMobileHeader>button.entry-sound{width:32px!important;}
 }
+</style><style id="entry-shared-artwork-frame-20261230">/* One artwork-width alignment frame, shared by the controls, folded letter and photo. */
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open]{
+ --arc-entry-frame:420px;
+}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader{
+ display:grid!important;position:fixed!important;z-index:50!important;
+ top:0!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;
+ width:var(--arc-entry-frame)!important;height:60px!important;min-height:60px!important;
+ padding:12px 0!important;box-sizing:border-box!important;background:#fff!important;
+ grid-template-columns:minmax(142px,1fr) max-content 44px 36px!important;
+ grid-template-rows:36px!important;gap:8px!important;align-items:center!important;
+}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>:is(.entry-theme,.entry-lang,button.entry-track,button.entry-sound){
+ position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+ transform:none!important;translate:none!important;margin:0!important;grid-row:1!important;height:36px!important;
+ align-self:center!important;min-width:0!important;box-sizing:border-box!important;
+}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>.entry-theme{
+ grid-column:1!important;justify-self:start!important;width:142px!important;max-width:100%!important;
+}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>.entry-lang{grid-column:2!important;justify-self:center!important;}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>button.entry-track{grid-column:3!important;display:grid!important;place-items:center!important;width:44px!important;}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>button.entry-sound{
+ grid-column:4!important;justify-self:end!important;display:grid!important;place-items:center end!important;width:36px!important;padding:0!important;
+}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open]:has(.founder-closed) .choice-layout{
+ padding-top:64px!important;
+}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open] .founder-letter-slot.founder-closed{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:0!important;
+ width:var(--arc-entry-frame)!important;max-width:100%!important;justify-self:center!important;margin-inline:auto!important;
+}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open] .founder-letter-slot.founder-closed>.founder-letter-reopen{
+ grid-row:2!important;grid-column:1!important;justify-self:start!important;margin:0!important;padding-inline:0!important;
+}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] .arc-entry-photo-gallery figure{
+ width:var(--arc-entry-frame)!important;max-width:100%!important;margin-inline:auto!important;
+}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open]:has(.founder-closed) .oops-choice-options>.arc-entry-photo-gallery{
+ margin:calc(14px + var(--arc-gallery-y,0px)) auto calc(2px - var(--arc-gallery-y,0px))!important;
+}
+@media(max-width:899px){
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open]{
+  --arc-entry-safe-margin:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --arc-entry-frame:min(420px,max(min(264px,calc(100vw - 2 * var(--arc-entry-safe-margin))),calc((100vw - 2 * var(--arc-entry-safe-margin)) * .8)));
+  --arc-mobile-mode-width:clamp(112px,29.8vw,142px);
+ }
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader{
+  position:sticky!important;top:0!important;left:auto!important;transform:none!important;width:100%!important;
+  height:auto!important;min-height:calc(60px + env(safe-area-inset-top,0px))!important;
+  padding:calc(12px + env(safe-area-inset-top,0px)) calc((100% - var(--arc-entry-frame))/2) 12px!important;
+  grid-template-columns:minmax(var(--arc-mobile-mode-width),1fr) max-content 42px 32px!important;gap:4px!important;
+ }
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>.entry-theme{
+  width:var(--arc-mobile-mode-width)!important;justify-self:start!important;font-size:11px!important;
+ }
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>.entry-theme button{
+  flex:1 1 0!important;min-width:0!important;font-size:11px!important;padding:6px 6px!important;white-space:nowrap!important;
+ }
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>button.entry-track{width:42px!important;}
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>button.entry-sound{width:32px!important;}
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open]:has(.founder-closed) .choice-layout{
+  padding-top:4px!important;gap:8px!important;
+ }
+}
+@media(max-width:374px){
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader{
+  grid-template-columns:minmax(112px,1fr) 64px 38px 32px!important;gap:4px!important;
+ }
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>.entry-lang{width:64px!important;}
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>button.entry-track{width:38px!important;}
+}
 </style></body></html>

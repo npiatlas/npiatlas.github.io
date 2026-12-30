@@ -1,53 +1,304 @@
 <!doctype html>
 <html lang="ko" data-lab-page="seem-app">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f8f7"><title>SEEM · COGNITO Visual</title>
-<link rel="stylesheet" href="./seem-app.css?v=1">
-<script src="./seem-app-data.js?v=1" defer></script><script src="./seem-app.js?v=2" defer></script>
-</head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>SEEM · COGNITO Visual</title><meta name="description" content="48개 시지각 현상을 직접 관찰하고 구조를 비교하는 학습용 도감"></head>
 <body>
-<header class="app-header">
- <a class="brand" href="./seem-app.html" aria-label="SEEM">
-  <svg class="brand-mark" viewBox="0 0 90 72" aria-hidden="true"><g fill="#468b86"><path transform="translate(25 57) rotate(-30)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/><path transform="translate(65 57) rotate(-150)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/><path transform="translate(45 14) rotate(90)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/></g></svg>
-  <span><strong>SEEM</strong><small>COGNITO Visual</small></span>
- </a>
- <nav class="main-nav" aria-label="Navigation">
-  <button type="button" class="nav-item" data-view="lab" aria-current="page" data-ko="체험" data-en="Experiments">체험</button>
-  <button type="button" class="nav-item" data-view="atlas" data-ko="도감" data-en="Atlas">도감</button>
-  <button type="button" class="nav-item" data-view="saved" data-ko="저장" data-en="Saved">저장</button>
- </nav>
- <div class="header-tools"><button id="language" type="button" aria-label="Switch language">EN</button><a href="./study.html?field=seem" class="back" aria-label="SEEM research">LAB</a></div>
-</header>
-<main class="app-main">
- <section id="lab-view" class="view lab-view" aria-labelledby="lab-title">
-  <div class="page-top"><div><p class="eyebrow" data-ko="시지각 · 착시" data-en="Visual perception · Illusions">시지각 · 착시</p><h1 id="lab-title" data-ko="보이는 것과 실제" data-en="Appearance and reality">보이는 것과 실제</h1></div><span class="dev-note" data-ko="개발 미리보기" data-en="Development preview">개발 미리보기</span></div>
-  <div class="workbench">
-   <aside class="experiment-sidebar"><h2 data-ko="직접 체험" data-en="Explore">직접 체험</h2><div id="experiment-nav" class="experiment-nav"></div></aside>
-   <article id="experiment-panel" class="experiment-panel" aria-labelledby="experiment-title">
-    <div class="experiment-heading"><div><p id="experiment-category" class="eyebrow"></p><h2 id="experiment-title"></h2><p id="experiment-description" class="muted"></p></div><button id="save-experiment" class="save-btn" type="button" aria-pressed="false" aria-label="Save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span id="save-label"></span></button></div>
-    <div id="stimulus" class="stimulus" role="img" aria-label=""></div>
-    <p id="stimulus-note" class="stimulus-note"></p>
-    <div id="controls" class="controls"></div>
-    <div class="action-row"><button id="reveal" type="button" class="primary" data-ko="실제 값 확인" data-en="Reveal actual values">실제 값 확인</button><button id="reset" type="button" class="secondary" data-ko="초기화" data-en="Reset">초기화</button></div>
-    <div id="result" class="result" role="status" aria-live="polite" hidden></div>
-    <div class="explanation"><h3 data-ko="무엇을 관찰할까?" data-en="What to observe?">무엇을 관찰할까?</h3><p id="principle"></p><p id="limit" class="muted"></p></div>
-    <details class="lesson"><summary data-ko="수업 활용 · 활동 초안" data-en="Classroom ideas · Draft">수업 활용 · 활동 초안</summary><div id="lesson-content"></div></details>
-    <div class="related-links"><a id="legacy-link" href="./seem-guide.html#contents" data-ko="기존 체험 보기" data-en="Open earlier experiment">기존 체험 보기</a><a href="./vision-science.html" data-ko="시지각 과학" data-en="Vision science">시지각 과학</a><a id="imagine-link" href="./imagine-preview.html?v=exploration-20261213#color-lab" data-ko="IMAGINE · 색과 창작" data-en="IMAGINE · color & creation">IMAGINE · 색과 창작</a></div>
-   </article>
-  </div>
- </section>
- <section id="atlas-view" class="view" aria-labelledby="atlas-title" hidden>
-  <div class="page-top"><div><p class="eyebrow">SEEM</p><h1 id="atlas-title" data-ko="시지각 도감" data-en="Visual perception atlas">시지각 도감</h1><p class="muted" data-ko="48개 원본 현상을 탐색하고, 구현된 체험을 열어 보세요." data-en="Explore the original 48 entries and open available experiences.">48개 원본 현상을 탐색하고, 구현된 체험을 열어 보세요.</p></div></div>
-  <div class="atlas-toolbar"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="현상 이름 검색" aria-label="현상 이름 검색"></label><select id="category" aria-label="분류"></select></div>
-  <p id="atlas-count" class="count" aria-live="polite"></p><div id="atlas-list" class="atlas-list"></div>
- </section>
- <section id="saved-view" class="view" aria-labelledby="saved-title" hidden>
-  <div class="page-top"><div><p class="eyebrow">SEEM</p><h1 id="saved-title" data-ko="저장한 현상" data-en="Saved phenomena">저장한 현상</h1><p class="muted" data-ko="저장 목록은 이 브라우저에만 보관됩니다." data-en="Saved entries are kept only in this browser.">저장 목록은 이 브라우저에만 보관됩니다.</p></div></div>
-  <div id="saved-list" class="atlas-list"></div>
- </section>
+<main id="seem-language">
+<style>
+html{color-scheme:light}body{margin:0;background:#fff}
+#seem-language .site-links{max-width:720px;margin:0 auto;padding:0 clamp(20px,5.6vw,48px) 24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px;color:#757780}
+#seem-language .site-links a{color:#757780;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+#seem-language .site-links a:focus-visible{outline:2px solid #7264cf;outline-offset:3px}
+#seem-language .site-links span{flex-basis:100%;font-size:11px}
+#seem-language .cursor-interaction{cursor:pointer}
+
+#seem-language{font-family:"Helvetica Neue","Apple SD Gothic Neo",Arial,"Malgun Gothic",sans-serif;color-scheme:light;--ink:#44454f;--grey:#757780;--teal:#468b86;padding:4px}
+#seem-language *{box-sizing:border-box}
+#seem-language button,#seem-language input{font:inherit}
+#seem-language button{background:none;border:0;color:inherit;padding:0;min-height:44px}
+#seem-language button:focus-visible,#seem-language input:focus-visible{outline:2px solid #7264cf;outline-offset:5px}
+#seem-language .surface{padding:26px clamp(20px,5.6vw,48px) 24px;background:#fff;color:var(--ink);max-width:720px;margin:auto}
+#seem-language .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#seem-language .logo{display:flex;align-items:center;gap:7px;color:var(--teal)}
+#seem-language .logo svg{height:26px;width:32px}
+#seem-language .logo span{font-size:23px;font-weight:600;letter-spacing:-.045em}
+#seem-language .label{font-size:12px;font-weight:400;color:#777982;letter-spacing:-.015em}
+#seem-language .intro{margin:31px 0 16px}
+#seem-language h1{margin:0;font-weight:500;font-size:24px;letter-spacing:-.06em;line-height:1.35}
+#seem-language .intro p{margin:5px 0 0;font-size:12px;color:var(--grey);letter-spacing:.01em}
+#seem-language .field{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;row-gap:23px;margin:0 0 10px}
+#seem-language .item{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center;gap:4px}
+#seem-language .art{width:100%;aspect-ratio:1.28;transition:transform .22s ease}
+#seem-language .item:hover .art{transform:translateY(-3px)}
+#seem-language .art canvas{display:block;width:100%;height:100%}
+#seem-language .item strong{font-size:13px;font-weight:500;letter-spacing:-.025em;color:#53545e}
+#seem-language .item small{font-size:10.5px;font-weight:400;letter-spacing:.015em;color:#777982}
+#seem-language .bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:25px;font-size:11px;color:#83858e}
+#seem-language .bottom .lab{display:flex;align-items:center;gap:5px}
+#seem-language .bottom .lab span{height:15px;width:26px;border:1px dotted #7264cf;border-radius:3px;color:#7264cf;text-align:center;line-height:13px;font-size:12px}
+#seem-language .detail-head{display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:var(--grey);font-size:12px;gap:8px}
+#seem-language .back{color:#666975;font-size:12px}
+#seem-language .focus-art{width:100%;height:clamp(180px,45vw,300px);margin:10px 0 12px;display:block}
+#seem-language .detail-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#seem-language .detail-title h1{font-size:23px}
+#seem-language .param{display:grid;grid-template-columns:auto 1fr 33px;align-items:center;gap:13px;color:var(--grey);font-size:12px;margin:12px 0 9px}
+#seem-language input[type=range]{accent-color:var(--teal);width:100%;margin:0;min-width:0;height:28px}
+#seem-language .param output{text-align:right}
+#seem-language .analysisline{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:7px 0;font-size:12px;color:#696b75;min-height:45px;line-height:1.7;word-break:keep-all}
+#seem-language .analysisline button{color:var(--teal);flex:none;font-size:12px}
+#seem-language .analysisline button[aria-pressed=true]{font-weight:600}
+#seem-language .motionline{display:flex;align-items:center;gap:14px;margin:4px 0 12px;min-height:36px;font-size:12px;color:#696b75}
+#seem-language .motionline[hidden]{display:none}
+#seem-language .motionline button{color:var(--teal);font-weight:600;min-height:44px}
+#seem-language .motionline output{font-variant-numeric:tabular-nums}
+#seem-language [hidden]{display:none!important}
+@media(max-width:470px){#seem-language .surface{padding-top:20px;padding-bottom:18px}#seem-language .intro{margin-top:23px}#seem-language h1{font-size:22px}#seem-language .field{column-gap:7px;row-gap:19px}#seem-language .art{aspect-ratio:1.01}#seem-language .item strong{font-size:12px}#seem-language .item small{font-size:10px}#seem-language .bottom{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){#seem-language .art{transition:none}}
+</style>
+<div class="surface">
+<header class="top"><div class="logo"><svg viewBox="0 0 90 72" aria-hidden="true"><g fill="#468b86"><path transform="translate(25 57) rotate(-30)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/><path transform="translate(65 57) rotate(-150)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/><path transform="translate(45 14) rotate(90)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/></g></svg><span>SEEM</span></div><span class="label">COGNITO Visual</span></header>
+<section id="sl-home">
+<div class="intro"><h1>시지각 도감</h1><p>Visual perception</p></div>
+<div class="field">
+<button class="item cursor-interaction" data-k="0"><div class="art"><canvas data-mini="0" role="img" aria-label="다른 배경 위의 동일한 색"></canvas></div><strong>빛과 색</strong><small>Color</small></button>
+<button class="item cursor-interaction" data-k="1"><div class="art"><canvas data-mini="1" role="img" aria-label="주변 원의 크기 비교"></canvas></div><strong>크기와 비례</strong><small>Scale</small></button>
+<button class="item cursor-interaction" data-k="2"><div class="art"><canvas data-mini="2" role="img" aria-label="가상의 삼각형"></canvas></div><strong>형태와 윤곽</strong><small>Form</small></button>
+<button class="item cursor-interaction" data-k="3"><div class="art"><canvas data-mini="3" role="img" aria-label="원근 단서와 선"></canvas></div><strong>공간과 깊이</strong><small>Space</small></button>
+<button class="item cursor-interaction" data-k="4"><div class="art"><canvas data-mini="4" role="img" aria-label="두 줄무늬의 간섭"></canvas></div><strong>배열과 패턴</strong><small>Pattern</small></button>
+<button class="item cursor-interaction" data-k="5"><div class="art"><canvas data-mini="5" role="img" aria-label="여러 도형 중 다른 색상"></canvas></div><strong>주의와 탐색</strong><small>Attention</small></button>
+</div>
+</section>
+<section id="sl-category-view" hidden>
+<div class="detail-head"><button type="button" class="back cursor-interaction" id="sl-category-back">← 시지각 도감</button><span id="sl-category-count"></span></div>
+<div class="intro"><h1 id="sl-category-title"></h1><p id="sl-category-en"></p></div>
+<div id="sl-category-items"></div>
+</section>
+<section id="sl-detail" hidden>
+<div class="detail-head"><button class="back cursor-interaction" id="sl-back" type="button">← 분야 목록</button><span id="sl-category"></span></div>
+<canvas class="focus-art" id="sl-main" role="img" aria-label="선택한 시지각 실험"></canvas>
+<div class="detail-title"><h1 id="sl-title"></h1><span class="label" id="sl-en"></span></div>
+<div class="param"><label id="sl-param" for="sl-range"></label><input id="sl-range" type="range" min="0" max="100" value="65"><output id="sl-value"></output></div>
+<div class="motionline" id="sl-motion" hidden><button id="sl-play" type="button" class="cursor-interaction">관찰 시작</button><output id="sl-time"></output></div>
+<div class="analysisline"><span id="sl-note" aria-live="polite"></span><button id="sl-reveal" type="button" class="cursor-interaction" aria-pressed="false">구조 확인</button></div>
+</section>
+<footer class="bottom"><div class="lab"><span>?</span> lab</div><span>Visual studies</span></footer>
+</div>
+<nav class="site-links" aria-label="SEEM links"><a href="./study.html?field=seem">LAB</a><a href="./seem-app-legacy.html">기존 체험 · 저장</a><a href="./seem-app-legacy.html?lang=en" lang="en">EN</a><span>학습용 시지각 체험 · 진단용 아님</span></nav>
+<script>
+(()=>{
+const heroRender=(()=>{
+const palette={blue:'#6d86cd',violet:'#8474cb',pink:'#d98da8',green:'#a8c96e',yellow:'#edc56c',teal:'#57958e',dark:'#52546b'};
+function circle(c,x,y,r,f){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=f;c.fill()}
+function round(c,x,y,w,h,rad,fill){c.beginPath();c.roundRect(x,y,w,h,rad);c.fillStyle=fill;c.fill()}
+function render(el,k,v=65,show=false){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,2);el.width=Math.round(w*d);el.height=Math.round(h*d);const c=el.getContext('2d');c.scale(d,d);c.clearRect(0,0,w,h);const s=Math.min(w,h),x=w/2,y=h/2;
+if(k===0){let R=s*.19,dx=R*1.07,S=Math.round(v*.65);circle(c,x-dx,y,R*1.40,show?'#efefef':'hsl(244,'+S+'%,76%)');circle(c,x+dx,y,R*1.40,show?'#efefef':'hsl(72,'+S+'%,70%)');circle(c,x-dx,y,R*.53,'#d3b1a7');circle(c,x+dx,y,R*.53,'#d3b1a7');}
+else if(k===1){let R=s*.054,D=s*.155,spacing=s*.245;[-1,1].forEach((sign,j)=>{let cx=x+sign*spacing;for(let a=0;a<6;a++){let t=a*Math.PI/3;circle(c,cx+D*Math.cos(t),y+D*Math.sin(t),s*(j===0?.052+v*.00040:.052-v*.00034),j===0?palette.violet:palette.yellow)}circle(c,cx,y,R,palette.teal);});if(show){c.strokeStyle=palette.dark;c.setLineDash([3,4]);c.lineWidth=1;c.beginPath();[y-R,y+R].forEach(yy=>{c.moveTo(x-spacing-R,yy);c.lineTo(x+spacing+R,yy)});c.stroke();}}
+else if(k===2){let R=s*(.11+v*.00045),D=s*.28;[palette.blue,palette.pink,palette.green].forEach((col,j)=>{let t=-Math.PI/2+j*Math.PI*2/3,xx=x+D*Math.cos(t),yy=y+D*Math.sin(t);circle(c,xx,yy,R,col);c.save();c.globalCompositeOperation='destination-out';c.beginPath();c.moveTo(xx,yy);c.arc(xx,yy,R+1,t+Math.PI-Math.PI/6,t+Math.PI+Math.PI/6);c.closePath();c.fill();c.restore()});if(show){c.strokeStyle=palette.dark;c.setLineDash([3,4]);c.lineWidth=1;c.beginPath();for(let j=0;j<3;j++){let t=-Math.PI/2+j*Math.PI*2/3,xx=x+D*Math.cos(t),yy=y+D*Math.sin(t);j?c.lineTo(xx,yy):c.moveTo(xx,yy)}c.closePath();c.stroke()}}
+else if(k===3){const y0=y-s*.34,y1=y+s*.34,W=s*(.09+v*.003);c.strokeStyle=palette.blue;c.lineWidth=s*.018;c.lineCap='round';c.beginPath();c.moveTo(x-s*.09,y0);c.lineTo(x-W,y1);c.moveTo(x+s*.09,y0);c.lineTo(x+W,y1);c.stroke();let bar=s*.33;[y-s*.15,y+s*.15].forEach(yy=>round(c,x-bar/2,yy-s*.025,bar,s*.05,s*.025,palette.pink));if(show){c.strokeStyle=palette.dark;c.setLineDash([3,4]);c.lineWidth=1;c.beginPath();[-1,1].forEach(j=>{c.moveTo(x+j*bar/2,y-s*.17);c.lineTo(x+j*bar/2,y+s*.17)});c.stroke()}}
+else if(k===4){let R=s*.315,step=Math.max(5,R/10);c.save();c.beginPath();c.arc(x,y,R,0,Math.PI*2);c.clip();for(let j=0;j<(show?1:2);j++){c.save();c.translate(x,y);c.rotate(-.25+j*(v*.0034));c.lineWidth=step*.41;c.strokeStyle=j?palette.pink:palette.violet;for(let a=-2*R;a<=2*R;a+=step){c.beginPath();c.moveTo(a,-2*R);c.lineTo(a,2*R);c.stroke()}c.restore()}c.restore()}
+else{let dist=s*.15,rr=s*.052;for(let row=-2;row<=2;row++){for(let col=-2;col<=2;col++){let special=row===0&&col===1;circle(c,x+col*dist,y+row*dist,rr,special?'hsl('+Math.round(194+v*1.2)+',46%,59%)':palette.blue);if(show&&special){c.strokeStyle=palette.dark;c.lineWidth=1.4;c.beginPath();c.arc(x+col*dist,y+row*dist,rr*1.6,0,Math.PI*2);c.stroke();}}}}
+}
+
+return render;})();
+const atlas=(()=>{
+const groups=[
+['밝기와 대비','Brightness & contrast',[
+['동시 밝기 대비','Simultaneous brightness contrast','배경 대비','두 중심 사각형을 비교해 보세요.','같은 회색입니다.'],
+['체커 그림자 착시','Checker-shadow illusion','그림자 농도','그림자와 체커 무늬 속 A·B 색을 비교하세요.','A·B의 표시 색은 같습니다. 원리를 단순화한 도식입니다.'],
+['마하 밴드','Mach bands','명암 단계','명암 경계 근처에서 밝고 어두운 띠가 보이는지 살펴보세요.','각 띠의 물리적 밝기 변화는 일정합니다.'],
+['콘스위트 착시','Craik–O’Brien–Cornsweet illusion','경계 대비','경계 양쪽의 면이 다른 밝기로 보이는지 비교하세요.','경계에서 멀리 떨어진 두 면은 같은 회색입니다.'],
+['화이트 효과',"White's illusion",'격자 대비','두 회색 막대의 밝기를 비교하세요.','회색 막대는 같은 색입니다.'],
+['헤르만 격자','Hermann grid illusion','격자 간격','교차점 주변에 흐린 점이 나타나는지 관찰하세요.','교차점에는 실제 회색 점이 없습니다.']]],
+['색채','Color',[
+['동시 색채 대비','Simultaneous chromatic contrast','배경 채도','두 중심색이 다르게 보이는지 관찰하세요.','중심색은 서로 같습니다.'],
+['색채 동화','Color assimilation','줄무늬 밀도','가는 줄무늬의 색이 바탕색에 스며드는 것처럼 보이는지 비교하세요.','두 바탕색은 같습니다.'],
+['수채화 착시','Watercolor illusion','윤곽 대비','겹겹의 색 윤곽 안쪽이 은은히 물든 것처럼 보이는지 관찰하세요.','내부에는 실제 채색을 하지 않았습니다.'],
+['네온 색채 확산','Neon color spreading','유도선 길이','색 선분 사이의 빈 영역에 색이 확산되는 듯한 경험이 있는지 보세요.','실제 색은 선분에만 있습니다.'],
+['색입체시','Chromostereopsis','색상 대비','서로 다른 색이 앞이나 뒤에 있어 보이는지 관찰하세요.','이 도식은 같은 화면 평면에 있습니다. 개인차가 큽니다.'],
+['색채 항상성 관련 착시','Color constancy illusions','조명 색','조명 색이 달라졌을 때 물체의 색을 어떻게 추정하는지 비교하세요.','조명 변화를 단순화한 색 혼합 예시입니다.']]],
+['크기와 길이','Size & length',[
+['뮐러-라이어 착시','Müller-Lyer illusion','날개 각도','두 선분의 실제 길이가 같아 보이는지 관찰하세요.','중앙 선분의 길이는 같습니다.'],
+['에빙하우스 착시','Ebbinghaus illusion','주변 크기','중심 원의 크기를 비교하세요.','두 중심 원의 반지름은 같습니다.'],
+['델뵈프 착시','Delboeuf illusion','외곽 원 크기','큰 원 안의 두 중심 원을 비교하세요.','중심 원의 크기는 같습니다.'],
+['폰조 착시','Ponzo illusion','원근 수렴','위아래 선분을 비교하세요.','두 선분의 길이는 같습니다.'],
+['수평-수직 착시','Horizontal–vertical illusion','교차 위치','수평선과 수직선의 길이를 비교하세요.','두 선의 길이는 같습니다.'],
+['재스트로 착시','Jastrow illusion','상대 위치','곡선 조각 두 개의 크기를 비교하세요.','두 조각은 같은 모양과 크기입니다.']]],
+['형태와 각도','Shape & orientation',[
+['헤링 착시','Hering illusion','방사선 밀도','두 직선이 바깥으로 휘는 듯 보이는지 관찰하세요.','두 선은 곧고 평행합니다.'],
+['촐너 착시','Zöllner illusion','짧은 선 각도','긴 선들이 서로 평행하게 보이는지 살펴보세요.','긴 선은 모두 평행합니다.'],
+['포겐도르프 착시','Poggendorff illusion','가림 폭','중앙 가림막 뒤에서 대각선이 이어지는 위치를 비교하세요.','두 선분은 실제로 같은 직선 위에 있습니다.'],
+['카페 벽 착시','Café wall illusion','타일 어긋남','타일 사이 선이 기울어 보이는지 관찰하세요.','가로 줄은 모두 수평입니다.'],
+['프레이저 나선 착시','Fraser spiral illusion','기울기','동심원이 나선처럼 보이는지 살펴보세요.','중심과 반지름은 고정된 동심원입니다. 단순화 도식입니다.'],
+['셰퍼드 테이블 착시',"Shepard's tables",'회전 각도','평행사변형 두 개의 길이와 폭을 비교하세요.','동일한 평행사변형을 회전한 도식입니다.']]],
+['움직임과 시간','Motion & time',[
+['회전하는 뱀 착시','Rotating snakes illusion','밝기 순서','정지한 배열에서 움직임이 느껴질 수 있는지 살펴보세요.','움직임이 없는 정지 도식입니다. 원본 작품 복제가 아닙니다.'],
+['가현운동','Apparent motion','프레임 위치','두 위치의 순차 제시를 프레임으로 비교하세요.','정지 프레임 설명이며 실제 가현운동 재현은 아닙니다.'],
+['스테핑 피트 착시','Stepping feet illusion','프레임 위치','줄무늬 위 두 물체의 위치를 비교하세요.','두 물체는 동일한 거리만큼 이동하도록 만든 프레임입니다.'],
+['섬광 지연 효과','Flash-lag effect','프레임 위치','움직이는 표적과 순간 표적의 위치 관계를 살펴보세요.','타이밍 개념 도식입니다. 실제 지연효과를 측정하지 않습니다.'],
+['피나-브렐스타프 착시','Pinna–Brelstaff illusion','확대 정도','사선 요소가 배치된 링을 확대하거나 축소해 보세요.','링의 각도는 고정되어 있습니다. 개별 움직임은 수동 조작입니다.'],
+['수레바퀴 효과','Wagon-wheel effect','프레임 회전','연속 프레임에서 바퀴의 회전 방향이 모호해질 수 있음을 관찰하세요.','정지 프레임의 샘플링 원리 도식입니다.']]],
+['공간과 깊이','Space & depth',[
+['네커 큐브','Necker cube','깊이 단서','정육면체의 앞면이 바뀌어 보이는지 살펴보세요.','선만으로는 두 방향의 해석이 가능합니다.'],
+['에임스 방','Ames room illusion','원근 변형','왜곡된 방에서 물체 크기를 비교해 보세요.','원근 원리를 설명한 2D 도식이며 실제 에임스 방 재현은 아닙니다.'],
+['오목 얼굴 착시','Hollow-face illusion','음영 방향','얼굴의 볼록함과 오목함을 음영으로 판단해 보세요.','2D 음영 모형으로, 실제 오목 얼굴 착시 검증은 필요합니다.'],
+['펜로즈 삼각형','Penrose triangle','색 대비','세 방향의 연결이 어떻게 해석되는지 관찰하세요.','불가능 도형의 연결 관계를 설명하는 원리 도식입니다.'],
+['음영에 의한 형태 지각','Shape from shading','빛의 방향','음영의 방향에 따른 볼록함과 오목함을 관찰하세요.','동일한 원형 안의 명암 방향만 달라집니다.'],
+['운동 깊이 효과','Kinetic depth effect','투영 각도','가상의 3차원 점 배열을 다른 각도에서 관찰하세요.','수동 회전으로 3차원 구조의 투영을 비교하는 도식입니다.']]],
+['형태 인식과 해석','Form & interpretation',[
+['루빈의 꽃병','Rubin vase','배경 대비','중심 형태와 양옆의 얼굴 윤곽을 번갈아 인식해 보세요.','같은 경계가 서로 다른 도형과 배경으로 해석됩니다.'],
+['오리-토끼 그림','Duck–rabbit ambiguous figure','강조 방향','단일 형태에 서로 다른 해석을 시도해 보세요.','고전 모호도형 원리를 새롭게 단순화한 도식입니다.'],
+['카니자 삼각형','Kanizsa triangle','유도 도형 크기','실제로 그리지 않은 삼각형 윤곽이 보이는지 살펴보세요.','삼각형 경계는 자극에는 없으며 보조선으로 표시됩니다.'],
+['숨은 달마티안 개','Dalmatian dog hidden figure','배경 점 밀도','점 무늬에서 숨은 개의 형태를 찾아보세요.','직접 구성한 점 배치의 그림입니다. 기존 사진을 복제하지 않았습니다.'],
+['대처 착시','Thatcher illusion','회전 방향','얼굴 모형의 일부 방향이 전체 인식에 미치는 영향을 비교하세요.','단순화한 얼굴 도식에서 눈과 입의 방향을 확인합니다.'],
+['파레이돌리아','Pareidolia','배치 간격','의미 없는 점 배열에서 얼굴을 지각하는지 관찰하세요.','동그라미와 선만으로 구성된 점 배열입니다.']]],
+['시각 적응과 주의','Adaptation & attention',[
+['색채 잔상','Chromatic afterimage','자극 채도','자극 중앙을 잠시 보다가 구조 확인으로 전환해 보세요.','무채색 화면으로 전환했습니다. 잔상 강도에는 차이가 있습니다.'],
+['운동 잔효과 (폭포 착시)','Motion aftereffect','프레임 위치','방향성이 있는 배열의 프레임을 움직여 보세요.','정지 프레임 원리 도식이며 실제 운동 잔효과 재현은 아닙니다.'],
+['트록슬러 소실','Troxler fading','주변 대비','가운데 점을 응시하고 주변의 흐린 원을 관찰하세요.','주변 원의 물리적 존재는 변하지 않습니다.'],
+['운동 유발 실명','Motion-induced blindness','배열 회전','회전하는 배열과 고정 표적의 위치 관계를 수동으로 비교하세요.','정지 프레임 원리 도식이며 실제 소실 효과 검증은 필요합니다.'],
+['맹점과 지각적 채움','Blind spot and perceptual filling-in','점 사이 거리','한 눈을 가리고 고정점과 표적의 거리를 조절해 탐색해 보세요.','개인별 맹점 위치는 다르며 이 도구는 표준 평가가 아닙니다.'],
+['변화맹','Change blindness','장면 변화','두 장면을 번갈아 보고 달라진 요소를 찾아보세요.','바뀌는 요소는 오른쪽 위의 색상 도형입니다.']]]
+];
+const C={blue:'#6d86cd',violet:'#8474cb',pink:'#d98da8',green:'#a8c96e',yellow:'#edc56c',teal:'#57958e',dark:'#4f5369',light:'#e5e8eb',white:'#fff',black:'#30343f'};
+const TAU=Math.PI*2, rad=d=>d*Math.PI/180, gray=v=>'rgb('+[v,v,v].map(Math.round).join(',')+')';
+function circle(c,x,y,r,f,stroke=null,lw=1){c.beginPath();c.arc(x,y,Math.max(0,r),0,TAU);if(f){c.fillStyle=f;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
+function box(c,x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function path(c,pts,f=null,s=null,lw=1,closed=false){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(closed)c.closePath();if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=lw;c.stroke()}}
+function line(c,x1,y1,x2,y2,col=C.dark,lw=2){path(c,[[x1,y1],[x2,y2]],null,col,lw)}
+function dash(c,pts){c.save();c.setLineDash([4,4]);path(c,pts,null,C.dark,1.3);c.restore()}
+function text(c,s,x,y,col=C.dark,size=11){c.fillStyle=col;c.font=size+'px Arial';c.textAlign='center';c.fillText(s,x,y)}
+function poly(c,cx,cy,r,n,angle,fill,stroke=null,lw=1){let p=[];for(let j=0;j<n;j++){const a=angle+j*TAU/n;p.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}path(c,p,fill,stroke,lw,true)}
+function wedge(c,x,y,r,a,b,f){c.beginPath();c.moveTo(x,y);c.arc(x,y,r,a,b);c.closePath();c.fillStyle=f;c.fill()}
+function ringSeg(c,x,y,ri,ro,a,b,f){c.beginPath();c.arc(x,y,ro,a,b);c.arc(x,y,ri,b,a,true);c.closePath();c.fillStyle=f;c.fill()}
+function seed(n){let u=n;return()=>{u=(u*1664525+1013904223)>>>0;return u/4294967296}}
+function ellipse(c,x,y,rx,ry,f,s=null,lw=1){c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=lw;c.stroke()}}
+function eye(c,x,y,r,flip=false){ellipse(c,x,y,r,r*.55,'#f0eee9');circle(c,x,y+(flip?2:-2),r*.29,C.dark)}
+function compare(c,x1,x2,y,r){dash(c,[[x1-r,y-r],[x2+r,y-r]]);dash(c,[[x1-r,y+r],[x2+r,y+r]])}
+function scene(c,k,v=65,show=false){
+c.lineCap='round';c.lineJoin='round';let a,b,d,e,f,g,h,j,m,n,p,t,x,y,z,R,D;
+switch(k){
+case 0:a=128-v*.95;b=128+v*.95;box(c,40,35,140,145,show?'#ddd':gray(a));box(c,180,35,140,145,show?'#ddd':gray(b));box(c,88,84,44,44,gray(135));box(c,228,84,44,44,gray(135));if(show)box(c,110,101,140,10,gray(135));break;
+case 1:for(y=0;y<5;y++)for(x=0;x<7;x++){let xx=54+x*36,yy=20+y*36;box(c,xx,yy,36,36,gray((x+y)%2?215:65))}if(!show){path(c,[[165,20],[239,20],[305,200],[232,200]],'rgba(43,52,66,'+(v*.006)+')');ellipse(c,224,54,19,34,C.teal);box(c,205,54,38,64,C.teal);ellipse(c,224,118,19,8,C.teal)}box(c,90,56,36,36,'#888');box(c,234,128,36,36,'#888');text(c,'A',108,77,'#fff');text(c,'B',252,149,'#fff');if(show)box(c,108,72,144,5,'#888');break;
+case 2:n=4+Math.round(v/16);for(j=0;j<n;j++)box(c,30+300*j/n,50,300/n+1,120,gray(45+185*j/(n-1)));if(show){for(j=0;j<n;j++){let xx=30+300*(j+.5)/n;line(c,xx,177,xx,185,'#666',1)}}break;
+case 3:box(c,42,40,276,140,'#aaa');a=c.createLinearGradient(135,0,225,0);a.addColorStop(0,'#aaa');a.addColorStop(.49,gray(170+v*.75));a.addColorStop(.5,gray(170-v));a.addColorStop(1,'#aaa');if(!show)box(c,135,40,90,140,a);else line(c,180,40,180,180,'#666',1);break;
+case 4:for(j=0;j<10;j++)box(c,48,35+j*15,264,15,show?'#eee':gray(j%2?128+v*.95:128-v*.95));for(j=0;j<5;j++){box(c,100,35+j*30,28,15,'#888');box(c,230,50+j*30,28,15,'#888')}break;
+case 5:a=10+v*.16;for(y=30;y<190;y+=a+20)for(x=67;x<299;x+=a+20)box(c,x,y,20,20,'#333');if(show)circle(c,180,110,8,null,C.pink,1.7);break;
+case 6:box(c,40,40,140,138,show?'#eee':'hsl(240,'+v*.7+'%,74%)');box(c,180,40,140,138,show?'#eee':'hsl(75,'+v*.7+'%,70%)');circle(c,110,109,31,'#cbb1a0');circle(c,250,109,31,'#cbb1a0');break;
+case 7:for(j=0;j<2;j++){let xx=40+j*140;box(c,xx,38,140,144,'#d9cbb7');if(!show){for(y=42;y<180;y+=Math.max(5,22-v*.16))line(c,xx,y,xx+140,y,j?C.blue:C.pink,2.6)}}break;
+case 8:let w=3+v*.04;for(j=0;j<2;j++){const cx=110+j*140;let points=[];for(let k2=0;k2<80;k2++){t=k2*TAU/80;let rr=57+3*Math.sin(t*14);points.push([cx+rr*Math.cos(t),110+rr*.83*Math.sin(t)])}path(c,points,'#fff',show?C.dark:(j?C.blue:C.violet),w,true);if(!show){c.save();c.translate(cx,110);c.scale(.91,.91);c.translate(-cx,-110);path(c,points,null,j?C.yellow:C.pink,w*.6,true);c.restore()}}break;
+case 9:for(y=0;y<5;y++)for(x=0;x<5;x++){let xx=100+x*40,yy=30+y*40;line(c,xx-10,yy,xx+10,yy,C.dark,2);line(c,xx,yy-10,xx,yy+10,C.dark,2);if(!show&&Math.hypot(x-2,y-2)<1.6){let L=4+v*.12;line(c,xx-L,yy,xx+L,yy,C.pink,2.5);line(c,xx,yy-L,xx,yy+L,C.pink,2.5)}}break;
+case 10:box(c,52,35,256,150,'#242630');for(j=0;j<9;j++)circle(c,82+(j%5)*48,72+Math.floor(j/5)*65,13,j%2?('hsl(220,'+v+'%,60%)'):('hsl(350,'+v+'%,60%)'));if(show)line(c,55,110,305,110,'#eee',1);break;
+case 11:for(j=0;j<2;j++){let xx=50+j*145;box(c,xx,55,115,110,'#eceae7');for(y=0;y<3;y++)for(x=0;x<3;x++)box(c,xx+8+x*35,62+y*33,31,29,[C.teal,C.yellow,C.pink,C.blue,C.green,C.violet][(x+y*3)%6]);if(!show&&j===1)box(c,xx,55,115,110,'rgba(244,184,93,'+(v*.005)+')')}break;
+case 12:for(j=0;j<2;j++){y=70+j*80;line(c,105,y,255,y,C.dark,3);a=rad(18+v*.52);d=28*Math.cos(a);e=28*Math.sin(a);let sg=j?1:-1;if(!show){line(c,105,y,105+sg*d,y+e,C.teal,3);line(c,105,y,105+sg*d,y-e,C.teal,3);line(c,255,y,255-sg*d,y+e,C.teal,3);line(c,255,y,255-sg*d,y-e,C.teal,3)}else dash(c,[[105,y-12],[105,y+12]]),dash(c,[[255,y-12],[255,y+12]])}break;
+case 13:for(j=0;j<2;j++){let cx=112+j*136;for(let t2=0;t2<6;t2++){t=t2*TAU/6;circle(c,cx+48*Math.cos(t),110+48*Math.sin(t),j?9+v*.19:9,C.violet)}circle(c,cx,110,13,C.teal)}if(show)compare(c,112,248,110,13);break;
+case 14:for(j=0;j<2;j++){let cx=115+j*130;circle(c,cx,110,j?32+v*.34:37,null,C.blue,4);circle(c,cx,110,18,C.pink)}if(show)compare(c,115,245,110,18);break;
+case 15:a=45+v*.7;line(c,150,30,180-a,190,C.blue,3);line(c,210,30,180+a,190,C.blue,3);line(c,135,64,225,64,C.pink,8);line(c,135,149,225,149,C.pink,8);if(show){dash(c,[[135,64],[135,149]]);dash(c,[[225,64],[225,149]])}break;
+case 16:a=120;line(c,115,165,235,165,C.blue,4);x=115+v*1.2;line(c,x,45,x,165,C.pink,4);if(show){dash(c,[[115,180],[235,180]]);dash(c,[[x+15,45],[x+15,165]])}break;
+case 17:for(j=0;j<2;j++){x=175+(j?25-v*.3:0);y=5+j*61;ringSeg(c,x,y,84,111,rad(28),rad(152),j?C.teal:C.violet)}if(show){c.save();c.globalAlpha=.35;ringSeg(c,175,5,84,111,rad(28),rad(152),C.pink);c.restore()}break;
+case 18:n=12+Math.floor(v/5);for(j=0;j<n;j++){t=j*Math.PI/n;line(c,180-145*Math.cos(t),110-100*Math.sin(t),180+145*Math.cos(t),110+100*Math.sin(t),'#bfc4cb',1)}line(c,110,30,110,190,C.pink,3.8);line(c,250,30,250,190,C.pink,3.8);if(show)dash(c,[[110,30],[250,30]]),dash(c,[[110,190],[250,190]]);break;
+case 19:for(j=0;j<6;j++){x=90+j*36;line(c,x-35,180,x+35,40,C.blue,2.5);if(!show)for(y=62;y<180;y+=24){let xx=x+35-(y-40)*.5,a=rad((j%2?1:-1)*(15+v*.7));line(c,xx-11*Math.cos(a),y-11*Math.sin(a),xx+11*Math.cos(a),y+11*Math.sin(a),C.dark,1.5)}}break;
+case 20:a=25+v*.55;line(c,45,175,315,45,C.violet,3);if(!show)box(c,180-a/2,25,a,170,'#c6cfdf');else{box(c,180-a/2,25,a,170,'rgba(160,177,209,.18)');dash(c,[[45,175],[315,45]])}break;
+case 21:for(y=0;y<6;y++){for(x=-1;x<8;x++){let xx=42+x*41+(y%2?v*.20:0);c.save();c.beginPath();c.rect(42,29,276,164);c.clip();box(c,xx,29+y*27.3,39,26,x%2===0?'#43434b':'#eee');c.restore()}line(c,42,29+y*27.3,318,29+y*27.3,'#adadb6',1.6)}if(show)for(y=0;y<=6;y++)dash(c,[[42,29+y*27.3],[318,29+y*27.3]]);break;
+case 22:for(R=25;R<=86;R+=14){if(show)circle(c,180,110,R,null,C.blue,2);else for(j=0;j<Math.ceil(R/2.2);j++){t=j*TAU/Math.ceil(R/2.2);x=180+R*Math.cos(t);y=110+R*Math.sin(t);a=t+Math.PI/2+rad(v*.40);line(c,x-5*Math.cos(a),y-5*Math.sin(a),x+5*Math.cos(a),y+5*Math.sin(a),j%2?C.dark:C.pink,2.2)}}break;
+case 23:for(j=0;j<2;j++){c.save();c.translate(110+j*140,108);c.rotate(j?rad(v*.9):rad(-18));path(c,[[-48,-20],[24,-20],[48,20],[-24,20]],j?C.blue:C.teal,null,1,true);if(!show)for(const [xx,yy] of [[-48,-20],[-24,20],[48,20]])line(c,xx,yy,xx,yy+35,C.dark,3);c.restore()}break;
+case 24:for(j=0;j<3;j++){let cx=83+j*97;for(R=16;R<=43;R+=9){for(x=0;x<28;x++){let u=x*TAU/28;let colors=['#45424f',C.blue,C.yellow,'#efeee8'];ringSeg(c,cx,110,R-4,R+4,u,u+TAU/28,[C.blue,C.yellow,C.violet,'#e6e8eb'][show?0:(x+Math.round(v/18)+j)%4])}}}break;
+case 25:circle(c,85,110,21,v<50?C.teal:'#e7eeee');circle(c,275,110,21,v>=50?C.teal:'#e7eeee');if(show){dash(c,[[105,110],[255,110]]);text(c,'A',85,155);text(c,'B',275,155)}break;
+case 26:for(j=0;j<15;j++)box(c,42+j*18,45,9,130,show?'#eee':'#aeb5c1');x=67+v*1.85;box(c,x,68,32,14,C.blue);box(c,x,139,32,14,C.yellow);if(show)line(c,x+16,85,x+16,137,C.dark,1.5);break;
+case 27:line(c,55,110,305,110,'#ddd',1);x=65+v*2.3;circle(c,x,90,12,C.blue);circle(c,180,140,12,C.pink);if(show){dash(c,[[180,55],[180,165]]);line(c,x,90,x,110,C.blue,1)}break;
+case 28:for(j=0;j<2;j++){R=(34+j*28)*(1+v*.004);for(x=0;x<36;x++){t=x*TAU/36;c.save();c.translate(180+R*Math.cos(t),110+R*Math.sin(t));c.rotate(t+(j?-.55:.55));box(c,-4,-5,8,10,show?C.teal:(x%2?C.blue:C.yellow));line(c,-4,-5,4,-5,'#fff',1);c.restore()}}break;
+case 29:circle(c,180,110,75,null,C.blue,4);for(j=0;j<12;j++){t=j*TAU/12+rad(v*4);line(c,180,110,180+73*Math.cos(t),110+73*Math.sin(t),C.blue,2.5)}circle(c,180,110,9,C.pink);if(show)line(c,180,110,180+73*Math.cos(rad(v*4)),110+73*Math.sin(rad(v*4)),C.pink,5);break;
+case 30:let P=[[99,55],[207,55],[207,163],[99,163],[153,22],[261,22],[261,130],[153,130]];for(const [u,w] of [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]])line(c,...P[u],...P[w],C.dark,2);if(show||v>75)path(c,[P[0],P[1],P[2],P[3]],'rgba(87,149,142,.21)',null,1,true);else if(v<25)path(c,[P[4],P[5],P[6],P[7]],'rgba(132,116,203,.2)',null,1,true);break;
+case 31:a=v*.5;path(c,[[53,35],[307,35],[288,190],[73,190]],'#eef1f1',C.blue,2,true);path(c,[[90,65+a],[265,65-a],[260,155+a],[102,155-a]],'#dbe5e4',C.teal,2,true);for(j=0;j<2;j++){let xx=j?250:110,rr=show?15:10+j*v*.18;circle(c,xx,132-rr*2,rr,C.pink);box(c,xx-rr*.65,132-rr,rr*1.3,rr*2.4,C.violet)}break;
+case 32:ellipse(c,180,110,68,87,'#d8c4b2');a=c.createRadialGradient(180,110+v*.2,4,180,110,72);a.addColorStop(0,'#eee2d5');a.addColorStop(1,'#a18c8e');if(show){a=c.createRadialGradient(180,95,2,180,110,70);a.addColorStop(0,'#9c8c91');a.addColorStop(1,'#eaded3')}ellipse(c,180,110,62,81,a);eye(c,157,91,13);eye(c,203,91,13);ellipse(c,180,117,12,22,show?'#978b93':'#e4cdb9');line(c,162,149,198,149,'#a4777d',4);break;
+case 33:let tri=[[180,26],[279,185],[81,185]];for(j=0;j<3;j++){let k2=(j+1)%3,[x1,y1]=tri[j],[x2,y2]=tri[k2];a=Math.atan2(y2-y1,x2-x1);let off=16;path(c,[[x1+off*Math.cos(a+1.57),y1+off*Math.sin(a+1.57)],[x2+off*Math.cos(a+1.57),y2+off*Math.sin(a+1.57)],[x2-off*Math.cos(a+1.57),y2-off*Math.sin(a+1.57)],[x1-off*Math.cos(a+1.57),y1-off*Math.sin(a+1.57)]],[C.blue,C.teal,C.violet][j],null,1,true)}if(show)path(c,tri,null,'#fff',1.5,true);else{circle(c,180,26,6+v*.07,'#fff');circle(c,279,185,6+v*.07,'#fff');circle(c,81,185,6+v*.07,'#fff')}break;
+case 34:for(j=0;j<2;j++){x=110+j*140;y=110;R=46;a=c.createLinearGradient(x-R*Math.cos(rad(v*3.6+j*180)),y-R*Math.sin(rad(v*3.6+j*180)),x+R*Math.cos(rad(v*3.6+j*180)),y+R*Math.sin(rad(v*3.6+j*180)));a.addColorStop(0,show?'#aaa':'#4f596b');a.addColorStop(1,show?'#aaa':'#edf0f0');circle(c,x,y,R,a)}break;
+case 35:let points=[];for(j=0;j<8;j++)for(x=0;x<10;x++){a=j*Math.PI/7;t=x*TAU/10;let px=65*Math.sin(a)*Math.cos(t),py=65*Math.cos(a),pz=65*Math.sin(a)*Math.sin(t),ang=rad(v*3.6);points.push([180+px*Math.cos(ang)+pz*Math.sin(ang),110+py, -px*Math.sin(ang)+pz*Math.cos(ang)])}points.sort((a,b)=>a[2]-b[2]).forEach(p=>circle(c,p[0],p[1],show?2.2:2.2+(p[2]+65)/50,p[2]>0?C.teal:C.blue));break;
+case 36:box(c,55,25,250,170,show?'#e7e7e7':gray(50+v*.8));let profile=[[132,25],[135,46],[143,68],[153,78],[147,86],[155,96],[148,105],[150,117],[135,131],[123,149],[119,175],[146,195]];let mirrored=profile.slice().reverse().map(([x,y])=>[360-x,y]);path(c,[...profile,...mirrored],'#f7efdc',null,1,true);if(show)path(c,profile,null,C.pink,2),path(c,mirrored,null,C.pink,2);break;
+case 37:c.save();c.translate(180,110);c.rotate(show?0:rad((v-50)*.9));ellipse(c,9,0,52,43,'#e9c87f',C.dark,1.8);path(c,[[-25,-20],[-91,-35],[-90,-13],[-25,0]],'#e9c87f',C.dark,2,true);path(c,[[-25,0],[-90,13],[-87,31],[-16,19]],'#e9c87f',C.dark,2,true);circle(c,20,-12,4,C.dark);if(show){line(c,-90,0,-30,0,C.pink,1.5);circle(c,20,-12,8,null,C.pink,1)}c.restore();break;
+case 38:for(j=0;j<3;j++){t=-Math.PI/2+j*TAU/3;R=25+v*.13;x=180+68*Math.cos(t);y=110+68*Math.sin(t);circle(c,x,y,R,[C.blue,C.pink,C.green][j]);wedge(c,x,y,R+1,t+Math.PI-rad(30),t+Math.PI+rad(30),'#fff')}if(show){let p=[];for(j=0;j<3;j++){t=-Math.PI/2+j*TAU/3;p.push([180+68*Math.cos(t),110+68*Math.sin(t)])}p.push(p[0]);dash(c,p)}break;
+case 39:let r=seed(238);for(j=0;j<110+v*2;j++){x=42+r()*276;y=28+r()*165;circle(c,x,y,1.3+r()*3,gray(55+r()*110))}let dog=[[99,119],[112,103],[138,104],[166,91],[211,93],[237,75],[251,79],[260,91],[245,99],[227,112],[219,146],[207,162],[196,160],[199,133],[157,138],[138,159],[125,158],[130,132],[104,132],[88,141]];if(show)path(c,dog,'rgba(87,149,142,.25)',C.teal,2,true);for(const [xx,yy] of dog)circle(c,xx,yy,3+r()*5,C.dark);break;
+case 40:c.save();c.translate(180,110);c.rotate(rad(v*1.8));ellipse(c,0,0,62,78,'#e3c6af');for(j=0;j<2;j++){let xx=-23+j*46;c.save();c.translate(xx,-20);c.rotate(Math.PI);eye(c,0,0,14);c.restore()}c.save();c.translate(0,34);c.rotate(Math.PI);c.beginPath();c.arc(0,0,18,0,Math.PI);c.strokeStyle='#a05c74';c.lineWidth=4;c.stroke();c.restore();ellipse(c,0,4,7,12,'#cba88e');if(show){ellipse(c,-23,-20,18,11,null,C.pink,1);ellipse(c,23,-20,18,11,null,C.pink,1);ellipse(c,0,35,22,12,null,C.pink,1)}c.restore();break;
+case 41:let dist=13+v*.37;for(j=0;j<3;j++){x=90+j*90;circle(c,x-dist*.42,90,8+j,C.blue);circle(c,x+dist*.42,90,8+j,C.blue);line(c,x-15,130+j*2,x+15,130-j*2,C.pink,4);if(show)circle(c,x,110,36,null,'#b8b8c3',1.4)}break;
+case 42:circle(c,180,110,58,show?'#e9e9e9':'hsl(112,'+Math.round(v*.85)+'%,60%)');line(c,175,110,185,110,C.dark,1.5);line(c,180,105,180,115,C.dark,1.5);break;
+case 43:for(j=0;j<7;j++){x=75+j*35;for(y=26;y<198;y+=25){let yy=26+((y-26+v*2.5)%170);path(c,[[x-5,yy-5],[x,yy+3],[x+5,yy-5]],null,show?'#c8ccd0':C.blue,2)}}circle(c,180,110,2,C.dark);break;
+case 44:for(j=0;j<6;j++){t=j*TAU/6;let xx=180+65*Math.cos(t),yy=110+65*Math.sin(t);a=c.createRadialGradient(xx,yy,0,xx,yy,25);a.addColorStop(0,'rgba(132,116,203,'+(v*.009)+')');a.addColorStop(1,'rgba(132,116,203,0)');circle(c,xx,yy,25,a);if(show)circle(c,xx,yy,25,null,C.pink,1)}circle(c,180,110,3,C.dark);break;
+case 45:for(j=0;j<4;j++)for(x=0;x<10;x++){t=x*TAU/10+rad(v*1.4);R=22+j*23;let xx=180+R*Math.cos(t),yy=110+R*Math.sin(t);if(!show){line(c,xx-3,yy,xx+3,yy,'#8492a8',1.5);line(c,xx,yy-3,xx,yy+3,'#8492a8',1.5)}}for(const [xx,yy] of [[132,77],[228,77],[180,163]])circle(c,xx,yy,6,C.yellow);circle(c,180,110,2,C.dark);break;
+case 46:line(c,85,104,85,116,C.dark,2);line(c,79,110,91,110,C.dark,2);circle(c,135+v*1.55,110,8,C.violet);if(show)dash(c,[[85,130],[135+v*1.55,130]]);break;
+case 47:for(j=0;j<12;j++){x=87+(j%4)*62;y=57+Math.floor(j/4)*52;let col=[C.blue,C.pink,C.yellow,C.green,C.teal,C.violet][j%6];if(j===3&&v>=50)col=C.teal;if(j%2)poly(c,x,y,17,4,Math.PI/4,col);else circle(c,x,y,17,col);if(show&&j===3)circle(c,x,y,23,null,C.dark,1.6)}break;
+}
+}
+const all=groups.flatMap((g,gi)=>g[2].map((e,ii)=>({id:String(gi+1).padStart(2,'0')+'-'+String(ii+1).padStart(2,'0'),name:e[0],en:e[1],label:e[2],note:e[3],reveal:e[4],group:g[0],gi,k:gi*6+ii})));
+function paint(el,k,v=65,show=false){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;let d=Math.min(devicePixelRatio||1,2);el.width=Math.round(w*d);el.height=Math.round(h*d);const c=el.getContext('2d'),s=Math.min(w/360,h/220);c.scale(d,d);c.clearRect(0,0,w,h);c.translate((w-360*s)/2,(h-220*s)/2);c.scale(s,s);scene(c,k,v,show)}
+
+
+const motionInfo={
+25:[6,'두 점이 번갈아 나타날 때 하나의 점이 이동하는 듯한지 보세요.','두 위치에서 따로 제시된 점입니다. 실제로 이동하는 점은 없습니다.'],
+26:[6,'두 막대가 줄무늬 위를 같은 속도로 이동합니다. 어느 쪽이 빨라 보이나요?','두 막대의 실제 이동 속도와 좌우 위치는 같습니다.'],
+27:[4,'움직이는 점을 따라가세요. 중간에 아래쪽 점이 한 번 나타납니다.','순간 표적과 이동 표적은 제시 순간에 같은 가로 위치에 놓입니다. 화면 주사율에 따라 차이가 납니다.'],
+28:[7,'확대와 축소를 반복하는 링의 회전감에 주목하세요.','각 요소의 각위치는 고정되어 있으며 반지름만 변합니다.'],
+29:[6,'일정 간격으로 제시되는 바퀴의 회전 방향을 관찰하세요.','실제로는 한 방향으로 27°씩 진행하지만 30° 간격의 동일한 바퀴살 때문에 반대로 보일 수 있습니다.'],
+35:[8,'점 배열이 회전할 때 입체감이 생기는지 보세요.','같은 3차원 점 집합의 정사영을 시간에 따라 회전시킵니다.'],
+42:[10,'중앙 십자에 시선을 두세요. 10초 뒤 중성 회색으로 전환합니다.','중성 화면에 색 잔상이 나타날 수 있습니다. 개인차가 있습니다.'],
+43:[10,'중앙 점을 보다가 무늬가 정지했을 때 움직임이 느껴지는지 관찰하세요.','정지한 무늬에서 반대 방향의 운동 잔효과가 느껴질 수 있습니다.'],
+44:[10,'중앙 점을 편하게 응시하며 주변의 흐린 원을 관찰하세요.','주변 원은 물리적으로 사라지지 않습니다.'],
+45:[10,'가운데 점을 편하게 바라보고 고정된 노란 점이 사라져 보이는지 관찰하세요.','노란 점은 고정되어 있고 배경만 움직입니다.'],
+47:[7.2,'두 장면 사이에 짧은 빈 화면이 있습니다. 바뀌는 요소를 찾아보세요.','오른쪽 위 도형의 색만 달라집니다.']
+};
+function motionScene(c,k,t,v,show=false){
+ c.lineCap='round';c.lineJoin='round';
+ if(k===25){if(show){circle(c,115,110,20,C.teal);circle(c,245,110,20,C.teal);dash(c,[[135,110],[225,110]]);return}circle(c,Math.floor(t/.65)%2?245:115,110,20,C.teal);return}
+ if(k===26){const x=52+Math.min(t/6,1)*230;for(let i=0;i<15;i++)box(c,42+i*18,45,9,130,show?'#e4e6e8':'#485063');box(c,x,69,24,16,C.blue);box(c,x,135,24,16,C.yellow);if(show)dash(c,[[x+12,84],[x+12,135]]);return}
+ if(k===27){const x=55+Math.min(t/4,1)*250;line(c,55,90,305,90,'#e4e5ea',1);line(c,55,140,305,140,'#e4e5ea',1);circle(c,show?180:x,90,10,C.blue);if(show||Math.abs(t-2)<.045)circle(c,show?180:x,140,8,C.pink);if(show)dash(c,[[180,100],[180,131]]);return}
+ if(k===28){scene(c,k,50+45*Math.sin(t*TAU/3.5),show);return}
+ if(k===29){scene(c,k,((Math.floor(t*2)*27)%360)/4,show);return}
+ if(k===35){
+ const points=[],ang=t*.75;for(let j=1;j<8;j++)for(let x=0;x<10;x++){const a=j*Math.PI/8,b=x*TAU/10,px=65*Math.sin(a)*Math.cos(b),py=65*Math.cos(a),pz=65*Math.sin(a)*Math.sin(b);points.push([180+px*Math.cos(ang)+pz*Math.sin(ang),110+py,-px*Math.sin(ang)+pz*Math.cos(ang)])}
+ points.sort((a,b)=>a[2]-b[2]).forEach(p=>circle(c,p[0],p[1],2.5,show?(p[2]>0?C.teal:C.blue):C.teal));return}
+ if(k===42){if(t>=10||show){box(c,0,0,360,220,'#ececec');line(c,175,110,185,110,C.dark,1.5);line(c,180,105,180,115,C.dark,1.5)}else scene(c,k,v,false);return}
+ if(k===43){c.save();c.beginPath();c.rect(56,22,248,176);c.clip();for(let x=75;x<300;x+=35)for(let y=-20;y<225;y+=25){const yy=y+(Math.min(t,10)*40)%25;path(c,[[x-5,yy-5],[x,yy+3],[x+5,yy-5]],null,C.blue,2)}c.restore();circle(c,180,110,2,C.dark);return}
+ if(k===44){scene(c,k,v,show);return}
+ if(k===45){if(!show)for(let j=0;j<4;j++)for(let x=0;x<10;x++){const a=x*TAU/10+t*.75,R=22+j*22,xx=180+R*Math.cos(a),yy=110+R*Math.sin(a);line(c,xx-3,yy,xx+3,yy,'#8492a8',1.5);line(c,xx,yy-3,xx,yy+3,'#8492a8',1.5)}for(const [x,y] of [[132,77],[228,77],[180,163]])circle(c,x,y,5,C.yellow);circle(c,180,110,2,C.dark);return}
+ if(k===47){const phase=t%2.4;if(show)scene(c,k,100,true);else if(phase<1)scene(c,k,0,false);else if(phase>=1.2&&phase<2.2)scene(c,k,100,false);return}
+ scene(c,k,v,show);
+}
+function paintMotion(el,k,t,v,show=false){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,2);if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}const c=el.getContext('2d'),s=Math.min(w/360,h/220);c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.translate((w-360*s)/2,(h-220*s)/2);c.scale(s,s);motionScene(c,k,t,v,show)}
+
+return {all,groups,paint,paintMotion,motionInfo};})();
+const r=document.getElementById('seem-language'),q=s=>r.querySelector(s);
+const sections=[
+ {name:'빛과 색',en:'Color',groups:[0,1]},
+ {name:'크기와 비례',en:'Scale',groups:[2]},
+ {name:'형태와 윤곽',en:'Form',groups:[3,6]},
+ {name:'공간과 깊이',en:'Space',groups:[5]},
+ {name:'배열과 패턴',en:'Pattern',groups:[4]},
+ {name:'주의와 탐색',en:'Attention',groups:[7]}
+];
+const groupMap=sections.flatMap(s=>s.groups);
+if(groupMap.length!==8||new Set(groupMap).size!==8||atlas.all.length!==48)throw Error('Catalog coverage');
+let category=0,current=0,value=65,show=false;
+function home(){q('#sl-home').hidden=false;q('#sl-category-view').hidden=true;q('#sl-detail').hidden=true;drawInitial()}
+function drawInitial(){r.querySelectorAll('#sl-home [data-mini]').forEach(el=>heroRender(el,+el.dataset.mini))}
+function drawCategory(){r.querySelectorAll('#sl-category-items [data-exp]').forEach(el=>atlas.paint(el,+el.dataset.exp))}
+function selectCategory(n){category=n;q('#sl-home').hidden=true;q('#sl-detail').hidden=true;q('#sl-category-view').hidden=false;const s=sections[n],list=q('#sl-category-items');q('#sl-category-title').textContent=s.name;q('#sl-category-en').textContent=s.en;q('#sl-category-count').textContent=s.groups.length*6+'개 현상';list.replaceChildren();
+s.groups.forEach(gi=>{const section=document.createElement('section');section.style.margin='21px 0 27px';const title=document.createElement('div');title.style.cssText='font-size:12px;color:#777982;margin-bottom:12px';title.textContent=atlas.groups[gi][0];section.append(title);const field=document.createElement('div');field.className='field';atlas.all.filter(e=>e.gi===gi).forEach(e=>{const b=document.createElement('button');b.type='button';b.className='item cursor-interaction';const art=document.createElement('div');art.className='art';const c=document.createElement('canvas');c.dataset.exp=e.k;c.setAttribute('role','img');c.setAttribute('aria-label',e.name);art.append(c);const ko=document.createElement('strong'),en=document.createElement('small');ko.textContent=e.name;en.textContent=e.en;b.append(art,ko,en);b.onclick=()=>open(e.k);field.append(b)});section.append(field);list.append(section)});drawCategory()}
+let run=0,elapsed=null,started=0,lastSecond=-1;
+function drawDetail(){if(elapsed!==null&&atlas.motionInfo[current])atlas.paintMotion(q('#sl-main'),current,elapsed,value,show);else atlas.paint(q('#sl-main'),current,value,show);q('#sl-value').textContent=value+'%'}
+function stopMotion(reset=false){if(run)cancelAnimationFrame(run);run=0;if(reset){elapsed=null;q('#sl-time').textContent=''}q('#sl-play').textContent='관찰 시작';}
+function startMotion(){
+ if(run){stopMotion();return}
+ const info=atlas.motionInfo[current];if(!info)return;
+ elapsed=0;show=false;lastSecond=-1;started=performance.now();q('#sl-reveal').setAttribute('aria-pressed','false');q('#sl-reveal').textContent='구조 확인';q('#sl-note').textContent=info[1];q('#sl-play').textContent='정지';q('#sl-range').disabled=true;
+ const tick=now=>{elapsed=Math.min((now-started)/1000,info[0]);drawDetail();const sec=Math.ceil(info[0]-elapsed);if(sec!==lastSecond){q('#sl-time').textContent=sec+'초';lastSecond=sec}if(elapsed<info[0])run=requestAnimationFrame(tick);else{stopMotion();q('#sl-range').disabled=false;if(current===47){elapsed=1.5;drawDetail()}q('#sl-time').textContent='관찰 종료';q('#sl-note').textContent=current===47?'변화한 도형을 찾았나요? 구조 확인에서 정답을 볼 수 있습니다.':info[2]}};
+ run=requestAnimationFrame(tick);
+}
+function resetMotion(){stopMotion(true);q('#sl-range').disabled=false;}
+
+function open(k){resetMotion();current=k;value=65;show=false;const e=atlas.all[k];q('#sl-home').hidden=true;q('#sl-category-view').hidden=true;q('#sl-detail').hidden=false;q('#sl-category').textContent=e.group;q('#sl-title').textContent=e.name;q('#sl-en').textContent=e.en;q('#sl-param').textContent=e.label;q('#sl-range').value=value;q('#sl-motion').hidden=!atlas.motionInfo[k];q('#sl-note').textContent=atlas.motionInfo[k]?.[1]||e.note;q('#sl-main').setAttribute('aria-label',e.name);q('#sl-reveal').setAttribute('aria-pressed','false');q('#sl-reveal').textContent='구조 확인';drawDetail()}
+r.querySelectorAll('#sl-home [data-k]').forEach(b=>b.onclick=()=>selectCategory(+b.dataset.k));q('#sl-category-back').onclick=()=>{resetMotion();home()};q('#sl-back').onclick=()=>{resetMotion();selectCategory(category)};q('#sl-play').onclick=()=>{if(run){stopMotion();q('#sl-range').disabled=false;q('#sl-time').textContent='정지'}else startMotion()};document.addEventListener('visibilitychange',()=>{if(document.hidden&&run){stopMotion();q('#sl-range').disabled=false;q('#sl-time').textContent='정지'}});q('#sl-range').oninput=e=>{resetMotion();value=+e.target.value;drawDetail()};q('#sl-reveal').onclick=()=>{stopMotion();q('#sl-range').disabled=false;show=!show;if(atlas.motionInfo[current])elapsed=show?(elapsed??(current===27?2:0)):null;q('#sl-reveal').setAttribute('aria-pressed',String(show));q('#sl-reveal').textContent=show?'다시 관찰':'구조 확인';q('#sl-note').textContent=atlas.motionInfo[current]?.[show?2:1]||atlas.all[current][show?'reveal':'note'];drawDetail()};
+new ResizeObserver(()=>{if(!q('#sl-home').hidden)drawInitial();else if(!q('#sl-category-view').hidden)drawCategory();else drawDetail()}).observe(q('.surface'));home();
+const route=new URLSearchParams(location.search);const requested=atlas.all.find(e=>e.id===route.get('id'));if(route.get('lang')==='en'){location.replace('./seem-app-legacy.html'+location.search+location.hash)}else if(requested){category=sections.findIndex(s=>s.groups.includes(requested.gi));open(requested.k)}
+
+})();
+</script>
 </main>
-<footer class="app-footer"><span>SEEM · COGNITO Visual</span><a href="./seem-guide.html#contents" data-ko="기존 48개 도감" data-en="Original 48-entry guide">기존 48개 도감</a><a href="./seem-development.html" data-ko="개발 로드맵 · 레퍼런스" data-en="Development roadmap &amp; references">개발 로드맵 · 레퍼런스</a><a href="./study.html?field=cognito" data-ko="COGNITO" data-en="COGNITO">COGNITO</a><span data-ko="학습용 체험 · 진단용 아님" data-en="Educational experience · not a diagnostic tool">학습용 체험 · 진단용 아님</span></footer>
-<noscript>이 앱의 체험 기능을 이용하려면 JavaScript가 필요합니다. / JavaScript is required to use the experiments.</noscript>
-</body>
-</html>
+<noscript>시지각 체험에는 JavaScript가 필요합니다.</noscript>
+</body></html>

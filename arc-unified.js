@@ -73,7 +73,7 @@ if(promoted.length){const primary=E('div',null,'arc-entry-primary-learning');for
 // Keep the four active projects adjacent and put the editorial project after them.
 const material=grid.querySelector(':scope > .material-live'),essays=grid.querySelector(':scope > .essays-live');
 if(material&&essays)essays.before(material);
-if(material){material.href='./project-sketch.html?project=material';material.removeAttribute('aria-disabled');material.removeAttribute('role');}
+if(material){material.href='./materia/';material.removeAttribute('aria-disabled');material.removeAttribute('role');}
 const arcCard=grid.querySelector(':scope > #oopsChoiceAbout');if(arcCard){arcCard.removeAttribute('aria-haspopup');arcCard.addEventListener('click',e=>{if(d.dataset.theme!=='white')return;e.preventDefault();e.stopImmediatePropagation();location.assign('./project-sketch.html?project=arc')},true)}
 // Localized, visible development states, separate from the existing project descriptions.
 const developmentStates=[];

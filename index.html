@@ -3355,11 +3355,11 @@ html.arc-choice-entry body dialog#oopsChoice[data-theme="neon"][data-entry-track
 (()=>{
 const d=document.getElementById('oopsChoice'),a=window.entryMotionAudio;
 if(!d||!a)return;
-const items=[...d.querySelectorAll('.oops-choice-options .choice-art')];
+const rhythmItems=()=>[...d.querySelectorAll(d.dataset.neonProjectsReady==='true'?'.oops-choice-options > .neon-project .choice-art':'.oops-choice-options .choice-art')];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let beats=[],duration=0,raf=0,failed=false;
 const active=()=>d.open&&d.dataset.theme==='neon'&&d.dataset.entryTrack==='2'&&!a.paused&&!document.hidden&&!window.__entryLeaving&&!reduced.matches;
-function clear(){for(const el of items)for(const prop of ['--step-x','--step-y','--step-rotation','--step-scale-x','--step-scale-y'])el.style.removeProperty(prop);}
+function clear(){for(const el of rhythmItems())for(const prop of ['--step-x','--step-y','--step-rotation','--step-scale-x','--step-scale-y'])el.style.removeProperty(prop);}
 async function analyse(){
  try{
   const response=await fetch('./assets/audio/entry-tiptoe.mp3');if(!response.ok)throw Error('audio');
@@ -3378,7 +3378,7 @@ async function analyse(){
 function find(t){let lo=0,hi=beats.length;while(lo<hi){const mid=(lo+hi)>>1;if(beats[mid].t<=t)lo=mid+1;else hi=mid;}return lo-1;}
 function frame(){
  raf=0;if(!active()){clear();return;}
- const t=a.currentTime;
+ const t=a.currentTime,items=rhythmItems();
  for(let i=0;i<items.length;i++){
   const shifted=t-i*.013;let idx=-1,dt=Infinity,strength=0;
   if(beats.length>2&&!failed){idx=find(shifted);if(idx>=0){dt=shifted-beats[idx].t;strength=beats[idx].strength;}}
@@ -3447,7 +3447,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const modes=d.querySelector('.entry-theme');modes?.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-label',b.dataset.mode==='white'?'WHITE · 기본 화면':'NEON · 클럽');b.title=b.getAttribute('aria-label')});
 const active=()=>d.open&&d.dataset.theme==='neon'&&!document.hidden&&!window.__entryLeaving&&!document.documentElement.classList.contains('arc-gallery-study')&&!document.documentElement.classList.contains('arc-refined-study');
 function target(e){const el=e.target.closest?.('a,button');return el?.parentElement===stage&&el.querySelector('.choice-art')?el:null}
-function items(){const all=[...stage.children].filter(el=>!el.hidden&&el.matches('a,button')&&el.querySelector('.choice-art'));for(const el of all)if(!state.has(el))state.set(el,{x:0,y:0,size:1,dx:0,dy:0,slot:state.size,ready:false});for(const el of state.keys())if(!all.includes(el))state.delete(el);return all}
+function items(){const all=[...stage.children].filter(el=>!el.hidden&&el.matches('a,button')&&el.querySelector('.choice-art')&&(d.dataset.neonProjectsReady!=='true'||el.classList.contains('neon-project')));for(const el of state.keys())if(!all.includes(el))state.delete(el);for(const el of all)if(!state.has(el))state.set(el,{x:0,y:0,size:1,dx:0,dy:0,slot:state.size,ready:false});return all}
 function bounds(w,h,bw,bh,size){return [Math.min(w/2,bw*size*.5+5),Math.min(h/2,bh*size*.5+5)]}
 function paint(el,p,x,y,size,w,h,bw,bh){const [mx,my]=bounds(w,h,bw,bh,size);p.x=clamp(x,mx,w-mx);p.y=clamp(y,my,h-my);p.size=size;p.ready=true;el.style.setProperty('--club-x',p.x.toFixed(2)+'px');el.style.setProperty('--club-y',p.y.toFixed(2)+'px');el.style.setProperty('--club-width',bw.toFixed(2)+'px');el.style.setProperty('--club-height',bh.toFixed(2)+'px');el.style.setProperty('--club-size',size.toFixed(3))}
 function draw(t){
@@ -3480,7 +3480,7 @@ stage.addEventListener('pointerdown',e=>{const el=target(e);if(!active()||!el||g
 stage.addEventListener('pointermove',e=>{const g=gesture;if(!g||g.id!==e.pointerId)return;const dx=e.clientX-g.sx,dy=e.clientY-g.sy;if(!g.moved&&Math.hypot(dx,dy)>8){g.moved=true;clearTimeout(g.timer)}if(g.moved){g.x=g.ox+dx;g.y=g.oy+dy;draw(reduced.matches?0:elapsed)}});
 window.addEventListener('pointerup',e=>finish(e),true);window.addEventListener('pointercancel',e=>finish(e,true),true);
 stage.addEventListener('lostpointercapture',e=>{if(gesture?.id===e.pointerId)finish(e,true)});
-window.addEventListener('click',e=>{if(!active()||!blocked||performance.now()>blocked.until)return;const el=target(e);if(el===blocked.el){e.preventDefault();e.stopImmediatePropagation();blocked=null}},true);
+window.addEventListener('click',e=>{if(!active())return;const el=target(e);if(blocked&&performance.now()<=blocked.until&&el===blocked.el){e.preventDefault();e.stopImmediatePropagation();blocked=null;return}if(el?.classList.contains('neon-project')){const all=items(),i=all.indexOf(el),p=state.get(el),other=state.get(all[(i+1)%all.length]);if(p&&other){[p.slot,other.slot]=[other.slot,p.slot];p.dx=p.dy=other.dx=other.dy=0;hover=focused=null;draw(reduced.matches?0:elapsed)}}},true);
 stage.addEventListener('contextmenu',e=>{if(active()&&target(e))e.preventDefault()});
 stage.addEventListener('dragstart',e=>{if(active()&&target(e))e.preventDefault()});
 new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-theme','open','class','data-club-battle']});
@@ -4124,21 +4124,19 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="neon"][open] #entryMobileHeader>.entry-lang{display:flex!important;}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="neon"][open] .oops-choice-options>.arc-entry-map-link{display:none!important;}
 </style><style id="neon-active-projects-20261230">
-/* The active project marks dance across the original NEON stage. */
-#oopsChoice .neon-active-projects{display:none}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="neon"][data-neon-projects-ready="true"][open] .oops-choice-options>:not(.neon-active-projects,.club-light-atmosphere,.club-fx){display:none!important}
-html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="neon"][data-neon-projects-ready="true"][open] .oops-choice-options>.neon-active-projects{
- position:absolute!important;inset:0!important;z-index:5;display:block!important;width:100%;height:100%;margin:0;overflow:hidden;touch-action:none;
-}
-#oopsChoice .neon-active-projects>.neon-project{
- position:absolute;left:var(--dance-x,50%);top:var(--dance-y,50%);display:grid;place-items:center;width:var(--dance-width,104px);height:var(--dance-height,70px);padding:0;border:0;background:transparent;color:var(--neon-project-color,#e5d8ff);overflow:visible;appearance:none;box-sizing:border-box;touch-action:none;cursor:grab;transform:translate(-50%,-50%) rotate(var(--dance-rotation,0deg)) scale(var(--dance-scale,1));z-index:1;
-}
-#oopsChoice .neon-active-projects>.neon-project:active{cursor:grabbing;z-index:4}
-#oopsChoice .neon-active-projects>.neon-project:focus-visible{outline:1px solid #e5d8ff;outline-offset:3px;border-radius:12px;z-index:4}
-#oopsChoice .neon-active-projects .neon-active-mark{display:block!important;width:100%!important;height:100%!important;overflow:visible;filter:drop-shadow(0 0 5px #c5aaff40);pointer-events:none}
-#oopsChoice .neon-active-projects [data-project="seem"] .neon-active-mark path{fill:#a6e7df!important}
-#oopsChoice .neon-active-projects [data-project="arc"] .neon-active-mark{filter:drop-shadow(0 0 7px #a98aff75)}
-/* Same music-note presentation as WHITE, with NEON contrast. */
+/* Active marks use the original NEON club layout and its two original music motions. */
+#oopsChoice .neon-project{display:none}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] .oops-choice-options>.neon-project{display:none!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="neon"][data-neon-projects-ready="true"][open] .oops-choice-options>:not(.neon-project,.club-light-atmosphere,.club-fx){display:none!important}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="neon"][data-neon-projects-ready="true"][open] .oops-choice-options>.neon-project{display:flex!important;color:var(--neon-project-color,#e5d8ff)!important;cursor:grab}
+#oopsChoice[data-theme=neon] .neon-project .choice-art{pointer-events:none}
+#oopsChoice[data-theme=neon] .neon-project[data-project="seem"] .choice-art path{fill:#a6e7df!important}
+#oopsChoice[data-theme=neon] .neon-project[data-project="cognito"] .choice-art path{stroke-width:4.6!important;stroke:currentColor!important}
+#oopsChoice[data-theme=neon] .neon-project[data-project="ripple"] .choice-art circle{stroke:currentColor!important;stroke-width:2.5!important;fill:none!important}
+#oopsChoice[data-theme=neon] .neon-project[data-project="ripple"] .choice-art circle:first-child{fill:currentColor!important}
+#oopsChoice[data-theme=neon] .neon-project[data-project="arc"] .choice-art path:not(.neon-line){stroke-width:8!important;stroke:var(--club-tube,#a35cff)!important;filter:drop-shadow(0 0 2px var(--club-tube,#a35cff))!important}
+#oopsChoice[data-theme=neon] .neon-project[data-project="arc"] .choice-art .neon-line{stroke:var(--club-core,#e6c6ff)!important;stroke-width:4.6!important;filter:none!important}
+/* Same note and track number as WHITE, in NEON contrast. */
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="neon"][open] #entryMobileHeader>button.entry-track{font-size:11px!important;color:#fff!important}
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="neon"][open] #entryMobileHeader>button.entry-track::before{content:none!important;display:none!important}
 </style>
@@ -4161,52 +4159,20 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
    for(const [old,next] of ids){value=value.split('url(#'+old+')').join('url(#'+next+')');if(value==='#'+old)value='#'+next}
    if(value!==attr.value)el.setAttribute(attr.name,value);
   }
-  mark.classList.remove('choice-art','study-mark');mark.classList.add('neon-active-mark');mark.setAttribute('aria-hidden','true');return mark;
- }
- function dance(group){
-  const nodes=[...group.children],states=nodes.map((node,i)=>({node,slot:i,x:0,y:0,dx:0,dy:0,ready:false}));let raf=0,last=0,t=0,drag=null,blockClickUntil=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-  function active(){return d.open&&d.dataset.theme==='neon'&&!document.hidden}
-  function draw(){
-   const w=group.clientWidth,h=group.clientHeight,n=states.length;if(!w||!h||!n)return;
-   const portrait=w<h,bw=Math.max(42,Math.min(portrait?w*.32:w*.18,h*.29,196,Math.sqrt(w*h/n)*.78)),bh=bw*.66;
-   const rx=Math.max(0,w/2-bw*.70-5),ry=Math.max(0,h/2-bh*.78-8);
-   // Start from evenly spaced points; keep the familiar free orbit and varying size afterwards.
-   states.forEach((p,i)=>{
-    const a=2*Math.PI*p.slot/n-Math.PI/2+(reduced.matches?0:t*.16),intro=Math.min(1,t*.7);
-    const offset=1+intro*(-.15+.11*Math.sin(t*.37+i*1.9)),size=reduced.matches?1:1+intro*(-.13+.26*Math.sin(t*.8+i*1.4));
-    const x=w/2+rx*offset*Math.cos(a)+intro*Math.sin(t*.5+i*2.3)*Math.min(7,rx*.06),y=h/2+ry*offset*Math.sin(a)+intro*Math.cos(t*.43+i*1.8)*Math.min(9,ry*.06);
-    p.orbitX=x;p.orbitY=y;
-    const nx=drag?.p===p?drag.x:x+p.dx,ny=drag?.p===p?drag.y:y+p.dy;
-    const scale=drag?.p===p?1:size,k=p.ready&&!reduced.matches&&drag?.p!==p?.16:1;
-    const mx=Math.min(w/2,bw*scale*.5+5),my=Math.min(h/2,bh*scale*.5+5);
-    p.x=clamp(p.ready?p.x+(nx-p.x)*k:nx,mx,w-mx);p.y=clamp(p.ready?p.y+(ny-p.y)*k:ny,my,h-my);p.ready=true;
-    const st=p.node.style;st.setProperty('--dance-x',p.x+'px');st.setProperty('--dance-y',p.y+'px');st.setProperty('--dance-width',bw+'px');st.setProperty('--dance-height',bh+'px');st.setProperty('--dance-scale',String(scale));st.setProperty('--dance-rotation',reduced.matches?'0deg':(intro*5*Math.sin(t*1.2+i*1.3))+'deg');
-   });
-  }
-  function frame(now){raf=0;if(!active()){last=0;return}if(last&&!reduced.matches)t+=Math.min(50,now-last)/1000;last=now;draw();if(!reduced.matches)raf=requestAnimationFrame(frame)}
-  function sync(){if(!active()){if(raf)cancelAnimationFrame(raf);raf=0;last=0;t=0;states.forEach(p=>{p.ready=false;p.dx=p.dy=0});return}draw();if(!reduced.matches&&!raf)raf=requestAnimationFrame(frame);if(reduced.matches&&raf){cancelAnimationFrame(raf);raf=0}}
-  states.forEach((p,i)=>{
-   p.node.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();if(performance.now()<blockClickUntil)return;const other=states[(i+1+Math.floor(Math.random()*(states.length-1)))%states.length];[p.slot,other.slot]=[other.slot,p.slot];p.dx=p.dy=other.dx=other.dy=0;draw()});
-   p.node.addEventListener('pointerdown',event=>{if(event.button!==0||!event.isPrimary)return;drag={p,id:event.pointerId,sx:event.clientX,sy:event.clientY,ox:p.x,oy:p.y,x:p.x,y:p.y,moved:false};p.node.setPointerCapture?.(event.pointerId)});
-   p.node.addEventListener('pointermove',event=>{if(drag?.p!==p||drag.id!==event.pointerId)return;const dx=event.clientX-drag.sx,dy=event.clientY-drag.sy;if(Math.hypot(dx,dy)>6)drag.moved=true;if(drag.moved){drag.x=drag.ox+dx;drag.y=drag.oy+dy;draw()}});
-   const finish=event=>{if(drag?.p!==p||drag.id!==event.pointerId)return;if(drag.moved){blockClickUntil=performance.now()+400;p.dx=p.x-p.orbitX;p.dy=p.y-p.orbitY}drag=null;draw()};
-   p.node.addEventListener('pointerup',finish);p.node.addEventListener('pointercancel',finish);p.node.addEventListener('lostpointercapture',finish);
-  });
-  new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-theme','open']});new ResizeObserver(sync).observe(group);document.addEventListener('visibilitychange',sync);reduced.addEventListener?.('change',sync);sync();
+  mark.classList.remove('study-mark');mark.classList.add('choice-art','neon-active-mark');mark.setAttribute('aria-hidden','true');return mark;
  }
  function mount(){
   if(d.dataset.neonProjectsReady==='true')return true;
   const sources=specs.map(([key,name,selector,color])=>({key,name,color,source:stage.querySelector(selector)}));
   if(sources.some(x=>!x.source?.querySelector('svg')))return false;
-  const group=document.createElement('section');group.className='neon-active-projects';group.setAttribute('aria-label','현재 개발 프로젝트 · Active projects');
+  const group=document.createDocumentFragment();
   for(const [i,{key,name,color,source}] of sources.entries()){
    const item=document.createElement('button');item.type='button';
-   item.className='neon-project';item.dataset.project=key;item.setAttribute('aria-label',name+' · 로고 위치 이동 / Move mark');item.title=name;item.style.setProperty('--neon-project-color',color);
+   item.className='neon-project'+(key==='imagine'?' imagine-live':key==='material'?' material-live':'');item.dataset.project=key;item.setAttribute('aria-label',name+' · 로고 위치 이동 / Move mark');item.title=name;item.style.setProperty('--neon-project-color',color);
 
    item.append(cloneMark(source.querySelector('svg'),key));group.append(item);
   }
-  stage.append(group);d.dataset.neonProjectsReady='true';dance(group);return true;
+  d.dataset.neonProjectsReady='true';stage.append(group);return true;
  }
  function start(){if(mount())return;const observer=new MutationObserver(()=>{if(mount())observer.disconnect()});observer.observe(stage,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),5000)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();

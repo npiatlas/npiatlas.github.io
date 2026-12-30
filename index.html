@@ -3971,4 +3971,21 @@ sync();new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['d
   left:max(12px,env(safe-area-inset-left,0px))!important;right:auto!important;
  }
 }
-</style><script src="./assets/js/entry-gallery.js?v=20261230-gallery2"></script></body></html>
+</style><script src="./assets/js/entry-gallery.js?v=20261230-gallery2"></script><style id="entry-gallery-balanced-spacing-20261230">
+/* Folded letter: let the controls breathe, then center the artwork in the interval
+   from the letter to the project section heading. Do not change photo size or logo grid. */
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open]:has(.founder-closed) .choice-layout{
+ padding-top:clamp(84px,9.3dvh,100px)!important;
+}
+html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open]:has(.founder-closed) .oops-choice-options>.arc-entry-photo-gallery{
+ margin:18px auto 2px!important;
+}
+@media(max-width:899px) and (orientation:portrait){
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open]:has(.founder-closed) .choice-layout{
+  padding-top:clamp(37px,7dvh,62px)!important;
+ }
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open]:has(.founder-closed) .oops-choice-options>.arc-entry-photo-gallery{
+  margin:20px auto 2px!important;
+ }
+}
+</style></body></html>

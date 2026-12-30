@@ -3957,4 +3957,18 @@ const d=document.getElementById('oopsChoice'),card=d?.querySelector('.oops-choic
 const state=document.createElement('span');state.className='arc-entry-development-state';card.classList.add('arc-entry-active-project');card.append(state);
 function sync(){card.hidden=d.dataset.theme!=='white';state.textContent=d.dataset.entryLang==='en'?'Prototype':'프로토타입';}
 sync();new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-theme','data-entry-lang']});
-})();</script><link rel="stylesheet" href="./assets/css/learning/entry.css?v=20261229-7"><link rel="stylesheet" href="./assets/css/learning/entry-gallery.css?v=20261230-gallery2"><script src="./assets/js/entry-gallery.js?v=20261230-gallery2"></script></body></html>
+})();</script><link rel="stylesheet" href="./assets/css/learning/entry.css?v=20261229-7"><link rel="stylesheet" href="./assets/css/learning/entry-gallery.css?v=20261230-gallery2"><style id="entry-music-row-20261230">
+/* Keep the existing track picker on the same upper row as the sound control and mode toggle. */
+@media(max-width:899px) and (orientation:portrait){
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice[open] #entryMobileHeader button.entry-track{
+  position:absolute!important;top:calc(12px + env(safe-area-inset-top,0px))!important;
+  right:calc(max(16px,env(safe-area-inset-right,0px)) + 40px)!important;left:auto!important;
+  width:44px!important;height:36px!important;margin:0!important;display:grid!important;place-items:center!important;
+ }
+}
+@media(max-width:359px) and (orientation:portrait){
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice[open] #entryMobileHeader button.entry-track{
+  left:max(12px,env(safe-area-inset-left,0px))!important;right:auto!important;
+ }
+}
+</style><script src="./assets/js/entry-gallery.js?v=20261230-gallery2"></script></body></html>

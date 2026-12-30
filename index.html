@@ -3480,7 +3480,7 @@ stage.addEventListener('pointerdown',e=>{const el=target(e);if(!active()||!el||g
 stage.addEventListener('pointermove',e=>{const g=gesture;if(!g||g.id!==e.pointerId)return;const dx=e.clientX-g.sx,dy=e.clientY-g.sy;if(!g.moved&&Math.hypot(dx,dy)>8){g.moved=true;clearTimeout(g.timer)}if(g.moved){g.x=g.ox+dx;g.y=g.oy+dy;draw(reduced.matches?0:elapsed)}});
 window.addEventListener('pointerup',e=>finish(e),true);window.addEventListener('pointercancel',e=>finish(e,true),true);
 stage.addEventListener('lostpointercapture',e=>{if(gesture?.id===e.pointerId)finish(e,true)});
-window.addEventListener('click',e=>{if(!active())return;const el=target(e);if(blocked&&performance.now()<=blocked.until&&el===blocked.el){e.preventDefault();e.stopImmediatePropagation();blocked=null;return}if(el?.classList.contains('neon-project')){const all=items(),i=all.indexOf(el),p=state.get(el),other=state.get(all[(i+1)%all.length]);if(p&&other){[p.slot,other.slot]=[other.slot,p.slot];p.dx=p.dy=other.dx=other.dy=0;hover=focused=null;draw(reduced.matches?0:elapsed)}}},true);
+window.addEventListener('click',e=>{if(!active()||!blocked||performance.now()>blocked.until)return;const el=target(e);if(el===blocked.el){e.preventDefault();e.stopImmediatePropagation();blocked=null}},true);
 stage.addEventListener('contextmenu',e=>{if(active()&&target(e))e.preventDefault()});
 stage.addEventListener('dragstart',e=>{if(active()&&target(e))e.preventDefault()});
 new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-theme','open','class','data-club-battle']});
@@ -4132,8 +4132,9 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 #oopsChoice[data-theme=neon] .neon-project .choice-art{pointer-events:none}
 #oopsChoice[data-theme=neon] .neon-project[data-project="seem"] .choice-art path{fill:#a6e7df!important}
 #oopsChoice[data-theme=neon] .neon-project[data-project="cognito"] .choice-art path{stroke-width:4.6!important;stroke:currentColor!important}
-#oopsChoice[data-theme=neon] .neon-project[data-project="ripple"] .choice-art circle{stroke:currentColor!important;stroke-width:2.5!important;fill:none!important}
-#oopsChoice[data-theme=neon] .neon-project[data-project="ripple"] .choice-art circle:first-child{fill:currentColor!important}
+/* RIPPLE is a solid central dot and three open concentric rings. The generic neon-circle fill must not apply to these outlines. */
+html body dialog#oopsChoice#oopsChoice#oopsChoice[data-theme="neon"][open] .neon-project[data-project="ripple"] .choice-art g>circle{stroke:currentColor!important;stroke-width:1.9!important;fill:none!important;filter:none!important;opacity:1!important}
+html body dialog#oopsChoice#oopsChoice#oopsChoice[data-theme="neon"][open] .neon-project[data-project="ripple"] .choice-art g>circle:first-child{fill:currentColor!important;stroke:none!important}
 #oopsChoice[data-theme=neon] .neon-project[data-project="arc"] .choice-art path:not(.neon-line){stroke-width:8!important;stroke:var(--club-tube,#a35cff)!important;filter:drop-shadow(0 0 2px var(--club-tube,#a35cff))!important}
 #oopsChoice[data-theme=neon] .neon-project[data-project="arc"] .choice-art .neon-line{stroke:var(--club-core,#e6c6ff)!important;stroke-width:4.6!important;filter:none!important}
 /* Same note and track number as WHITE, in NEON contrast. */

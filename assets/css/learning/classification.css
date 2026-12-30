@@ -1,1 +1,101 @@
 .map-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0 12px}.map-controls input[type="search"]{padding:9px 12px;border:1px solid #c9d4df;border-radius:4px;min-width:min(180px,100%);flex:1}.map-layer{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#526172}.map-layer input{accent-color:#4c7497}.map-root{font-weight:600;font-size:18px;line-height:1.4;letter-spacing:-.01em;border-bottom:1px solid #d6dfe8;padding:11px 0;margin:18px 0 8px}.map-tree{display:grid;gap:0}.map-group{border-bottom:1px solid #e0e6ec;padding:0}.map-group>summary{list-style:none;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;color:var(--tone,#39536e);padding:14px 8px;cursor:pointer}.map-group>summary::-webkit-details-marker,.map-branch>summary::-webkit-details-marker{display:none}.map-group>summary:after,.map-branch>summary:after{content:"+";margin-left:auto;color:#74869a;font-weight:400;font-size:18px}.map-group[open]>summary:after,.map-branch[open]>summary:after{content:"−"}.map-group>summary small{font-size:12px;font-weight:400;color:#6a7887}.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 5px 16px}.map-branch{border:1px solid #dce4eb;border-radius:4px;padding:10px 12px;min-width:0;align-self:start}.map-branch>summary{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600;font-size:14px;color:#344b63;list-style:none;line-height:1.5}.map-branch>summary small{font-size:11px;font-weight:400;white-space:nowrap;color:#6b7d8d}.map-branch>summary:after{flex:none}.map-layer-results{border-top:1px solid #e5e9ed;margin-top:10px;padding-top:7px}.map-layer-results h4{font-size:11px;letter-spacing:.025em;color:#60758a;margin:2px 0 6px;font-weight:600}.map-layer-results.project h4{color:#6a6483}.map-layer-results ul{padding-left:16px;margin:5px 0}.map-layer-results li{font-size:13px;margin:7px 0}.map-layer-results li small{display:block;font-size:11px;color:#6e7b88;line-height:1.5}.map-note{font-size:13px;color:#697788;line-height:1.6}.map-tabs{display:flex;gap:13px;flex-wrap:wrap;margin:16px 0;font-size:13px}.map-tabs a{padding:5px 0;border-bottom:1px solid #c7d4e2}.map-isced-card{border-bottom:1px solid #e0e6ec;padding:10px 8px;font-size:13px}.map-index-details summary{cursor:pointer;padding:10px 0;font-weight:600}.map-project-index{margin:10px 0}.map-project-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:8px 5px;border-bottom:1px solid #e3e8ed;font-size:13px}.map-project-row small{font-size:11px;color:#647585}.map-group[hidden],section[hidden]{display:none!important}.map-group>summary:hover,.map-branch>summary:hover{color:#1e4f82}@media(max-width:640px){.map-grid{grid-template-columns:1fr;padding-inline:0}.map-group>summary{font-size:15px;gap:8px;padding:12px 2px}.map-group>summary small{font-size:11px}.map-branch{padding:9px}.map-branch>summary{font-size:13px}.map-branch>summary small{white-space:normal}.map-project-row{grid-template-columns:1fr;gap:3px}.map-tabs{gap:9px}.map-layer{gap:10px}}
+/* ARC's entrance typography, quiet white canvas, and compact tree overview. */
+.classification-page{--map-ink:#454b59;--map-muted:#6e7685;--map-accent:#7061c9;--map-line:#e4e3e9;--map-wash:#f8f7fb;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.55;color:var(--map-ink);background:#fff;word-break:keep-all}
+.classification-page header,.classification-page main,.classification-page footer{width:min(1060px,calc(100% - 64px));max-width:none;padding:0;margin-inline:auto}
+.classification-page header{padding-block:17px 14px;align-items:center;border-color:var(--map-line)}
+.classification-page header strong{color:var(--map-accent);font-size:13px;letter-spacing:.035em;font-weight:650}
+.classification-page header nav{gap:16px;font-size:12px}
+.classification-page a{color:var(--map-accent)}
+.classification-page h1{color:var(--map-accent);font-size:clamp(23px,3vw,30px);font-weight:600;letter-spacing:-.035em;margin:22px 0 4px;line-height:1.3}
+.classification-page .lead{font-size:13px;color:var(--map-muted);margin:0 0 16px;line-height:1.65}
+.classification-page .map-axis{margin:12px 0 14px;gap:8px}
+.classification-page .map-axis a,.classification-page .map-axis span{border:1px solid var(--map-line);background:white;border-radius:6px;color:var(--map-ink);padding:11px 12px;font-weight:400}
+.classification-page .map-axis span{background:var(--map-wash);border-color:#dcd6f0;color:var(--map-accent)}
+.classification-page .map-axis strong{font-size:13px;font-weight:600}
+.classification-page .map-axis small{font-size:11px;line-height:1.45;color:var(--map-muted);margin-top:3px}
+.classification-page .map-controls{gap:6px;margin:12px 0 9px}
+.classification-page .map-controls input[type=search]{font-family:inherit;font-size:13px;min-height:38px;padding:8px 11px;border:1px solid var(--map-line);border-radius:6px;background:#fff;color:var(--map-ink);min-width:130px}
+.classification-page .map-controls .btn{font-family:inherit;font-size:12px;min-height:38px;border-color:var(--map-line);color:var(--map-muted);border-radius:6px;padding:7px 10px}
+.classification-page .map-controls .map-default-view{color:var(--map-accent);border-color:#dcd6f0;background:var(--map-wash)}
+.classification-page .map-layer{font-size:12px;gap:13px;color:var(--map-muted)}
+.classification-page .map-layer label{display:flex;align-items:center;gap:3px}
+.classification-page .map-layer input{accent-color:var(--map-accent)}
+.classification-page #map-count{margin:7px 0 12px;font-size:11px}
+.classification-page .map-tabs{margin:8px 0 20px;gap:6px 14px;font-size:12px}
+.classification-page .map-tabs a{border:0;padding:3px 0;color:#6257b2;text-decoration:underline;text-decoration-color:#ded9ee;text-underline-offset:3px}
+.classification-page section[id]{scroll-margin-top:16px}
+.classification-page .map-root{font-size:clamp(14px,2vw,18px);font-weight:600;line-height:1.4;color:var(--map-muted);border-bottom:1px solid var(--map-line);margin:0 0 11px;padding:8px 0;letter-spacing:-.025em}
+.classification-page .panel{margin:26px 0 0;padding:0;border:0}
+.classification-page .map-note{color:var(--map-muted);font-size:12px;line-height:1.55;margin:6px 0 12px}
+.classification-page .ford-overview{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0 0 14px}
+.classification-page .ford-jump{display:flex;align-items:center;justify-content:center;gap:6px;min-height:37px;padding:5px 6px;text-align:center;font-size:12px;font-weight:500;border:1px solid var(--map-line);border-radius:5px;color:var(--map-ink);line-height:1.35}
+.classification-page .ford-jump-code{color:var(--tone,var(--map-accent));font-weight:600;font-variant-numeric:tabular-nums}
+.classification-page .ford-jump:hover{border-color:#c9c1e9;text-decoration:none;background:var(--map-wash)}
+.classification-page #ford-tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px 22px}
+.classification-page .map-group{border:0;min-width:0;scroll-margin-top:14px}
+.classification-page .map-group>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;padding:8px 0 9px;border-bottom:1px solid var(--map-line);color:var(--map-ink);line-height:1.35;font-size:15px;font-weight:600}
+.classification-page .map-group-title{display:flex;align-items:baseline;gap:7px;grid-column:1;min-width:0}
+.classification-page .map-group-code{color:var(--tone,var(--map-accent));font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.classification-page .map-group-en{color:var(--map-muted);font-weight:400;font-size:10px;grid-column:1}
+.classification-page .map-group>summary:after{grid-column:2;grid-row:1/3;align-self:center;color:var(--tone,var(--map-accent));font-size:19px;line-height:1}
+.classification-page .map-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding:0;margin:0}
+.classification-page .map-branch{border:0;border-bottom:1px solid #eeedf1;border-radius:0;padding:0;min-width:0;align-self:start;background:transparent}
+.classification-page .map-branch>summary{min-height:53px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:2px 7px;padding:8px 0;color:var(--map-ink);font-weight:500;font-size:12px;line-height:1.38}
+.classification-page .map-branch-name{display:flex;align-items:baseline;gap:6px;grid-column:1;min-width:0;overflow-wrap:anywhere}
+.classification-page .map-branch-code{color:var(--map-muted);font-weight:400;font-size:10px;flex:none;font-variant-numeric:tabular-nums}
+.classification-page .map-branch-count{grid-column:1;color:var(--map-muted);font-size:10px;white-space:normal;font-weight:400}
+.classification-page .map-branch>summary:after{grid-row:1/3;grid-column:2;margin:0;color:var(--map-accent);font-size:15px}
+.classification-page .map-branch[open]{grid-column:1/-1;background:var(--map-wash);padding-inline:10px;border-radius:5px}
+.classification-page .map-branch[open]>summary{color:var(--map-accent)}
+.classification-page .map-branch-preview{grid-column:1/-1;color:var(--map-muted);font-size:11px;line-height:1.45;font-weight:400;overflow-wrap:anywhere}
+.classification-page .map-branch[open] .map-branch-preview{display:none}
+.classification-page #own-tree{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px}
+.classification-page #own-tree .map-branch>summary{min-height:76px}
+.classification-page #own-tree .map-branch-name{font-size:13px}
+.classification-page #isced-tree{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+.classification-page .map-isced-card{font-size:12px;color:var(--map-ink);padding:9px 0;border-color:var(--map-line);line-height:1.45}
+.classification-page .map-layer-results{border-top:1px solid var(--map-line);padding:8px 0;margin:0}
+.classification-page .map-layer-results h4{font-size:11px;color:var(--map-muted);margin:0 0 5px}
+.classification-page .map-layer-results ul{padding-left:14px;margin:0 0 4px}
+.classification-page .map-layer-results li{font-size:12px;margin:5px 0;color:var(--map-ink)}
+.classification-page .map-layer-results li small{font-size:11px;color:var(--map-muted)}
+.classification-page .map-index-details summary{font-size:13px;color:var(--map-accent);font-weight:500}
+.classification-page .map-project-row{border-color:var(--map-line)}
+.classification-page .arc-matrix th,.classification-page .arc-matrix td{border-color:var(--map-line);font-size:12px}
+.classification-page .arc-matrix th{color:var(--map-muted);font-weight:500}
+.classification-page .arc-combination select{border-color:var(--map-line);border-radius:6px;color:var(--map-ink)}
+.classification-page footer{margin-top:30px;padding-block:14px 24px;border-color:var(--map-line);font-size:11px}
+.classification-page :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--map-accent);outline-offset:3px}
+@media(max-width:720px){
+ .classification-page header,.classification-page main,.classification-page footer{width:calc(100% - 32px)}
+ .classification-page header{gap:6px;padding-block:13px}
+ .classification-page header nav{gap:10px}
+ .classification-page #ford-tree{grid-template-columns:1fr;gap:17px}
+ .classification-page .ford-overview{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .classification-page #own-tree,.classification-page #isced-tree{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+ .classification-page .map-controls input[type=search]{flex-basis:100%}
+ .classification-page .map-controls .btn{flex:1}
+ .classification-page .map-axis a,.classification-page .map-axis span{padding:9px}
+ .classification-page .map-axis small{font-size:10px}
+ .classification-page .map-grid{gap:0 14px}
+}
+@media(max-width:359px){.classification-page .ford-jump{font-size:11px;gap:4px}.classification-page .map-branch>summary{font-size:11px}.classification-page .map-branch-name{gap:4px}.classification-page .map-tabs{gap:5px 10px}}
+
+/* Keep the first screen focused on the classification itself. */
+@media(min-width:1100px){.classification-page #ford-tree{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}.classification-page #ford-tree .map-grid{gap:0 10px}}
+@media(max-width:720px){
+ .classification-page h1{margin-top:16px;font-size:23px}
+ .classification-page .lead{margin-bottom:10px}
+ .classification-page .map-axis{margin:8px 0 10px}
+ .classification-page .map-axis a,.classification-page .map-axis span{padding:8px 9px;min-height:38px;display:flex;align-items:center}
+ .classification-page .map-axis small{display:none}
+ .classification-page .map-axis strong{font-size:12px}
+ .classification-page .map-controls{margin:8px 0 7px}
+ .classification-page #map-count{margin:5px 0 8px}
+ .classification-page .map-tabs{margin:5px 0 12px;gap:3px 12px}
+ .classification-page .map-root{padding:6px 0;margin-bottom:8px}
+ .classification-page .ford-overview{margin-bottom:9px}
+ .classification-page .map-branch>summary{font-size:13px;min-height:51px}
+ .classification-page .map-branch-count{font-size:11px}
+}
+@media(max-width:359px){.classification-page .map-branch>summary{font-size:12px}}

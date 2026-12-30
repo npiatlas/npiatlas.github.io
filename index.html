@@ -4036,15 +4036,16 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
  html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice[open] #entryMobileHeader>button.entry-track{width:38px!important;}
  html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice[open] #entryMobileHeader>button.entry-sound{width:32px!important;}
 }
-</style><style id="entry-shared-artwork-frame-20261230">/* One artwork-width alignment frame, shared by the controls, folded letter and photo. */
+</style><style id="entry-shared-artwork-frame-20261230">/* The project grid defines the horizontal control axis. The photo keeps its own width. */
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open]{
  --arc-entry-frame:420px;
+ --arc-project-frame:min(560px,calc(100vw - 48px));
 }
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader{
  display:grid!important;position:fixed!important;z-index:50!important;
  top:0!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;
- width:var(--arc-entry-frame)!important;height:60px!important;min-height:60px!important;
- padding:12px 0!important;box-sizing:border-box!important;background:#fff!important;
+ width:var(--arc-project-frame)!important;height:52px!important;min-height:52px!important;
+ padding:12px 0 4px!important;box-sizing:border-box!important;background:#fff!important;
  grid-template-columns:minmax(142px,1fr) max-content 44px 36px!important;
  grid-template-rows:36px!important;gap:8px!important;align-items:center!important;
 }
@@ -4062,11 +4063,11 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
  grid-column:4!important;justify-self:end!important;display:grid!important;place-items:center end!important;width:36px!important;padding:0!important;
 }
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open]:has(.founder-closed) .choice-layout{
- padding-top:64px!important;
+ padding-top:52px!important;
 }
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open] .founder-letter-slot.founder-closed{
  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:0!important;
- width:var(--arc-entry-frame)!important;max-width:100%!important;justify-self:center!important;margin-inline:auto!important;
+ width:100%!important;max-width:100%!important;justify-self:center!important;margin-inline:auto!important;
 }
 html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open] .founder-letter-slot.founder-closed>.founder-letter-reopen{
  grid-row:2!important;grid-column:1!important;justify-self:start!important;margin:0!important;padding-inline:0!important;
@@ -4085,8 +4086,8 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
  }
  html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader{
   position:sticky!important;top:0!important;left:auto!important;transform:none!important;width:100%!important;
-  height:auto!important;min-height:calc(60px + env(safe-area-inset-top,0px))!important;
-  padding:calc(12px + env(safe-area-inset-top,0px)) calc((100% - var(--arc-entry-frame))/2) 12px!important;
+  height:auto!important;min-height:calc(52px + env(safe-area-inset-top,0px))!important;
+  padding:calc(12px + env(safe-area-inset-top,0px)) calc((100% - var(--arc-project-frame))/2) 4px!important;
   grid-template-columns:minmax(var(--arc-mobile-mode-width),1fr) max-content 42px 32px!important;gap:4px!important;
  }
  html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>.entry-theme{
@@ -4098,7 +4099,7 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
  html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>button.entry-track{width:42px!important;}
  html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>button.entry-sound{width:32px!important;}
  html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice.has-founder-letter[data-theme="white"][open]:has(.founder-closed) .choice-layout{
-  padding-top:4px!important;gap:8px!important;
+  padding-top:0!important;gap:8px!important;
  }
 }
 @media(max-width:374px){
@@ -4107,5 +4108,14 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
  }
  html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>.entry-lang{width:64px!important;}
  html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] #entryMobileHeader>button.entry-track{width:38px!important;}
+}
+@media(max-width:899px) and (orientation:portrait){
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open]{--arc-project-frame:min(560px,calc(100vw - 2 * var(--arc-entry-safe-margin)));}
+}
+@media(min-width:900px) and (min-height:481px) and (hover:hover) and (pointer:fine){
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open]{--arc-project-frame:min(1060px,calc(100vw - 100px));}
+}
+@media(max-width:899px) and (orientation:landscape){
+ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] .oops-choice-options{translate:none!important;}
 }
 </style></body></html>

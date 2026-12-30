@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-29",
+  "version": "2026-12-30",
   "kind": "ARC 자체 편집 학습 경로 · 검토용",
   "groups": [
     "학문의 기초",
@@ -58,7 +58,8 @@
         "statistics",
         "history",
         "evidence"
-      ]
+      ],
+      "recommendedBefore": []
     },
     {
       "id": "mathematics",
@@ -104,7 +105,8 @@
         "statistics",
         "physics",
         "computing"
-      ]
+      ],
+      "recommendedBefore": []
     },
     {
       "id": "statistics",
@@ -154,6 +156,10 @@
         "mathematics",
         "evidence",
         "society"
+      ],
+      "recommendedBefore": [
+        "inquiry",
+        "mathematics"
       ]
     },
     {
@@ -205,6 +211,9 @@
         "mathematics",
         "biology",
         "engineering"
+      ],
+      "recommendedBefore": [
+        "mathematics"
       ]
     },
     {
@@ -260,6 +269,9 @@
         "physics",
         "medicine",
         "cognition"
+      ],
+      "recommendedBefore": [
+        "physics"
       ]
     },
     {
@@ -310,6 +322,10 @@
         "biology",
         "engineering",
         "society"
+      ],
+      "recommendedBefore": [
+        "biology",
+        "statistics"
       ]
     },
     {
@@ -365,6 +381,9 @@
         "biology",
         "evidence",
         "cognition"
+      ],
+      "recommendedBefore": [
+        "biology"
       ]
     },
     {
@@ -416,6 +435,10 @@
         "statistics",
         "medicine",
         "art-therapy"
+      ],
+      "recommendedBefore": [
+        "inquiry",
+        "statistics"
       ]
     },
     {
@@ -466,6 +489,11 @@
         "biology",
         "statistics",
         "art-therapy"
+      ],
+      "recommendedBefore": [
+        "biology",
+        "statistics",
+        "inquiry"
       ]
     },
     {
@@ -521,6 +549,11 @@
         "cognition",
         "evidence",
         "arts"
+      ],
+      "recommendedBefore": [
+        "cognition",
+        "evidence",
+        "bioethics"
       ]
     },
     {
@@ -575,6 +608,10 @@
       "related": [
         "medicine",
         "cognition",
+        "society"
+      ],
+      "recommendedBefore": [
+        "medicine",
         "society"
       ]
     },
@@ -631,6 +668,10 @@
         "medicine",
         "lifespan",
         "inquiry"
+      ],
+      "recommendedBefore": [
+        "inquiry",
+        "biology"
       ]
     },
     {
@@ -677,6 +718,10 @@
         "mathematics",
         "engineering",
         "statistics"
+      ],
+      "recommendedBefore": [
+        "inquiry",
+        "mathematics"
       ]
     },
     {
@@ -732,6 +777,11 @@
         "physics",
         "computing",
         "arts"
+      ],
+      "recommendedBefore": [
+        "physics",
+        "computing",
+        "mathematics"
       ]
     },
     {
@@ -781,6 +831,10 @@
         "statistics",
         "society",
         "institutions"
+      ],
+      "recommendedBefore": [
+        "mathematics",
+        "statistics"
       ]
     },
     {
@@ -831,6 +885,10 @@
         "economics",
         "institutions",
         "history"
+      ],
+      "recommendedBefore": [
+        "inquiry",
+        "statistics"
       ]
     },
     {
@@ -886,6 +944,10 @@
         "inquiry",
         "economics",
         "society"
+      ],
+      "recommendedBefore": [
+        "inquiry",
+        "society"
       ]
     },
     {
@@ -935,6 +997,9 @@
         "inquiry",
         "society",
         "arts"
+      ],
+      "recommendedBefore": [
+        "inquiry"
       ]
     },
     {
@@ -985,6 +1050,9 @@
         "history",
         "cognition",
         "art-therapy"
+      ],
+      "recommendedBefore": [
+        "inquiry"
       ]
     }
   ]

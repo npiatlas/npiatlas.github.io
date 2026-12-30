@@ -21,7 +21,6 @@ html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialo
 #oopsChoice#oopsChoice .arc-entry-photo-gallery figcaption{font:400 12px/1.65 "Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif!important;color:#62626b!important;text-align:center!important;margin:13px 0 0!important}
 #oopsChoice#oopsChoice .arc-entry-photo-gallery figcaption[hidden]{display:none!important}
 #oopsChoice#oopsChoice .arc-entry-photo-gallery figcaption strong{display:block;font-size:13px;font-weight:500;color:#42434b;margin:0 0 3px}
-#oopsChoice#oopsChoice .arc-entry-photo-gallery figcaption small{display:block;font-size:10px;line-height:1.6;color:#62626b;margin:6px 0 0}
 @media(max-width:550px){
  html.arc-choice-entry:not(.arc-gallery-study):not(.arc-refined-study) body dialog#oopsChoice#oopsChoice#oopsChoice#oopsChoice[data-theme="white"][open] .oops-choice-options>.arc-entry-photo-gallery{margin:0 auto 8px!important}
  #oopsChoice#oopsChoice .arc-entry-photo-gallery figure{width:min(80%,320px)}

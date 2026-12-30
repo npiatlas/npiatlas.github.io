@@ -7,19 +7,19 @@ function testMount({theme='white',opened=true,lang='ko',classes=['arc-choice-ent
  const make=()=>({attrs:{},dataset:{},listeners:{},textContent:'',hidden:false,setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.listeners[k]=f}});
  const root={classList:{contains:k=>classes.includes(k)}};
  const dialog={open:opened,dataset:{theme,entryLang:lang}};
- const gallery=make(),button=make(),photo=make(),caption=make(),title=make(),note=make(),credit=make();
- caption.hidden=true;caption.querySelector=k=>({strong:title,span:note,small:credit})[k];
+ const gallery=make(),button=make(),photo=make(),caption=make(),title=make(),note=make();
+ caption.hidden=true;caption.querySelector=k=>({strong:title,span:note})[k];
  gallery.querySelector=k=>({button,img:photo,figcaption:caption})[k];const img=photo;
  const observers=[];
  const db={getItem:k=>{if(blocked)throw Error('blocked');return storage.get(k)??null},setItem:(k,v)=>{if(blocked)throw Error('blocked');storage.set(k,v)}};
  vm.runInNewContext(source,{document:{documentElement:root,getElementById:k=>({oopsChoice:dialog,arcEntryPhotoGallery:gallery})[k]},localStorage:db,sessionStorage:db,MutationObserver:class{constructor(f){observers.push(f)}observe(){}}});
- return {dialog,gallery,button,img,caption,title,note,credit,update:()=>observers.forEach(f=>f())};
+ return {dialog,gallery,button,img,caption,title,note,update:()=>observers.forEach(f=>f())};
 }
 const ids=['balance','paper','refraction','connection','time','absence'];
 for(const id of ids){
  const v=testMount();assert.equal(v.gallery.dataset.work,id);assert.equal(v.img.src,'./assets/gallery/'+id+'.webp');assert(v.caption.hidden);assert(v.img.alt);
- v.button.listeners.click();assert.equal(v.caption.hidden,false);assert.equal(v.button.attrs['aria-expanded'],'true');assert(v.title.textContent);assert.match(v.credit.textContent,/AI 생성/);
- v.dialog.dataset.entryLang='en';v.update();assert.match(v.credit.textContent,/AI-generated/);assert.equal(v.gallery.dataset.work,id);
+ v.button.listeners.click();assert.equal(v.caption.hidden,false);assert.equal(v.button.attrs['aria-expanded'],'true');assert(v.title.textContent);assert(v.note.textContent);
+ v.dialog.dataset.entryLang='en';v.update();assert(v.title.textContent);assert(v.note.textContent);assert.equal(v.gallery.dataset.work,id);
  v.button.listeners.click();assert(v.caption.hidden);assert.equal(v.button.attrs['aria-expanded'],'false');
  assert(fs.existsSync(new URL('../assets/gallery/'+id+'.webp',import.meta.url)));
 }

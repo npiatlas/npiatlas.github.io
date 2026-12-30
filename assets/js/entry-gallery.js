@@ -12,7 +12,7 @@ const root=document.documentElement;
 const dialog=document.getElementById('oopsChoice');
 const gallery=document.getElementById('arcEntryPhotoGallery');
 if(!dialog||!gallery)return;
-const button=gallery.querySelector('button'),photo=gallery.querySelector('img'),caption=gallery.querySelector('figcaption'),title=caption.querySelector('strong'),note=caption.querySelector('span'),credit=caption.querySelector('small');
+const button=gallery.querySelector('button'),photo=gallery.querySelector('img'),caption=gallery.querySelector('figcaption'),title=caption.querySelector('strong'),note=caption.querySelector('span');
 const key='arc-entry-gallery-last-v1';
 let selected=null;
 function choose(){
@@ -28,7 +28,6 @@ function language(){
  photo.alt=en?selected.altEn:selected.altKo;
  title.textContent=en?selected.en:selected.ko;
  note.textContent=en?selected.noteEn:selected.noteKo;
- credit.textContent=en?'ARC collection · AI-generated photographic artwork':'ARC 컬렉션 · AI 생성 사진 작품';
  button.setAttribute('aria-label',en?(caption.hidden?'View artwork information':'Hide artwork information'):(caption.hidden?'작품 설명 열기':'작품 설명 닫기'));
 }
 function mount(){

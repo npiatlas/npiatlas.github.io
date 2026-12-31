@@ -326,6 +326,32 @@ main .basis p,main .reference-columns .sources small{max-width:75ch}
 main .article p,main .archive-grid p,main .combination p,main .compare-note p{max-width:76ch}
 @media(max-width:760px){main>.article,main>#references,main>#experiment,main>#vision{padding-block:30px}main .basis{margin-top:28px}main .reference-columns>div+div,main .archive-grid>article+article{margin-top:32px}}
 
+
+/* Product sketches: one material, one experience, one idea at a time. */
+#apps .atlas-base{text-align:left;max-width:76ch;margin:0 0 32px;padding:0}
+#apps .atlas-base h3{display:block;border:0;padding:0;margin:0 0 12px}
+#apps .triptych{display:grid;grid-template-columns:1fr;gap:43px;padding:0;border:0}
+#apps .triptych:before,#apps .triptych:after,#apps .triptych article:before{display:none}
+#apps .triptych article.app-sketch{display:grid;grid-template-columns:minmax(190px,245px) minmax(0,1fr);gap:34px;align-items:center;padding:0;border:0}
+#apps .app-copy h3,#apps .app-copy .sub{text-align:left;margin:0 0 8px}
+#apps .app-copy h3{font-size:21px;color:var(--green)}
+#apps .app-copy .sub{font-size:15px;font-weight:400;color:var(--ink);line-height:1.65}
+#apps .app-concept{margin:0;min-width:0}
+#apps .concept-stage{height:150px;display:grid;place-items:center;background:#fff;overflow:hidden;border:1px solid #e2e4e2}
+#apps .app-concept figcaption{font-size:12px;line-height:1.5;color:var(--muted);margin-top:8px;text-align:center}
+.concept-sheet{width:124px;height:90px;display:grid;place-items:center;background:#fff;border:1px solid #d6d9d6;box-shadow:1px 2px 5px #363b3513;position:relative}
+.concept-paint{display:block;width:53px;height:38px;border-radius:46% 57% 44% 51%;transform:rotate(-13deg);background:radial-gradient(ellipse at 42% 46%,#87a7b8 10%,#a6bdca 47%,#cddbe1 77%,#e6edef 90%,transparent 100%)}
+.concept-orb{width:77px;height:77px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#e6e8df 0,#b0bea9 43%,#82967d 100%);box-shadow:0 0 0 13px #e8eee6,0 0 0 25px #f4f7f2}
+.concept-record{width:73px;height:100px;background:#fff;border:1px solid #cbd2ca;padding:13px 11px;display:grid;align-content:start;gap:9px}
+.concept-record span{width:29px;height:3px;background:#8b9b84;margin-bottom:4px}
+.concept-record i{position:relative;display:block;width:100%;height:7px;padding-left:13px;background:linear-gradient(#cfd7ce,#cfd7ce) right center/75% 1px no-repeat}
+.concept-record i:before{content:"";position:absolute;left:0;top:0;width:6px;height:6px;border:1px solid #a9b6a7}
+.app-detail{margin-top:16px;font-size:14px;color:var(--muted)}
+.app-detail summary{cursor:pointer;color:var(--green);font-size:13px;font-weight:500}
+.app-detail p{margin:11px 0 0;font-weight:400}
+#apps .app-detail a{margin-top:13px}
+@media(max-width:760px){#apps .triptych{gap:34px}#apps .triptych article.app-sketch{grid-template-columns:1fr;gap:17px}#apps .app-concept{max-width:280px;width:100%;margin:0}#apps .concept-stage{height:150px}#apps .atlas-base{margin-bottom:23px}}
+
 </style></head>
 <body>
 <header>
@@ -384,7 +410,7 @@ main .article p,main .archive-grid p,main .combination p,main .compare-note p{ma
     <p class="note note-qualification">설계서의 예시: 종이 3 × 붓 3 × 물감 1 × 색상 12 × 수분 3 × 압력 3 × 크기 5 × 각도 3 = 14,580개의 이론적 조합. 실제 구현·검증 완료 개수가 아니다. 종이의 가로·세로, 규격 등도 별도의 선택 변수로 확장한다.</p>
     <figure class="research-diagram experience-flow"><figcaption>경험 흐름</figcaption><ol><li>발견</li><li>조합</li><li>실험</li><li>실제·디지털 비교</li><li>감각·기억 기록<small>선택</small></li><li>자유 창작</li><li>재탐구</li></ol></figure><div class="compare-note"><h4>실제와 디지털을 나란히</h4><p>같은 재료와 동작의 실제 실험을 촬영하고 디지털 결과와 비교한다. 질감, 소리, 저항, 번짐과 건조를 관찰하며 디지털의 한계도 기록한다. 실제 경험을 대체하거나 우열을 정하는 것이 아니라 화면에서의 발견을 손끝의 경험으로 연결한다.</p></div>
   </section>
-  <section class="section" id="apps"><h2 class="sectiontitle">하나의 연구소, 세 가지 앱.</h2><div class="atlas-base"><h3>ATLAS</h3><p>세 앱이 공유하는 연구 기반. 물질과 현상을 매체로 분류하고 역사·구성·물성·도구·기법·상태 변화·실제와 디지털의 비교를 축적하는 도감 및 조합 데이터베이스다. 종이와 물감에서 흙, 돌, 조개껍데기, 섬유, 빛과 소리까지 탐구 범위를 넓혀 간다.</p></div><div class="triptych"><article><h3>ATELIER</h3><p class="sub">도감형 체험 · 탐구 · 창작</p><p>한 페이지, 하나의 매체, 하나의 경험. 흰 도화지에서 선 긋기부터 시작해 종이와 물감, 붓의 물성을 차분하게 탐색한다. 매체별 체험·종이접기를 거쳐 자유 창작으로 이어진다. 개인 작업대와 재료함, 조합 레시피, 시간 변화, 작업 과정 재생과 저장을 장기적으로 구현한다. 작품 완성이나 성취는 요구하지 않는다.</p><a href="../projects.html?project=atelier">기존 ATELIER 구상</a></article><article><h3>REST</h3><p class="sub">감각적 휴식 · 독립 힐링 게임</p><p>색, 질감, 움직임, 소리의 아름다움을 담은 부담 없는 독립 게임 시리즈. 창작 도구와는 다른 제품으로 구상한다. 초기 참고작은 tint.이며 화면, 레벨, 자산을 복제하지 않고 독자적인 놀이를 개발한다. REST는 가칭이다.</p><a href="../projects.html?project=materia-rest">REST 구상 보기</a></article><article><h3>PRO</h3><p class="sub">미술치료 · 전문가 및 기관 실무</p><p>매체 선택과 활동 설계, 접근성 및 안전성 탐구, 회기·사례 관찰 기록, 치료계획·보고서·작품 기록의 연계를 지원하는 전문 프로그램. 미술치료 이론·임상 기능은 근거 및 보안 검토 후 개발한다.</p><a href="../projects.html?project=atelier-pro">기존 ATELIER PRO 구상</a></article></div><p class="reference-note note-qualification">세 앱의 기술과 재료 데이터는 공유하되 사용 목적과 경험은 구분한다. 모두 개발 비전이며 출시 상태를 의미하지 않는다.</p></section>
+  <section class="section" id="apps"><h2 class="sectiontitle">하나의 연구소, 세 가지 앱.</h2><div class="atlas-base"><h3>ATLAS</h3><p>세 앱이 공유하는 연구 기반. 물질과 현상을 매체로 분류하고 역사·구성·물성·도구·기법·상태 변화·실제와 디지털의 비교를 축적하는 도감 및 조합 데이터베이스다. 종이와 물감에서 흙, 돌, 조개껍데기, 섬유, 빛과 소리까지 탐구 범위를 넓혀 간다.</p></div><div class="triptych"><article class="app-sketch" id="material-atelier"><figure class="app-concept atelier"><div class="concept-stage" role="img" aria-label="체험 화면 구상"><div class="concept-sheet"><span class="concept-paint"></span></div></div><figcaption>체험 화면 구상</figcaption></figure><div class="app-copy"><h3>ATELIER</h3><p class="sub">도감형 체험 · 탐구 · 창작</p><details class="app-detail"><summary>구상 자세히 보기</summary><p>한 페이지, 하나의 매체, 하나의 경험. 흰 도화지에서 선 긋기부터 시작해 종이와 물감, 붓의 물성을 차분하게 탐색한다. 매체별 체험·종이접기를 거쳐 자유 창작으로 이어진다. 개인 작업대와 재료함, 조합 레시피, 시간 변화, 작업 과정 재생과 저장을 장기적으로 구현한다. 작품 완성이나 성취는 요구하지 않는다.</p><a href="../projects.html?project=atelier">기존 ATELIER 구상</a></details></div></article><article class="app-sketch" id="material-rest"><figure class="app-concept rest"><div class="concept-stage" role="img" aria-label="감각적 휴식 화면 구상"><span class="concept-orb"></span></div><figcaption>감각적 휴식 화면 구상</figcaption></figure><div class="app-copy"><h3>REST</h3><p class="sub">감각적 휴식 · 독립 힐링 게임</p><details class="app-detail"><summary>구상 자세히 보기</summary><p>색, 질감, 움직임, 소리의 아름다움을 담은 부담 없는 독립 게임 시리즈. 창작 도구와는 다른 제품으로 구상한다. 초기 참고작은 tint.이며 화면, 레벨, 자산을 복제하지 않고 독자적인 놀이를 개발한다. REST는 가칭이다.</p><a href="../projects.html?project=materia-rest">REST 구상 보기</a></details></div></article><article class="app-sketch" id="material-pro"><figure class="app-concept pro"><div class="concept-stage" role="img" aria-label="전문가 기록 화면 구상"><div class="concept-record"><span></span><i></i><i></i><i></i></div></div><figcaption>전문가 기록 화면 구상</figcaption></figure><div class="app-copy"><h3>PRO</h3><p class="sub">미술치료 · 전문가 및 기관 실무</p><details class="app-detail"><summary>구상 자세히 보기</summary><p>매체 선택과 활동 설계, 접근성 및 안전성 탐구, 회기·사례 관찰 기록, 치료계획·보고서·작품 기록의 연계를 지원하는 전문 프로그램. 미술치료 이론·임상 기능은 근거 및 보안 검토 후 개발한다.</p><a href="../projects.html?project=atelier-pro">기존 ATELIER PRO 구상</a></details></div></article></div><p class="reference-note note-qualification">세 앱의 기술과 재료 데이터는 공유하되 사용 목적과 경험은 구분한다. 모두 개발 비전이며 출시 상태를 의미하지 않는다.</p></section>
 <section class="section" id="archive"><div class="refs-heading"><h2 class="sectiontitle">관찰하는 것에서 기록하는 것으로.</h2><p>연구 실험과 경험을 연결한다. 화면으로 전달하기 어려운 감각 역시 중요한 연구 대상이다.</p></div>
 <div class="archive-grid"><article><h3>실제와 디지털의 비교 영상</h3><p>재료명, 제조사, 규격, 상태, 환경, 동작, 실제 사진·영상과 디지털 버전 및 설정을 기록한다. 영상 아카이브 및 MATERIAL 유튜브 채널을 도감과 ATELIER의 해당 재료에 연결한다.</p><div class="split-study"><div><strong>실제 재료</strong><span>왼쪽 · 실물 작업</span></div><div><strong>디지털 매체</strong><span>오른쪽 · 앱 작업</span></div></div><p class="note note-context">정확한 1:1 화면 비율, 동일한 색과 동작. 실제 재료 소리만 사용하고 음악·내레이션·화려한 전환 없이 재료명과 프로그램명만 작게 표시한다. 예: 보라색 도화지에 크레파스로 표현하기. 채널과 영상 제작은 개발 계획.</p></article>
 <article><h3>감각과 기억의 개인 아카이브</h3><p>과거의 기억, 현재의 감각·감정·생각, 미래의 표현과 재창조를 자유롭게 기록한다. 좋은 기억과 불편한 기억, 복잡한 느낌, 아무 느낌이 없는 경우도 존중한다. 글·그림·색·사진·음성·움직임으로 확장할 수 있다.</p><p>기록은 선택이며 감정 분류나 AI 심리 평가를 강제하지 않는다. 개인 기록은 본인 전용을 기본으로 공개 연구 데이터와 분리하며, 임상기록은 별도 보안 설계가 필요하다.</p></article></div>

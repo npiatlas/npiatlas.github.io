@@ -18,6 +18,12 @@ html{color-scheme:light}body{margin:0;background:#fff}
 #seem-language button:focus-visible,#seem-language input:focus-visible{outline:2px solid #7264cf;outline-offset:5px}
 #seem-language .surface{padding:26px clamp(20px,5.6vw,48px) 24px;background:#fff;color:var(--ink);max-width:720px;margin:auto}
 #seem-language .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#seem-language .top-actions{display:flex;align-items:center;gap:10px;min-width:0}
+#seem-language .sl-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;color:var(--grey);text-decoration:none;border-radius:6px}
+#seem-language .sl-close:hover{background:#f4f5f5;color:var(--ink)}
+#seem-language .sl-close:focus-visible{outline:2px solid #7264cf;outline-offset:2px}
+#seem-language .sl-close svg{width:18px;height:18px;display:block}
+@media(max-width:360px){#seem-language .top{gap:8px}#seem-language .top-actions{gap:3px}#seem-language .top-actions .label{font-size:11px}}
 #seem-language .logo{display:flex;align-items:center;gap:7px;color:var(--teal)}
 #seem-language .logo svg{height:26px;width:32px}
 #seem-language .logo span{font-size:23px;font-weight:600;letter-spacing:-.045em}
@@ -73,7 +79,7 @@ html{color-scheme:light}body{margin:0;background:#fff}
 @media(max-width:520px){#seem-language .sl-roadmap-groups{grid-template-columns:1fr;gap:12px}#seem-language .sl-roadmap-versions div{grid-template-columns:1fr;gap:2px}}
 </style>
 <div class="surface">
-<header class="top"><div class="logo"><svg viewBox="0 0 90 72" aria-hidden="true"><g fill="#468b86"><path transform="translate(25 57) rotate(-30)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/><path transform="translate(65 57) rotate(-150)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/><path transform="translate(45 14) rotate(90)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/></g></svg><span>SEEM</span></div><span class="label">COGNITO Visual</span></header>
+<header class="top"><div class="logo"><svg viewBox="0 0 90 72" aria-hidden="true"><g fill="#468b86"><path transform="translate(25 57) rotate(-30)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/><path transform="translate(65 57) rotate(-150)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/><path transform="translate(45 14) rotate(90)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/></g></svg><span>SEEM</span></div><div class="top-actions"><span class="label">COGNITO Visual</span><a class="sl-close cursor-interaction" id="sl-close" href="./lab/" aria-label="씸 도감 닫기" title="씸 도감 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div></header>
 <section id="sl-home">
 <div class="intro"><h1>시지각 도감</h1><p>Visual perception</p></div>
 <div class="field">
@@ -336,6 +342,9 @@ function startMotion(){
  run=requestAnimationFrame(tick);
 }
 function resetMotion(){stopMotion(true);q('#sl-range').disabled=false;}
+const closeAtlas=q('#sl-close');
+try{if(document.referrer){const previous=new URL(document.referrer);if(previous.origin===location.origin&&!/\/seem-app(?:-legacy)?\.html$/i.test(previous.pathname)){closeAtlas.href=previous.href}else if(previous.origin===location.origin&&previous.pathname===location.pathname){const originalReturn=sessionStorage.getItem('seem-return-url');if(originalReturn){const saved=new URL(originalReturn);if(saved.origin===location.origin&&!/\/seem-app(?:-legacy)?\.html$/i.test(saved.pathname))closeAtlas.href=saved.href}}}sessionStorage.setItem('seem-return-url',closeAtlas.href)}catch{}
+closeAtlas.addEventListener('click',resetMotion);
 
 function open(k){resetMotion();current=k;value=65;show=false;const e=atlas.all[k];q('#sl-home').hidden=true;q('#sl-category-view').hidden=true;q('#sl-detail').hidden=false;q('#sl-category').textContent=e.group;q('#sl-title').textContent=e.name;q('#sl-en').textContent=e.en;q('#sl-param').textContent=e.label;q('#sl-range').value=value;q('#sl-motion').hidden=!atlas.motionInfo[k];q('#sl-note').textContent=atlas.motionInfo[k]?.[1]||e.note;q('#sl-main').setAttribute('aria-label',e.name);q('#sl-reveal').setAttribute('aria-pressed','false');q('#sl-reveal').textContent='구조 확인';drawDetail()}
 r.querySelectorAll('#sl-home [data-k]').forEach(b=>b.onclick=()=>selectCategory(+b.dataset.k));q('#sl-category-back').onclick=()=>{resetMotion();home()};q('#sl-back').onclick=()=>{resetMotion();selectCategory(category)};q('#sl-play').onclick=()=>{if(run){stopMotion();q('#sl-range').disabled=false;q('#sl-time').textContent='정지'}else startMotion()};document.addEventListener('visibilitychange',()=>{if(document.hidden&&run){stopMotion();q('#sl-range').disabled=false;q('#sl-time').textContent='정지'}});q('#sl-range').oninput=e=>{resetMotion();value=+e.target.value;drawDetail()};q('#sl-reveal').onclick=()=>{stopMotion();q('#sl-range').disabled=false;show=!show;if(atlas.motionInfo[current])elapsed=show?(elapsed??(current===27?2:0)):null;q('#sl-reveal').setAttribute('aria-pressed',String(show));q('#sl-reveal').textContent=show?'다시 관찰':'구조 확인';q('#sl-note').textContent=atlas.motionInfo[current]?.[show?2:1]||atlas.all[current][show?'reveal':'note'];drawDetail()};

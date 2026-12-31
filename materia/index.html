@@ -304,6 +304,28 @@ main .axis-grid{gap:46px;align-items:stretch;margin-top:28px}
 main .axis-grid article:not(:last-child):after{top:50%;right:-23px;transform:translate(50%,-50%);font-size:17px;line-height:1.2}
 @media(max-width:760px){main>.intro{margin-bottom:33px}main>.intro h1{font-size:27px}main .axis-grid{gap:17px}main .axis-grid article:not(:last-child):after{content:none}}
 
+
+/* One shared reading line. Columns are retained only for meaningful comparisons. */
+main>.article,main .reference-columns,main .archive-grid,main .combination,main>.closing{display:block}
+main .basis{border-left:0;border-top:0;padding:0;margin-top:38px}
+main .reference-columns>div+div{margin-top:38px}
+main .reference-columns .sources li{padding:12px 0}
+main .reference-columns .sources strong{display:block}
+main .reference-columns .sources small{margin-top:3px}
+main .reference-columns .sources li+li{border-top:1px solid var(--line)}
+main .reference-columns .sources li:first-child{border-top:0}
+main .archive-grid>article+article{margin-top:44px}
+main .combination .matrix-wrap{margin-top:19px;max-width:650px}
+main>.closing .links{margin-top:23px}
+main>.section+*,main>.article+*,main .section+.section,main .article+.section{border-top:0}
+main>#apps,main>#archive,main>#prototypes,main>.closing,main>.reading-part{border-top:1px solid var(--line)}
+main>.article,main>#references,main>#experiment,main>#vision{padding-block:39px}
+main .refs-heading,main .vision-head{margin-bottom:24px}
+main .refs-heading h2,main .refs-heading h3,main .vision-head h3{margin-bottom:10px}
+main .basis p,main .reference-columns .sources small{max-width:75ch}
+main .article p,main .archive-grid p,main .combination p,main .compare-note p{max-width:76ch}
+@media(max-width:760px){main>.article,main>#references,main>#experiment,main>#vision{padding-block:30px}main .basis{margin-top:28px}main .reference-columns>div+div,main .archive-grid>article+article{margin-top:32px}}
+
 </style></head>
 <body>
 <header>

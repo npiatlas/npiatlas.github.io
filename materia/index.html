@@ -204,6 +204,17 @@ main{padding-top:19px}
 #apps .triptych h3,#apps .triptych .sub{text-align:left}
 }
 
+
+/* Shared ARC entry typography, with MATERIA's subdued institutional green. */
+:root{--sans:"Helvetica Neue",Arial,"IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--ink:#44454d;--muted:#656570;--green:#53684b;--line:#e0e1e3}
+body{font-family:var(--sans);letter-spacing:-.012em}
+.name{color:var(--green);font-size:clamp(29px,4.4vw,43px);font-weight:600;letter-spacing:.035em}
+.intro h1{color:var(--ink);font-weight:600;letter-spacing:-.035em}
+.article h2,.sectiontitle,.experiment h2,.closing h2,.part-heading h2{letter-spacing:-.026em}
+.mastline,.branddesc,.nav a,.caption,.note,.reference-note,.research-diagram figcaption{color:var(--muted)}
+.axis-grid h4,.paper-branches b,.triptych h3{color:var(--green)}
+@media(min-width:761px){header,main,footer{padding-inline:clamp(38px,5vw,72px)}.article,.section,.closing{padding-block:42px}.scope-section{padding-top:24px}.intro{margin-bottom:37px}}
+
 </style></head>
 <body>
 <header>

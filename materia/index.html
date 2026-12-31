@@ -231,10 +231,25 @@ body{font-family:var(--sans);letter-spacing:-.012em}
 @media(min-width:761px){#apps .triptych:before{left:calc((100% - 48px)/6);right:calc((100% - 48px)/6)}}
 @media(max-width:760px){.note-key,.note-context,.note-qualification{padding-left:18px}}
 
+
+/* More breathing space on the white page, without stretching captions or controls. */
+header{padding-top:34px}
+.brandrow{padding-top:12px}
+main p:not(.sub):not(.note):not(.reference-note){line-height:2.2}
+main p+p{margin-top:38px}
+.article p,.intro .lead,.experiment p,.vision-head p,.refs-heading p,.scope-list p,.scope-uses p,.archive-grid p,.prototype-grid p,.combination p,.compare-note p,.atlas-base p,.closing p,.triptych p,.research-axis>p,.axis-grid p{line-height:2.2}
+.article h2,.sectiontitle,.experiment h2,.closing h2,.part-heading h2{margin-bottom:22px}
+.research-axis h3,.field-map h3,.scope-uses h3,.archive-grid h3,.prototype-grid h3,.combination h3,.compare-note h3,.atlas-base h3,.reference-columns h3{margin-bottom:14px}
+.note,.reference-note{line-height:1.95;margin-top:24px}
+.refs-heading,.vision-head{margin-bottom:36px}
+.research-diagram{margin-block:32px}
+@media(min-width:761px){.article,.section,.closing{padding-block:65px}.scope-section{padding-top:37px}.intro{margin-bottom:52px}.part-heading{padding-top:57px}.field-map{margin-top:42px}.axis-grid{margin-block:28px}}
+@media(max-width:760px){header{padding-top:22px}.brandrow{padding-top:8px}.article,.section,.closing{padding-block:43px}.scope-section{padding-top:28px}main p+p{margin-top:29px}main p:not(.sub):not(.note):not(.reference-note){line-height:2.05}}
+
 </style></head>
 <body>
 <header>
-  <div class="mastline"><a href="../index.html?labChoice=1">LAB is here!</a><span>ARC ATLAS VITAE · Independent Research</span></div>
+  
   <div class="brandrow"><a class="name" href="./" aria-label="MATERIA 홈">MATERIA</a><p class="branddesc">매체와 감각 연구소<br>Materials, media &amp; human experience</p></div>
   <nav class="nav" aria-label="페이지 목차"><a href="#scope">전체 연구 범위</a><a href="#material">Part 1 · 미술</a><a href="#experiment">물성의 실험</a><a href="#vision">흰 도화지와 조합</a><a href="#apps">세 가지 앱</a><a href="#archive">연구 기록</a><a href="#prototypes">개발 실험</a><a href="#references">레퍼런스</a></nav>
 </header>

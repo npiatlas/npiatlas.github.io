@@ -427,13 +427,21 @@ body[data-material-view="studio"] header,body[data-material-view="studio"] main,
 #studio .matter-map{position:relative;width:100%;height:clamp(470px,61vw,650px);max-height:78vh;min-height:436px;isolation:isolate;overflow:hidden}
 #studio #matter-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #studio .matter-origin{appearance:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(112px,20vw,194px);height:clamp(112px,20vw,194px);z-index:2;display:grid;place-items:center;border:0;background:transparent;color:#66517d;padding:0;cursor:pointer;font-family:var(--sans)}
-#studio .matter-blob{width:83%;height:76%;position:relative;display:block;isolation:isolate;border-radius:60% 41% 54% 43% / 48% 57% 42% 58%;transform:rotate(-14deg);background:radial-gradient(ellipse at 32% 26%,#ece0ff 0%,#c9b2ec 20%,#ac83d9 44%,#7751ab 70%,#4c3079 100%);box-shadow:inset 8px 10px 17px #f9f4ff66,inset -11px -13px 25px #36205c3d,2px 11px 27px #977bb81c;animation:matter-breathe 9s ease-in-out infinite;filter:saturate(.86)}
-#studio .matter-blob:before{content:"";position:absolute;inset:3%;border-radius:inherit;opacity:.68;background:radial-gradient(ellipse at 62% 18%,#f5eaff99,transparent 40%),radial-gradient(ellipse at 19% 72%,#a18de0ba,transparent 52%),radial-gradient(ellipse at 76% 74%,#5e398fba,transparent 46%);mix-blend-mode:normal}
+#studio .matter-blob{width:83%;height:76%;position:relative;display:block;isolation:isolate;border-radius:60% 41% 54% 43% / 48% 57% 42% 58%;transform:rotate(-14deg);background:radial-gradient(ellipse at 32% 26%,#ece0ff 0%,#c9b2ec 20%,#ac83d9 44%,#7751ab 70%,#4c3079 100%);box-shadow:inset 8px 10px 17px #f9f4ff66,inset -11px -13px 25px #36205c3d,2px 11px 27px #977bb81c;animation:matter-breathe 5.2s cubic-bezier(.42,0,.58,1) infinite;filter:saturate(.90);will-change:transform,border-radius}
+#studio .matter-blob:before{content:"";position:absolute;inset:3%;border-radius:inherit;opacity:.68;background:radial-gradient(ellipse at 62% 18%,#f5eaff99,transparent 40%),radial-gradient(ellipse at 19% 72%,#a18de0ba,transparent 52%),radial-gradient(ellipse at 76% 74%,#5e398fba,transparent 46%);mix-blend-mode:normal;animation:matter-inner-flow 6.8s ease-in-out infinite}
 #studio .matter-blob i{position:absolute;display:block;pointer-events:none;border-radius:50%;mix-blend-mode:screen;filter:blur(7px);opacity:.45}
 #studio .matter-blob i:nth-child(1){width:45%;height:57%;left:9%;top:7%;background:radial-gradient(ellipse,#e8d4ff 0%,transparent 75%);transform:rotate(-24deg)}
 #studio .matter-blob i:nth-child(2){width:52%;height:40%;right:4%;bottom:2%;background:radial-gradient(ellipse,#b6a0ed 0%,transparent 73%)}
 #studio .matter-blob i:nth-child(3){width:40%;height:27%;right:5%;top:18%;background:radial-gradient(ellipse,#d3b6ff 0%,transparent 74%);transform:rotate(38deg)}
-@keyframes matter-breathe{0%,100%{border-radius:60% 41% 54% 43% / 48% 57% 42% 58%;transform:rotate(-14deg) scale(1)}45%{border-radius:45% 57% 41% 59% / 57% 43% 61% 40%;transform:rotate(-8deg) scale(.96,1.035)}72%{border-radius:57% 44% 59% 41% / 48% 63% 38% 54%;transform:rotate(-18deg) scale(1.02,.98)}}
+@keyframes matter-breathe{
+0%,100%{border-radius:60% 40% 54% 46% / 46% 59% 41% 54%;transform:rotate(-13deg) scale(1,1)}
+21%{border-radius:39% 61% 37% 63% / 62% 34% 66% 38%;transform:rotate(-5deg) scale(1.16,.86)}
+46%{border-radius:65% 35% 61% 39% / 34% 63% 37% 66%;transform:rotate(-18deg) scale(.88,1.14)}
+70%{border-radius:43% 57% 32% 68% / 57% 44% 56% 43%;transform:rotate(-7deg) scale(1.09,.93)}
+88%{border-radius:54% 46% 63% 37% / 39% 59% 41% 61%;transform:rotate(-15deg) scale(.95,1.055)}
+}
+@keyframes matter-inner-flow{0%,100%{transform:translate(-2%,1%) scale(.96);opacity:.62}36%{transform:translate(5%,-5%) scale(1.03);opacity:.83}72%{transform:translate(-4%,5%) scale(.98);opacity:.56}}
+
 #studio .matter-arriving .matter-origin{animation:matter-appear 2.25s cubic-bezier(.2,.65,.25,1) both}
 @keyframes matter-appear{0%{opacity:0;filter:blur(23px);transform:translate(-50%,-50%) scale(.72)}35%{opacity:.68;filter:blur(13px)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
 #studio .matter-arriving #matter-lines{animation:matter-lines-in 1.25s 1.95s both}
@@ -442,8 +450,7 @@ body[data-material-view="studio"] header,body[data-material-view="studio"] main,
 @keyframes matter-label-in{from{opacity:0;transform:translate(-50%,-42%);filter:blur(3px)}to{opacity:1;transform:translate(-50%,-50%);filter:none}}
 #studio .matter-node{appearance:none;position:absolute;transform:translate(-50%,-50%);z-index:3;padding:6px 9px;border:0;border-radius:2px;background:#fff;color:#665078;font:500 clamp(12px,1.38vw,15px)/1.38 var(--sans);text-align:center;cursor:pointer;word-break:keep-all;white-space:normal;max-width:min(120px,28%);letter-spacing:-.025em}
 #studio .matter-node:hover,#studio .matter-node:focus-visible{color:#51317f;background:#f4effa}
-#studio .matter-node:after{display:block;content:"";margin:4px auto 0;width:4px;height:4px;border-radius:50%;background:#aa98c2}
-#studio .matter-node[data-leaf="true"]:after{width:3px;height:3px;background:#c4b6d4}
+#studio .matter-node:after{display:none;content:none}
 #studio .matter-focus-name{font:600 clamp(20px,3vw,28px)/1.35 var(--sans);padding:12px 8px;word-break:keep-all;color:#624a81;text-align:center}
 #studio .matter-origin.is-focus{height:auto;min-height:64px;background:#fff}
 #studio .matter-origin.is-focus .matter-blob{display:none}
@@ -457,7 +464,7 @@ body[data-material-view="studio"] header,body[data-material-view="studio"] main,
 #studio .matter-leaf{border-top:1px solid #e5deed;padding:12px 0 0;max-width:500px;margin:17px auto 0;text-align:center;color:#665078;font-size:13px}
 #studio .matter-leaf a{color:#665078;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){#studio .matter-map{height:clamp(440px,138vw,565px);max-height:76vh;min-height:420px}#studio .matter-origin{width:118px;height:118px}#studio .matter-node{padding:5px 4px;max-width:28%;font-size:12px}#studio .matter-focus-name{font-size:20px}}
-@media(prefers-reduced-motion:reduce){#studio .matter-blob,#studio .matter-arriving .matter-origin,#studio .matter-arriving #matter-lines,#studio .matter-arriving .matter-node{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#studio .matter-blob,#studio .matter-blob:before,#studio .matter-arriving .matter-origin,#studio .matter-arriving #matter-lines,#studio .matter-arriving .matter-node{animation:none!important}}
 </style></head>
 <body>
 <header><a class="material-close" href="../index.html?labChoice=1" aria-label="매터리얼 닫기, 진입 화면으로 이동" title="닫기">×</a>
@@ -584,7 +591,9 @@ const cx=r.width/2,cy=r.height/2,mobile=r.width<540,buttons=[...branches.childre
 if(!n)return;
 const phase=n===10?-.5*Math.PI:-.5*Math.PI+.12;const rx=r.width*(mobile?.35:.39),ry=r.height*(mobile?.395:.37);
 buttons.forEach((b,i)=>{const a=phase+i*2*Math.PI/n;const jitter=1+((i%3)-1)*.045;const bw=b.offsetWidth,bh=b.offsetHeight;const x=Math.max(bw/2+3,Math.min(r.width-bw/2-3,cx+Math.cos(a)*rx*jitter));const y=Math.max(bh/2+9,Math.min(r.height-bh/2-9,cy+Math.sin(a)*ry*jitter));b.style.left=x+'px';b.style.top=y+'px';
-const dx=x-cx,dy=y-cy,len=Math.hypot(dx,dy)||1;const from=current===root?(mobile?45:70):Math.min(origin.offsetWidth*.33,57);const to=Math.min(bw*.39,bh*.48)+2;const sx=cx+dx/len*from,sy=cy+dy/len*from,ex=x-dx/len*to,ey=y-dy/len*to;const bend=((i%3)-1)*Math.min(19,len*.095);ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo((sx+ex)/2-dy/len*bend,(sy+ey)/2+dx/len*bend,ex,ey);ctx.strokeStyle='rgba(151,128,184,.56)';ctx.lineWidth=1;ctx.stroke();});
+const dx=x-cx,dy=y-cy,len=Math.hypot(dx,dy)||1;
+// Short, separated, straight strokes: the connection never touches the moving matter or the label.
+const gap=current===root?(mobile?66:105):Math.min(origin.offsetWidth*.45,70);const to=Math.min(bw*.48,bh*.55)+16;const room=len-gap-to;if(room<12)return;const mid=gap+room*.55;const half=Math.min(mobile?12:25,room*.32);const sx=cx+dx/len*(mid-half),sy=cy+dy/len*(mid-half),ex=cx+dx/len*(mid+half),ey=cy+dy/len*(mid+half);const fade=ctx.createLinearGradient(sx,sy,ex,ey);fade.addColorStop(0,'rgba(164,146,193,0)');fade.addColorStop(.5,'rgba(164,146,193,.36)');fade.addColorStop(1,'rgba(164,146,193,0)');ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.strokeStyle=fade;ctx.lineWidth=.8;ctx.lineCap='round';ctx.stroke();});
 }
 function nearestLink(){return [...stack].reverse().find(n=>n.link)?.link||'#scope'}
 function render(auto=false){current=stack.at(-1);const initial=current===root;origin.classList.toggle('is-focus',!initial);focusName.hidden=initial;focusName.textContent=initial?'':current.name;origin.setAttribute('aria-label',initial?'물질의 탐구 지도':current.name+' · 이전 탐구로 돌아가기');path.hidden=initial;trail.textContent=stack.map(n=>n.name).join(' / ');branches.replaceChildren();leaf.hidden=!!current.children.length;leaf.replaceChildren();if(!current.children.length){const a=document.createElement('a');a.href=nearestLink();a.textContent='관련 연구 원문 읽기';leaf.append(a)}

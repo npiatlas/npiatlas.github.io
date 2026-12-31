@@ -216,14 +216,14 @@ body{font-family:var(--sans);letter-spacing:-.012em}
 @media(min-width:761px){header,main,footer{padding-inline:clamp(38px,5vw,72px)}.article,.section,.closing{padding-block:42px}.scope-section{padding-top:24px}.intro{margin-bottom:37px}}
 
 
-/* Editorial notation: ★ key distinction, ↳ explanation, ※ research qualification.
+/* Editorial notation: ★ key distinction, ※ contextual or research qualification.
    Green denotes research subject headings; violet is reserved for annotations. */
 :root{--annotation:#71649c}
 .note-key,.note-context,.note-qualification{position:relative;padding-left:21px;max-width:100%}
 .note-key:before,.note-context:before,.note-qualification:before{position:absolute;left:0;top:0;line-height:inherit;font-size:14px;font-family:var(--sans);font-weight:500;color:var(--annotation)}
 .note-key:before{content:"★"}
 .note-key{color:var(--ink);font-weight:500}
-.note-context:before{content:"↳"}
+.note-context:before{content:"※"}
 .note-qualification:before{content:"※"}
 .note-context,.note-qualification{color:var(--muted)}
 .research-details p>strong{background:linear-gradient(transparent 65%,#f0edf6 65%,#f0edf6 90%,transparent 90%)}
@@ -274,6 +274,13 @@ main .part-heading{padding-top:63px}
 /* Consistent breathing room across the entire document. */
 @media(min-width:761px){header,main,footer{max-width:1040px}main .article,main .section,main .closing{padding-block:65px}main .scope-section{padding-top:32px}.intro{margin-bottom:55px}}
 @media(max-width:760px){header,main,footer{padding-inline:clamp(22px,5.8vw,40px)}}
+
+
+/* One annotation sign, one emphasis sign; straight arrows express relationships only. */
+.note-context:before,.note-qualification:before{content:"※";color:var(--annotation)}
+.note-key:before{content:"★";color:var(--annotation)}
+.axis-grid article:not(:last-child):after,.experience-flow li:not(:last-child):after,.split-study:after{font-family:var(--sans);font-weight:400;color:#657568;font-size:14px}
+.split-study:after{border:0;border-radius:0;padding:3px 6px}
 
 </style></head>
 <body>

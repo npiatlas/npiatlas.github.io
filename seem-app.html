@@ -53,6 +53,24 @@ html{color-scheme:light}body{margin:0;background:#fff}
 #seem-language [hidden]{display:none!important}
 @media(max-width:470px){#seem-language .surface{padding-top:20px;padding-bottom:18px}#seem-language .intro{margin-top:23px}#seem-language h1{font-size:22px}#seem-language .field{column-gap:7px;row-gap:19px}#seem-language .art{aspect-ratio:1.01}#seem-language .item strong{font-size:12px}#seem-language .item small{font-size:10px}#seem-language .bottom{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){#seem-language .art{transition:none}}
+#seem-language .sl-roadmap{margin-top:28px;border-top:1px solid #e5e8eb;border-bottom:1px solid #e5e8eb;color:var(--ink)}
+#seem-language .sl-roadmap summary{cursor:pointer;min-height:44px;padding:14px 0;font-size:15px;font-weight:500;color:var(--teal);line-height:1.55}
+#seem-language .sl-roadmap summary:focus-visible,#seem-language .sl-roadmap a:focus-visible{outline:2px solid #7264cf;outline-offset:3px}
+#seem-language .sl-roadmap-body{padding:4px 0 18px;font-size:14px;line-height:1.7}
+#seem-language .sl-roadmap-body h2{font-size:18px;font-weight:500;margin:20px 0 8px}
+#seem-language .sl-roadmap-body h3{font-size:15px;font-weight:500;margin:0 0 7px}
+#seem-language .sl-roadmap-body p{margin:6px 0 12px;color:var(--grey)}
+#seem-language .sl-roadmap-body small{display:block;font-size:12px;color:var(--grey);font-weight:400}
+#seem-language .sl-roadmap-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:16px 0}
+#seem-language .sl-roadmap-group{border-top:1px solid #e5e8eb;padding-top:12px;min-width:0}
+#seem-language .sl-roadmap-body ol{margin:6px 0 0;padding-left:24px}
+#seem-language .sl-roadmap-body li{margin:7px 0;overflow-wrap:anywhere}
+#seem-language .sl-roadmap-body a{color:var(--ink);text-decoration-color:#a8c4c2;text-underline-offset:3px}
+#seem-language .sl-roadmap-versions{margin:8px 0 16px}
+#seem-language .sl-roadmap-versions div{display:grid;grid-template-columns:minmax(100px,1fr) 2fr;gap:12px;padding:10px 0;border-bottom:1px solid #e5e8eb}
+#seem-language .sl-roadmap-versions dt{font-weight:500;color:var(--teal)}
+#seem-language .sl-roadmap-versions dd{margin:0}
+@media(max-width:520px){#seem-language .sl-roadmap-groups{grid-template-columns:1fr;gap:12px}#seem-language .sl-roadmap-versions div{grid-template-columns:1fr;gap:2px}}
 </style>
 <div class="surface">
 <header class="top"><div class="logo"><svg viewBox="0 0 90 72" aria-hidden="true"><g fill="#468b86"><path transform="translate(25 57) rotate(-30)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/><path transform="translate(65 57) rotate(-150)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/><path transform="translate(45 14) rotate(90)" d="M0 0L12 -7A14 14 0 1 0 12 7Z"/></g></svg><span>SEEM</span></div><span class="label">COGNITO Visual</span></header>
@@ -66,6 +84,26 @@ html{color-scheme:light}body{margin:0;background:#fff}
 <button class="item cursor-interaction" data-k="4"><div class="art"><canvas data-mini="4" role="img" aria-label="두 줄무늬의 간섭"></canvas></div><strong>배열과 패턴</strong><small>Pattern</small></button>
 <button class="item cursor-interaction" data-k="5"><div class="art"><canvas data-mini="5" role="img" aria-label="여러 도형 중 다른 색상"></canvas></div><strong>주의와 탐색</strong><small>Attention</small></button>
 </div>
+<details class="sl-roadmap" id="sl-roadmap">
+<summary>전체 도감 목록 · 개발 로드맵</summary>
+<div class="sl-roadmap-body">
+<h2>시지각 도감 전체 목록</h2>
+<p>현재 등록된 8개 연구 분류 · 48개 시지각 현상. 기존 분류와 체험을 보존합니다.</p>
+<div class="sl-roadmap-groups" id="sl-roadmap-groups"></div>
+<h2>첫 출시 대표 콘텐츠</h2>
+<p>우선 완성도를 높일 대표 현상 9개. 출시 후보이며 최종 선정이나 과학적 검증이 완료된 것은 아닙니다.</p>
+<ol id="sl-roadmap-featured"></ol>
+<h2>장기 개발 계획</h2>
+<dl class="sl-roadmap-versions">
+<div><dt>SEEM 1.0</dt><dd>기존 48개 현상 완성 및 앱 출시</dd></div>
+<div><dt>SEEM 2.0</dt><dd>100개 현상 및 실험</dd></div>
+<div><dt>SEEM 3.0</dt><dd>220개 시지각·시각인지 콘텐츠 후보 검증</dd></div>
+<div><dt>SEEM BOOK</dt><dd>종이 착시 도감 출간</dd></div>
+<div><dt>SEEM EDU</dt><dd>학교·교육기관용 체험 학습 자료</dd></div>
+</dl>
+<p>시각이라는 감각 전체를 탐구하는 전문 인터랙티브 도감을 지향합니다. 현재 일부 현상은 단순화된 원리 도식으로 구현되어 있으며, 48개 모두가 과학적으로 검증된 완성형 체험이라는 뜻은 아닙니다. 학술적 근거, 체험 재현성, 독창성, 교육적 활용 및 사용성을 검토하며 발전시킵니다.</p>
+</div>
+</details>
 </section>
 <section id="sl-category-view" hidden>
 <div class="detail-head"><button type="button" class="back cursor-interaction" id="sl-category-back">← 시지각 도감</button><span id="sl-category-count"></span></div>
@@ -275,6 +313,13 @@ const sections=[
 const groupMap=sections.flatMap(s=>s.groups);
 if(groupMap.length!==8||new Set(groupMap).size!==8||atlas.all.length!==48)throw Error('Catalog coverage');
 let category=0,current=0,value=65,show=false;
+function buildRoadmap(){
+ const list=q('#sl-roadmap-groups'),featured=q('#sl-roadmap-featured');
+ const addEntry=(target,e)=>{const li=document.createElement('li'),a=document.createElement('a'),en=document.createElement('small');a.href='./seem-app.html?id='+encodeURIComponent(e.id);a.textContent=e.name;en.textContent=e.en;li.append(a,en);target.append(li)};
+ atlas.groups.forEach((group,gi)=>{const section=document.createElement('section'),title=document.createElement('h3'),en=document.createElement('small'),items=document.createElement('ol');section.className='sl-roadmap-group';title.textContent=group[0];en.textContent=group[1]+' · '+group[2].length+'개';title.append(en);items.start=gi*6+1;atlas.all.filter(e=>e.gi===gi).forEach(e=>addEntry(items,e));section.append(title,items);list.append(section)});
+ [13,1,24,21,31,33,38,36,44].forEach(k=>addEntry(featured,atlas.all[k]));
+}
+buildRoadmap();
 function home(){q('#sl-home').hidden=false;q('#sl-category-view').hidden=true;q('#sl-detail').hidden=true;drawInitial()}
 function drawInitial(){r.querySelectorAll('#sl-home [data-mini]').forEach(el=>heroRender(el,+el.dataset.mini))}
 function drawCategory(){r.querySelectorAll('#sl-category-items [data-exp]').forEach(el=>atlas.paint(el,+el.dataset.exp))}

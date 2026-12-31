@@ -420,6 +420,44 @@ body[data-material-view="studio"] header,body[data-material-view="studio"] main,
 #studio .studio-research-link:hover{background:var(--studio-soft);text-decoration:none}
 @media(max-width:760px){header .studio-nav{gap:9px 20px}#studio .studio-intro{grid-template-columns:1fr;gap:23px;margin:15px 0 34px;padding:27px 24px}#studio #studio-title{font-size:clamp(29px,7.5vw,42px)}#studio .studio-connection a{padding:9px 0;flex-direction:row;justify-content:space-between;align-items:baseline;gap:8px}#studio .studio-connection a span{font-size:14px}#studio .studio-connection small{font-size:11px}#studio .studio-tabs button{font-size:12px;padding:10px 6px;flex:1 1 0;white-space:nowrap}#studio .studio-panel{grid-template-columns:1fr}#studio .studio-panel summary{padding:15px 0}#studio .studio-lab{padding:34px 0}#studio .studio-feature{grid-template-columns:1fr;gap:18px}#studio .studio-feature img{aspect-ratio:1.45}#studio .studio-research{align-items:flex-start;flex-direction:column;gap:14px;padding:27px 0 38px}}
 @media print{#studio,.studio-nav{display:none!important}body[data-material-view="studio"] main>:not(#studio){display:block!important}}
+</style><style id="matter-origin-design">
+/* The entrance is a blank sheet; the matter is intentionally not an identifiable object. */
+#studio .matter-opening{margin:0 0 clamp(35px,7vw,78px);padding:0;position:relative;background:#fff;color:#554469}
+#studio .matter-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#studio .matter-map{position:relative;width:100%;height:clamp(470px,61vw,650px);max-height:78vh;min-height:436px;isolation:isolate;overflow:hidden}
+#studio #matter-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#studio .matter-origin{appearance:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(112px,20vw,194px);height:clamp(112px,20vw,194px);z-index:2;display:grid;place-items:center;border:0;background:transparent;color:#66517d;padding:0;cursor:pointer;font-family:var(--sans)}
+#studio .matter-blob{width:83%;height:76%;position:relative;display:block;isolation:isolate;border-radius:60% 41% 54% 43% / 48% 57% 42% 58%;transform:rotate(-14deg);background:radial-gradient(ellipse at 32% 26%,#ece0ff 0%,#c9b2ec 20%,#ac83d9 44%,#7751ab 70%,#4c3079 100%);box-shadow:inset 8px 10px 17px #f9f4ff66,inset -11px -13px 25px #36205c3d,2px 11px 27px #977bb81c;animation:matter-breathe 9s ease-in-out infinite;filter:saturate(.86)}
+#studio .matter-blob:before{content:"";position:absolute;inset:3%;border-radius:inherit;opacity:.68;background:radial-gradient(ellipse at 62% 18%,#f5eaff99,transparent 40%),radial-gradient(ellipse at 19% 72%,#a18de0ba,transparent 52%),radial-gradient(ellipse at 76% 74%,#5e398fba,transparent 46%);mix-blend-mode:normal}
+#studio .matter-blob i{position:absolute;display:block;pointer-events:none;border-radius:50%;mix-blend-mode:screen;filter:blur(7px);opacity:.45}
+#studio .matter-blob i:nth-child(1){width:45%;height:57%;left:9%;top:7%;background:radial-gradient(ellipse,#e8d4ff 0%,transparent 75%);transform:rotate(-24deg)}
+#studio .matter-blob i:nth-child(2){width:52%;height:40%;right:4%;bottom:2%;background:radial-gradient(ellipse,#b6a0ed 0%,transparent 73%)}
+#studio .matter-blob i:nth-child(3){width:40%;height:27%;right:5%;top:18%;background:radial-gradient(ellipse,#d3b6ff 0%,transparent 74%);transform:rotate(38deg)}
+@keyframes matter-breathe{0%,100%{border-radius:60% 41% 54% 43% / 48% 57% 42% 58%;transform:rotate(-14deg) scale(1)}45%{border-radius:45% 57% 41% 59% / 57% 43% 61% 40%;transform:rotate(-8deg) scale(.96,1.035)}72%{border-radius:57% 44% 59% 41% / 48% 63% 38% 54%;transform:rotate(-18deg) scale(1.02,.98)}}
+#studio .matter-arriving .matter-origin{animation:matter-appear 2.25s cubic-bezier(.2,.65,.25,1) both}
+@keyframes matter-appear{0%{opacity:0;filter:blur(23px);transform:translate(-50%,-50%) scale(.72)}35%{opacity:.68;filter:blur(13px)}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%) scale(1)}}
+#studio .matter-arriving #matter-lines{animation:matter-lines-in 1.25s 1.95s both}
+#studio .matter-arriving .matter-node{animation:matter-label-in .75s calc(2.45s + var(--branch-delay,0s)) both}
+@keyframes matter-lines-in{from{opacity:0;clip-path:circle(0% at 50% 50%)}to{opacity:1;clip-path:circle(76% at 50% 50%)}}
+@keyframes matter-label-in{from{opacity:0;transform:translate(-50%,-42%);filter:blur(3px)}to{opacity:1;transform:translate(-50%,-50%);filter:none}}
+#studio .matter-node{appearance:none;position:absolute;transform:translate(-50%,-50%);z-index:3;padding:6px 9px;border:0;border-radius:2px;background:#fff;color:#665078;font:500 clamp(12px,1.38vw,15px)/1.38 var(--sans);text-align:center;cursor:pointer;word-break:keep-all;white-space:normal;max-width:min(120px,28%);letter-spacing:-.025em}
+#studio .matter-node:hover,#studio .matter-node:focus-visible{color:#51317f;background:#f4effa}
+#studio .matter-node:after{display:block;content:"";margin:4px auto 0;width:4px;height:4px;border-radius:50%;background:#aa98c2}
+#studio .matter-node[data-leaf="true"]:after{width:3px;height:3px;background:#c4b6d4}
+#studio .matter-focus-name{font:600 clamp(20px,3vw,28px)/1.35 var(--sans);padding:12px 8px;word-break:keep-all;color:#624a81;text-align:center}
+#studio .matter-origin.is-focus{height:auto;min-height:64px;background:#fff}
+#studio .matter-origin.is-focus .matter-blob{display:none}
+#studio .matter-origin:not(.is-focus) .matter-focus-name{display:none}
+#studio .matter-focus-name[hidden],#studio .matter-path[hidden],#studio .matter-leaf[hidden]{display:none!important}
+#studio .matter-path{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:9px;z-index:4;padding:4px 0;font-size:12px;color:#79668d}
+#studio .matter-path button{appearance:none;padding:4px 8px;border:0;background:#fff;color:#665078;font:500 12px/1.5 var(--sans);cursor:pointer}
+#studio #matter-back{font-size:18px}
+#studio #matter-reset{margin-left:auto}
+#studio p.matter-hint{font-size:12px;color:#82768d;text-align:center;margin:0;line-height:1.5!important}
+#studio .matter-leaf{border-top:1px solid #e5deed;padding:12px 0 0;max-width:500px;margin:17px auto 0;text-align:center;color:#665078;font-size:13px}
+#studio .matter-leaf a{color:#665078;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){#studio .matter-map{height:clamp(440px,138vw,565px);max-height:76vh;min-height:420px}#studio .matter-origin{width:118px;height:118px}#studio .matter-node{padding:5px 4px;max-width:28%;font-size:12px}#studio .matter-focus-name{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#studio .matter-blob,#studio .matter-arriving .matter-origin,#studio .matter-arriving #matter-lines,#studio .matter-arriving .matter-node{animation:none!important}}
 </style></head>
 <body>
 <header><a class="material-close" href="../index.html?labChoice=1" aria-label="매터리얼 닫기, 진입 화면으로 이동" title="닫기">×</a>
@@ -428,13 +466,16 @@ body[data-material-view="studio"] header,body[data-material-view="studio"] main,
   <nav class="studio-nav" aria-label="매터리얼 탐색"><a href="#studio">연구소</a><a href="#explore">매체 탐색</a><a href="#lab-experiments">실험실</a><a href="#research-document">연구 원문</a></nav><nav class="nav report-nav" aria-label="페이지 목차"><a href="#part1">제1부 매체의 이해</a><a href="#part2">제2부 매체의 분류와 특성</a><a href="#part3">제3부 매체와 인간</a><a href="#part4">제4부 분야별 매체 연구</a><a href="#part5">제5부 디지털 매체와 체험</a><a href="#part6">제6부 MATERIAL의 연구 및 개발</a><a href="#references">참고문헌</a></nav>
 </header>
 <main><div id="studio" class="materia-studio">
-  <section class="studio-intro" aria-labelledby="studio-title">
-    <div class="studio-statement"><h1 id="studio-title">물질에서 감각으로,<br>감각에서 표현으로.</h1><p>종이와 물, 빛과 소리, 몸짓과 언어. 서로 다른 매체가 인간의 경험과 표현으로 이어지는 과정을 탐구합니다.</p></div>
-    <div class="studio-connection" aria-label="연구의 세 가지 관점">
-      <a href="#explore" data-select-axis="media"><span>물질과 현상</span><small>무엇으로 표현하는가</small></a>
-      <a href="#explore" data-select-axis="sensory"><span>감각과 경험</span><small>어떻게 경험하는가</small></a>
-      <a href="#explore" data-select-axis="expression"><span>표현과 적용</span><small>무엇을 만들어가는가</small></a>
+  <section class="matter-opening" aria-label="물질에서 시작되는 탐구">
+    <h1 class="matter-sr-only">물질에서 감각으로, 감각에서 표현으로.</h1>
+    <div class="matter-path" id="matter-path" hidden><button type="button" id="matter-back" aria-label="이전 탐구로 돌아가기">←</button><span id="matter-trail"></span><button type="button" id="matter-reset">처음</button></div>
+    <div class="matter-map matter-arriving" id="matter-map">
+      <canvas id="matter-lines" aria-hidden="true"></canvas>
+      <button type="button" class="matter-origin" id="matter-origin" aria-label="물질의 탐구 지도"><span class="matter-blob"><i></i><i></i><i></i></span><span class="matter-focus-name" hidden></span></button>
+      <div id="matter-branches"></div>
     </div>
+    <p class="matter-hint" id="matter-hint" aria-live="polite">하나의 물질에서 시작되는 탐구.</p>
+    <div id="matter-leaf" class="matter-leaf" hidden></div>
   </section>
   <section class="studio-explore" id="explore" aria-labelledby="explore-title">
     <div class="studio-section-head"><h2 id="explore-title">매체 탐색</h2><a href="#scope">연구 분류 상세</a></div>
@@ -521,7 +562,44 @@ body[data-material-view="studio"] header,body[data-material-view="studio"] main,
 </section></main>
 <footer class="divider"><span>MATERIAL · ARC ATLAS VITAE</span><span>미래 구상 · 연구 및 개발 중</span></footer>
 
-<script id="materia-studio-navigation">(()=>{
+<script id="matter-origin-graph">(()=>{
+const map=document.getElementById('matter-map'),canvas=document.getElementById('matter-lines'),branches=document.getElementById('matter-branches'),origin=document.getElementById('matter-origin'),focusName=origin.querySelector('.matter-focus-name'),path=document.getElementById('matter-path'),trail=document.getElementById('matter-trail'),hint=document.getElementById('matter-hint'),leaf=document.getElementById('matter-leaf');
+const N=(name,children=[],link='')=>({name,children,link});
+const root=N('물질',[
+ N('구성',[N('원료',[N('자연 유래'),N('인공 합성'),N('재생 원료')]),N('성분',[N('분자'),N('복합 성분'),N('첨가제')]),N('구조',[N('결정과 비결정'),N('섬유·기공'),N('층과 결합')])],'#concept'),
+ N('종류',[N('물질의 상태',[N('고체'),N('액체'),N('기체'),N('복합 상태')]),N('재료군',[N('종이와 섬유'),N('목재와 흙'),N('금속과 유리'),N('고분자와 복합재')]),N('표현 매체',[N('빛과 소리'),N('움직임'),N('언어와 기호')])],'#scope'),
+ N('물성',[N('기계적 성질',[N('강도'),N('탄성'),N('취성'),N('마찰')]),N('표면',[N('거칠기'),N('기공'),N('결')]),N('열과 수분',[N('열전도'),N('흡수성'),N('팽윤'),N('건조')]),N('광학적 특성',[N('반사'),N('투과'),N('굴절'),N('색')]),N('화학적 성질',[N('반응성'),N('산화'),N('용해')])],'#properties'),
+ N('감각',[N('시각',[N('색'),N('투명도'),N('광택')]),N('촉각',[N('거친 감각'),N('온도감'),N('압력감')]),N('청각',[N('진동'),N('울림'),N('음색')]),N('후각·미각',[N('향'),N('기억과 맥락')]),N('몸과 공간',[N('움직임'),N('균형')])],'#experience'),
+ N('형태와 크기',[N('형상',[N('선'),N('면'),N('입체')]),N('크기',[N('길이'),N('면적'),N('부피'),N('미세 구조')]),N('규격',[N('두께'),N('평량'),N('치수')]),N('비례',[N('비율'),N('반복'),N('배치')])],'#properties'),
+ N('제작 원리',[N('채취와 추출'),N('가공',[N('절단'),N('압착'),N('성형'),N('표면 처리')]),N('결합',[N('접착'),N('혼합'),N('직조')]),N('도구',[N('손'),N('기계'),N('디지털 장치')])],'#combinations'),
+ N('기원과 역사',[N('발견과 발명'),N('시대',[N('기록'),N('전승'),N('기술의 변화')]),N('지역과 문화',[N('재료의 분포'),N('전통 제작'),N('유통')])],'#history'),
+ N('변화',[N('물리적 변화',[N('접기'),N('찢기'),N('구김'),N('변형')]),N('환경',[N('빛'),N('수분'),N('온도'),N('시간')]),N('가역성과 비가역성'),N('보존과 복원')],'#properties'),
+ N('표현과 조합',[N('예술',[N('미술'),N('음악'),N('문학'),N('무용'),N('연극'),N('공예'),N('융합예술')]),N('매체의 조합',[N('재료와 재료'),N('재료와 도구'),N('감각과 감각')]),N('창작·교육·치료',[N('창작'),N('교육'),N('전문가 활용')])],'#fields'),
+ N('환경과 활용',[N('안전성',[N('노출'),N('취급'),N('보관')]),N('순환과 재사용',[N('내구성'),N('재활용'),N('폐기')]),N('실제와 디지털',[N('모델링'),N('시뮬레이션'),N('비교 실험')])],'#comparison')
+]);
+let stack=[root],current=root;
+const ctx=canvas.getContext('2d');
+function layout(){const r=map.getBoundingClientRect();if(!r.width||!r.height||!ctx)return;const scale=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*scale);canvas.height=Math.round(r.height*scale);ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,r.width,r.height);
+const cx=r.width/2,cy=r.height/2,mobile=r.width<540,buttons=[...branches.children],n=buttons.length;
+if(!n)return;
+const phase=n===10?-.5*Math.PI:-.5*Math.PI+.12;const rx=r.width*(mobile?.35:.39),ry=r.height*(mobile?.395:.37);
+buttons.forEach((b,i)=>{const a=phase+i*2*Math.PI/n;const jitter=1+((i%3)-1)*.045;const bw=b.offsetWidth,bh=b.offsetHeight;const x=Math.max(bw/2+3,Math.min(r.width-bw/2-3,cx+Math.cos(a)*rx*jitter));const y=Math.max(bh/2+9,Math.min(r.height-bh/2-9,cy+Math.sin(a)*ry*jitter));b.style.left=x+'px';b.style.top=y+'px';
+const dx=x-cx,dy=y-cy,len=Math.hypot(dx,dy)||1;const from=current===root?(mobile?45:70):Math.min(origin.offsetWidth*.33,57);const to=Math.min(bw*.39,bh*.48)+2;const sx=cx+dx/len*from,sy=cy+dy/len*from,ex=x-dx/len*to,ey=y-dy/len*to;const bend=((i%3)-1)*Math.min(19,len*.095);ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo((sx+ex)/2-dy/len*bend,(sy+ey)/2+dx/len*bend,ex,ey);ctx.strokeStyle='rgba(151,128,184,.56)';ctx.lineWidth=1;ctx.stroke();});
+}
+function nearestLink(){return [...stack].reverse().find(n=>n.link)?.link||'#scope'}
+function render(auto=false){current=stack.at(-1);const initial=current===root;origin.classList.toggle('is-focus',!initial);focusName.hidden=initial;focusName.textContent=initial?'':current.name;origin.setAttribute('aria-label',initial?'물질의 탐구 지도':current.name+' · 이전 탐구로 돌아가기');path.hidden=initial;trail.textContent=stack.map(n=>n.name).join(' / ');branches.replaceChildren();leaf.hidden=!!current.children.length;leaf.replaceChildren();if(!current.children.length){const a=document.createElement('a');a.href=nearestLink();a.textContent='관련 연구 원문 읽기';leaf.append(a)}
+hint.textContent=initial?'하나의 물질에서 시작되는 탐구.':current.children.length?'가지를 선택하면 더 깊은 탐구로 이어집니다.':'이 항목을 중심으로 연구를 이어갑니다.';
+current.children.forEach((node,i)=>{const b=document.createElement('button');b.type='button';b.className='matter-node';b.textContent=node.name;b.dataset.leaf=String(!node.children.length);b.style.setProperty('--branch-delay',(i*.05)+'s');b.addEventListener('click',()=>{stack.push(node);map.classList.remove('matter-arriving');render();origin.focus({preventScroll:true})});branches.append(b)});
+if(!auto)map.classList.remove('matter-arriving');layout();requestAnimationFrame(layout)}
+function back(){if(stack.length>1){stack.pop();render();origin.focus({preventScroll:true})}}
+origin.addEventListener('click',()=>{if(stack.length>1)back();else{map.classList.remove('matter-arriving');branches.querySelector('button')?.focus()}});
+document.getElementById('matter-back').addEventListener('click',back);
+document.getElementById('matter-reset').addEventListener('click',()=>{stack=[root];render();origin.focus({preventScroll:true})});
+map.addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length>1){e.preventDefault();back()}});
+if(typeof ResizeObserver==='function')new ResizeObserver(layout).observe(map);else addEventListener('resize',layout);
+addEventListener('hashchange',()=>requestAnimationFrame(layout));document.fonts?.ready.then(layout);
+render(true);
+})();</script><script id="materia-studio-navigation">(()=>{
 const tabs=[...document.querySelectorAll('#studio [data-axis]')];
 function select(axis){for(const b of tabs){const yes=b.dataset.axis===axis;b.setAttribute('aria-selected',String(yes));b.tabIndex=yes?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!yes}}
 tabs.forEach((b,i)=>{b.addEventListener('click',()=>select(b.dataset.axis));b.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();select(tabs[n].dataset.axis);tabs[n].focus()})});

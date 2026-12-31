@@ -292,6 +292,18 @@ main>.reading-active::before{opacity:1}
 @media(prefers-reduced-motion:reduce){main>.intro::before,main>.section::before,main>.article::before,main>.reading-part::before,main>.closing::before{transition:none}}
 @media print{main>.reading-active::before{display:none}.nav a[aria-current="location"]{text-decoration:none}}
 
+
+/* Report layout, not a magazine: title first, supporting paragraph directly below. */
+main>.intro,main .refs-heading,main .vision-head{display:block}
+main>.intro{margin-top:12px;margin-bottom:45px}
+main>.intro h1{font-size:clamp(27px,3vw,35px);margin:0 0 15px}
+main>.intro .lead{max-width:75ch;padding:0}
+main .refs-heading h2,main .refs-heading h3,main .vision-head h3{margin-bottom:13px}
+main .refs-heading p,main .vision-head p{max-width:75ch}
+main .axis-grid{gap:46px;align-items:stretch;margin-top:28px}
+main .axis-grid article:not(:last-child):after{top:50%;right:-23px;transform:translate(50%,-50%);font-size:17px;line-height:1.2}
+@media(max-width:760px){main>.intro{margin-bottom:33px}main>.intro h1{font-size:27px}main .axis-grid{gap:17px}main .axis-grid article:not(:last-child):after{content:none}}
+
 </style></head>
 <body>
 <header>
@@ -300,7 +312,7 @@ main>.reading-active::before{opacity:1}
   <nav class="nav" aria-label="페이지 목차"><a href="#scope">전체 연구 범위</a><a href="#material">Part 1 · 미술</a><a href="#experiment">물성의 실험</a><a href="#vision">흰 도화지와 조합</a><a href="#apps">세 가지 앱</a><a href="#archive">연구 기록</a><a href="#prototypes">개발 실험</a><a href="#references">레퍼런스</a></nav>
 </header>
 <main>
-  <div class="intro"><h1>세상은 어떻게<br>매체가 되는가.</h1><p class="lead">물질과 현상은 저마다 다른 감각과 경험을 만들어 낸다. 매터리아는 그 특성을 직접 경험하고 실험하며, 서로 다른 매체의 조합에서 새로운 표현과 창작의 가능성을 발견하는 연구소다.</p></div>
+  <div class="intro"><h1>세상은 어떻게 매체가 되는가.</h1><p class="lead">물질과 현상은 저마다 다른 감각과 경험을 만들어 낸다. 매터리아는 그 특성을 직접 경험하고 실험하며, 서로 다른 매체의 조합에서 새로운 표현과 창작의 가능성을 발견하는 연구소다.</p></div>
 <section class="section scope-section" id="scope"><div class="refs-heading"><h2 class="sectiontitle">매체의 세계는 열려 있다.</h2><p>모든 물질의 백과사전을 만드는 것이 아니라 물질과 현상이 인간의 감각·경험·표현·창작을 매개하는 방식에 집중한다. 미술은 첫 번째 연구 분야이지, 연구소 전체의 범위가 아니다.</p></div>
 <div class="research-axis"><h3>연구의 중심축 · 물질과 현상</h3><p>매체의 종류, 물성과 현상, 인간이 경험하는 감각을 구분해 기록한다. 하나의 매체는 여러 감각과 예술 분야에 동시에 연결될 수 있다.</p><div class="axis-grid"><article><h4>매체</h4><p>종이·물·흙·금속·섬유·빛·소리·언어·신체·디지털 정보</p><small>무엇을 매개로 표현하는가</small></article><article><h4>물성 및 현상</h4><p>질감·흡수·온도·무게·마찰·진동·흐름·공간·시간·움직임</p><small>어떤 특성과 변화가 나타나는가</small></article><article><h4>감각 및 경험</h4><p>시각·청각·촉각·후각·미각·고유수용감각·전정감각·기억·정서</p><small>인간은 그것을 어떻게 경험하는가</small></article></div><figure class="research-diagram media-relationship" aria-label="종이 한 장이 네 예술 분야의 서로 다른 매체로 연결되는 예"><figcaption>하나의 매체가 여러 분야에 연결되는 예</figcaption><div class="paper-branch"><div class="paper-origin"><i aria-hidden="true" class="paper-symbol"></i><b>종이</b></div><div class="paper-branches"><div><b>미술</b><span>지지체</span></div><div><b>문학</b><span>기록 매체</span></div><div><b>공예</b><span>조형 재료</span></div><div><b>연극</b><span>무대 재료</span></div></div></div></figure><p class="note note-context">아래 분야와의 관계를 다대다로 연결한다. 이 연구축은 MATERIA의 자체 설계 초안으로, 학술 표준 분류의 확정을 뜻하지 않는다.</p></div>
 <div class="field-map"><h3>연결의 축 · 매체를 통해 확장되는 예술적 경험</h3><table><thead><tr><th scope="col">연결되는 분야</th><th scope="col">탐구할 수 있는 경험</th></tr></thead><tbody><tr><th scope="row"><a href="#material">미술</a></th><td>색, 선, 형태, 질감, 조형</td></tr><tr><th scope="row">음악</th><td>소리, 진동, 리듬, 공명</td></tr><tr><th scope="row">무용·신체예술</th><td>움직임, 균형, 몸, 공간</td></tr><tr><th scope="row">문학</th><td>언어, 문자, 이야기, 낭독</td></tr><tr><th scope="row">연극·공연</th><td>몸짓, 목소리, 조명, 무대</td></tr><tr><th scope="row">영화·영상</th><td>빛, 시간, 이미지, 움직임</td></tr><tr><th scope="row">건축·공간예술</th><td>구조, 공간, 재료, 동선</td></tr><tr><th scope="row">공예</th><td>섬유, 나무, 금속, 유리, 흙</td></tr><tr><th scope="row">향·후각예술</th><td>향기, 기억, 감정</td></tr><tr><th scope="row">음식·미각예술</th><td>맛, 향, 온도, 식감</td></tr><tr><th scope="row">미디어아트</th><td>디지털, 센서, 인터랙션, 가상공간</td></tr><tr><th scope="row">융합예술</th><td>서로 다른 매체와 감각의 결합</td></tr><tr class="open-field"><th scope="row">?</th><td>앞으로 확장될 영역</td></tr></tbody></table></div>

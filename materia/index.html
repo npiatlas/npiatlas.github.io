@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="MATERIAL — 물질과 현상이 감각·경험·표현의 매체가 되는 방식을 탐구하는 연구소. 미술, 빛, 소리, 움직임, 공간, 시간과 디지털 환경.">
-<title>MATERIAL — 재료에서 시작되는 세계</title>
+<title>MATERIA — 재료에서 시작되는 세계</title>
 <style>
 :root{color-scheme:light;--paper:#fbfaf7;--ink:#292d26;--muted:#565d50;--green:#53654a;--line:#c9cdc1;--soft:#f0f1eb;--serif:"Noto Serif KR","Songti SC","AppleMyungjo","Batang",Georgia,serif;--sans:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.85 var(--sans);word-break:keep-all;overflow-wrap:anywhere}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}a:focus-visible{outline:2px solid var(--green);outline-offset:4px}img{display:block;max-width:100%;width:100%;height:auto}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.4}p+p{margin-top:14px}header,main,footer{max-width:1112px;margin:auto;padding-left:clamp(22px,5vw,65px);padding-right:clamp(22px,5vw,65px)}header{padding-top:28px;padding-bottom:25px}.mastline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.brandrow{display:flex;gap:24px;align-items:end;justify-content:space-between;padding:23px 0 18px;border-bottom:1px solid var(--ink)}.name{font:600 clamp(40px,8vw,72px)/.96 Georgia,var(--serif);letter-spacing:.09em;color:#49603a}.branddesc{font-size:13px;color:var(--muted);line-height:1.7;text-align:right}.nav{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13px;padding:13px 0 0}.nav a{color:var(--muted)}
@@ -465,11 +465,38 @@ body[data-material-view="studio"] header,body[data-material-view="studio"] main,
 #studio .matter-leaf a{color:#665078;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){#studio .matter-map{height:clamp(440px,138vw,565px);max-height:76vh;min-height:420px}#studio .matter-origin{width:118px;height:118px}#studio .matter-node{padding:5px 4px;max-width:28%;font-size:12px}#studio .matter-focus-name{font-size:20px}}
 @media(prefers-reduced-motion:reduce){#studio .matter-blob,#studio .matter-blob:before,#studio .matter-arriving .matter-origin,#studio .matter-arriving #matter-lines,#studio .matter-arriving .matter-node{animation:none!important}}
-</style></head>
+</style><style id="materia-lavender-editorial">
+:root{--paper:#fff;--ink:#343230;--muted:#68616c;--green:#70558f;--line:#e4dfe7;--soft:#faf8fc}
+body{background:#fff;color:var(--ink)}
+header,main,footer{max-width:1160px}
+header .brandrow{border-color:var(--line);padding-block:30px 22px}
+header .name{color:#59436f;font-weight:600;letter-spacing:.09em}
+header .branddesc{color:#68616c}
+header .studio-nav{gap:12px 30px;padding-top:20px}
+header .studio-nav a[aria-current="page"]{color:#70558f;box-shadow:0 1px 0 #70558f}
+#studio{--studio-ink:#343230;--studio-green:#70558f;--studio-soft:#f7f3fa;--studio-border:#e4dfe7}
+#studio a:focus-visible,#studio button:focus-visible,#studio summary:focus-visible{outline-color:#70558f}
+#studio .matter-opening{margin-bottom:clamp(48px,8vw,100px)}
+#studio .matter-map{background:radial-gradient(ellipse at center,#faf7fd 0%,#fff 65%)}
+#studio .matter-blob{background:radial-gradient(ellipse at 30% 22%,#fcf7ff 0%,#e1d3f3 22%,#c6b4df 45%,#9c82bf 72%,#79639d 100%);box-shadow:inset 8px 10px 20px #fff9,inset -11px -13px 25px #59436f30,0 18px 40px #79639d20}
+#studio .matter-node{background:transparent;color:#665078}
+#studio .studio-tabs button{color:#68616c}
+#studio .studio-tabs button[aria-selected="true"]{background:#f7f3fa;color:#70558f}
+#studio .studio-panel summary:after,#studio .studio-panel summary small,#studio .studio-feature figcaption,#studio .studio-experiment-links span,#studio .studio-feature-copy .studio-note{color:#68616c}
+#studio .studio-panel details p,#studio .studio-field-list,#studio .studio-feature-copy p,#studio .studio-research p{color:#514b55}
+#studio .studio-panel details a{color:#70558f}
+#studio .studio-feature img{border-radius:0;aspect-ratio:1.35}
+#studio .studio-lab{padding-block:60px}
+#studio .studio-section-head{margin-bottom:26px}
+#studio .studio-panel summary{padding-block:21px}
+#studio .studio-research-link{border-color:#d5c8e2}
+@media(max-width:760px){header .brandrow{padding-block:22px 17px}header .studio-nav{gap:10px 19px}#studio .studio-lab{padding-block:38px}#studio .studio-panel summary{padding-block:16px}#studio .studio-feature img{aspect-ratio:1.45}}
+</style>
+</head>
 <body>
 <header><a class="material-close" href="../index.html?labChoice=1" aria-label="매터리얼 닫기, 진입 화면으로 이동" title="닫기">×</a>
   
-  <div class="brandrow"><a class="name" href="./" aria-label="MATERIAL 홈">MATERIAL</a><p class="branddesc">매체와 감각 연구소<br>Materials, media &amp; human experience</p></div>
+  <div class="brandrow"><a class="name" href="./" aria-label="MATERIA 홈">MATERIA</a><p class="branddesc">매체와 감각 연구소<br>Materials, media &amp; human experience</p></div>
   <nav class="studio-nav" aria-label="매터리얼 탐색"><a href="#studio">연구소</a><a href="#explore">매체 탐색</a><a href="#lab-experiments">실험실</a><a href="#research-document">연구 원문</a></nav><nav class="nav report-nav" aria-label="페이지 목차"><a href="#part1">제1부 매체의 이해</a><a href="#part2">제2부 매체의 분류와 특성</a><a href="#part3">제3부 매체와 인간</a><a href="#part4">제4부 분야별 매체 연구</a><a href="#part5">제5부 디지털 매체와 체험</a><a href="#part6">제6부 MATERIAL의 연구 및 개발</a><a href="#references">참고문헌</a></nav>
 </header>
 <main><div id="studio" class="materia-studio">

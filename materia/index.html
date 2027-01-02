@@ -516,6 +516,21 @@ body[data-material-view="studio"] header,body[data-material-view="studio"] main,
 #studio .studio-explore{border-top:1px solid #e4dfe7;padding-top:45px}
 @media(max-width:760px){#studio .gallery-intro{grid-template-columns:1fr;gap:30px;padding:40px 0 26px}#studio .gallery-copy h1{font-size:clamp(44px,12vw,68px)}#studio .gallery-image img{aspect-ratio:1.35}#studio .gallery-index a{padding:16px 7px 16px 0;gap:6px}#studio .gallery-index a+a{padding-left:9px}#studio .gallery-index small{font-size:8px;letter-spacing:.04em}#studio .gallery-index strong{font-size:15px}#studio .gallery-index span{font-size:11px}#studio .gallery-image figcaption{flex-wrap:wrap}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style id="materia-editorial-type">
+:root{--sans:Inter,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;--serif:"Noto Serif KR",Batang,serif;--mono:"IBM Plex Mono",monospace}
+body{font-family:var(--sans);font-weight:400}
+header .name{font:400 clamp(38px,7vw,76px)/1 var(--sans);letter-spacing:-.065em;color:#292929}
+header .mastline,header .branddesc,header .studio-nav{font-weight:400;color:#646464}
+#studio .gallery-copy h1{font-weight:400;letter-spacing:-.065em}
+#studio .gallery-kicker,#studio .gallery-image figcaption,#studio .gallery-index small{font-family:var(--mono);font-weight:400;letter-spacing:.075em}
+#studio .gallery-index strong,#studio .studio-section-head h2,#studio .studio-research h2,#studio .studio-feature h3,#studio .studio-panel summary{font-weight:500}
+#studio .gallery-lead,#studio .studio-feature-copy p,#studio .studio-panel details p{font-weight:400;line-height:1.9!important}
+body[data-material-view="research"] .research-chapter p,body[data-material-view="research"] .article p{font-family:var(--serif);font-weight:400;line-height:2.05;color:#424242}
+body[data-material-view="research"] h1,body[data-material-view="research"] h2{font-family:var(--sans);font-weight:500;letter-spacing:-.045em}
+.value,.workbar span{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media(max-width:760px){header .name{font-size:clamp(36px,10vw,54px)}}
+</style>
 </head>
 <body>
 <header><a class="material-close" href="../index.html?labChoice=1" aria-label="매터리얼 닫기, 진입 화면으로 이동" title="닫기">×</a>
